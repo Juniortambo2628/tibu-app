@@ -21,12 +21,14 @@ class LabTestType extends Model
         'normal_range',
         'units',
         'is_active',
+        'taxable',
         'template',
     ];
 
     protected $casts = [
         'template' => 'array',
         'is_active' => 'boolean',
+        'taxable' => 'boolean',
     ];
 
     const LAB_CATEGORIES = [

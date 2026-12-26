@@ -19,6 +19,7 @@ class StoreMedicineRequest extends FormRequest
             'strength' => 'required|string|max:100',
             'unit' => 'required|string|max:50',
             'price_per_unit' => 'required|numeric|min:0',
+            'taxable' => 'sometimes|boolean',
             'description' => 'nullable|string',
             'expiry_date' => 'nullable|date',
         ];

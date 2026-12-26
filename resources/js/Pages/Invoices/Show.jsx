@@ -234,6 +234,11 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                                     <td className="px-6 py-4 text-muted text-sm">{index + 1}</td>
                                                     <td className="px-6 py-4 font-semibold text-ink">
                                                         {item.description}
+                                                        {invoice.tax > 0 && item.taxable && (
+                                                            <span className="block text-xs font-normal text-muted">
+                                                                Taxed at {invoice.tax_rate}%
+                                                            </span>
+                                                        )}
                                                     </td>
                                                     <td className="px-6 py-4 text-right text-muted text-sm">
                                                         {money(item.unit_price)}

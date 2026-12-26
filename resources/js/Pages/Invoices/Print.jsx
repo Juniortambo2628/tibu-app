@@ -46,7 +46,10 @@ export default function Print({ invoice, clinic_settings = {} }) {
                 <tbody>
                     {(invoice.items || []).map((item, idx) => (
                         <tr key={idx}>
-                            <td>{item.description || item.item_name}</td>
+                            <td>
+                                {item.description || item.item_name}
+                                {invoice.tax > 0 && item.taxable && ` (taxed at ${invoice.tax_rate}%)`}
+                            </td>
                             <td>{item.quantity}</td>
                             <td>{money(item.unit_price)}</td>
                             <td>{money(item.total_price)}</td>

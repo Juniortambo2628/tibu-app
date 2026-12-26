@@ -32,21 +32,21 @@ class InvoiceTaxTest extends AccessTestCase
         Setting::updateOrCreate(['key' => 'tax_rate'], ['value' => $percent]);
     }
 
-    private function bill(float $price, int $quantity = 1): Invoice
+    private function bill(float $price, int $quantity = 1, bool $taxable = true): Invoice
     {
         $this->post(route('invoices.store'), [
             'patient_id' => $this->patient,
             'invoice_date' => today()->toDateString(),
             'due_date' => today()->addWeek()->toDateString(),
-            'items' => [['description' => 'Dressing', 'quantity' => $quantity, 'unit_price' => $price]],
+            'items' => [['description' => 'Dressing', 'quantity' => $quantity, 'unit_price' => $price, 'taxable' => $taxable]],
         ])->assertSessionHasNoErrors();
 
         return Invoice::latest('invoice_id')->firstOrFail();
     }
 
-    private function prescribe(string $duration, ?Invoice $invoice = null)
+    private function prescribe(string $duration, ?Invoice $invoice = null, bool $taxable = true)
     {
-        $medicine = Medication::factory()->create(['price_per_unit' => 10, 'stock_quantity' => 100]);
+        $medicine = Medication::factory()->create(['price_per_unit' => 10, 'stock_quantity' => 100, 'taxable' => $taxable]);
 
         return PrescriptionService::create([
             'patient_id' => $this->patient,
@@ -102,24 +102,24 @@ class InvoiceTaxTest extends AccessTestCase
         $this->assertEquals(120, $this->bill(100)->total_amount);
     }
 
-    public function test_a_visit_is_taxed_as_things_are_added_to_it(): void
+    public function test_only_the_marked_things_in_a_visit_are_taxed(): void
     {
         MedicalProcedure::factory()->create(['category' => 'consultation', 'standard_fee' => 500]);
-        $lab = LabTestType::factory()->create(['price' => 300]);
+        $lab = LabTestType::factory()->create(['price' => 300, 'taxable' => true]);
         $consultation = Consultation::factory()->create(['patient_id' => $this->patient]);
         $data = ['patient_id' => $this->patient];
 
         $invoice = ConsultationInvoiceService::createForConsultation($data, $consultation->consultation_id);
-        $this->assertEquals(580, $invoice->total_amount);
+        $this->assertEquals(500, $invoice->total_amount);
 
         ConsultationInvoiceService::addNewItemsToExisting($invoice, [...$data, 'requested_labs' => [$lab->test_type_id]], $consultation->consultation_id);
-        $this->assertEquals(928, $invoice->refresh()->total_amount);
+        $this->assertEquals(848, $invoice->refresh()->total_amount);
 
         $rx = $this->prescribe('10 days', $invoice);
-        $this->assertEquals(1044, $invoice->refresh()->total_amount);
+        $this->assertEquals(964, $invoice->refresh()->total_amount);
         PrescriptionService::void($rx, 'Mistake');
-        $this->assertEquals(928, $invoice->refresh()->total_amount);
-        $this->assertEquals(128, $invoice->tax);
+        $this->assertEquals(848, $invoice->refresh()->total_amount);
+        $this->assertEquals(48, $invoice->tax);
     }
 
     public function test_older_invoices_keep_the_total_they_had(): void
@@ -130,8 +130,35 @@ class InvoiceTaxTest extends AccessTestCase
             ->where('invoice.tax', fn ($tax) => (float) $tax === 0.0)
             ->where('invoice.balance_due', fn ($due) => (float) $due === 100.0));
 
-        $this->prescribe('10 days', $old);
+        $this->prescribe('10 days', $old, taxable: false);
         $this->assertEquals(200, $old->refresh()->total_amount);
+        $this->prescribe('10 days', $old);
+        $this->assertEquals(316, $old->refresh()->total_amount);
+    }
+
+    public function test_nothing_is_taxed_unless_marked(): void
+    {
+        $this->assertEquals(100, $this->bill(100, taxable: false)->total_amount);
+        $this->assertFalse(Medication::factory()->create()->refresh()->taxable);
+        $this->assertFalse(LabTestType::factory()->create()->refresh()->taxable);
+        $this->assertFalse(MedicalProcedure::factory()->create()->refresh()->taxable);
+    }
+
+    public function test_medicines_tests_and_procedures_can_be_marked(): void
+    {
+        $this->post(route('pharmacy.medicines.store'), ['medication_name' => 'Sun cream', 'medication_type' => 'Cream', 'strength' => 'SPF 50', 'unit' => 'tube', 'price_per_unit' => 900, 'taxable' => true])->assertSessionHasNoErrors();
+        $medicine = Medication::where('medication_name', 'Sun cream')->sole();
+        $this->assertTrue($medicine->taxable);
+        $this->put(route('pharmacy.medicines.update', $medicine->medication_id), [...$medicine->only(['medication_name', 'medication_type', 'strength', 'unit', 'price_per_unit']), 'taxable' => false])->assertSessionHasNoErrors();
+        $this->assertFalse($medicine->refresh()->taxable);
+
+        $test = LabTestType::factory()->create();
+        $this->put(route('lab-tests.update', $test->test_type_id), ['test_name' => 'Work medical', 'category' => 'Laboratory', 'price' => 10, 'is_active' => true, 'taxable' => true])->assertSessionHasNoErrors();
+        $this->assertTrue($test->refresh()->taxable);
+
+        $procedure = MedicalProcedure::factory()->create();
+        $this->put(route('medical-procedures.update', $procedure->procedure_id), ['name' => 'Report', 'category' => 'other', 'standard_fee' => 10, 'taxable' => true])->assertSessionHasNoErrors();
+        $this->assertTrue($procedure->refresh()->taxable);
     }
 
     public function test_no_tax_is_added_at_zero(): void

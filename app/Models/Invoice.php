@@ -101,30 +101,25 @@ class Invoice extends Model
         return min(100, max(0, (float) Setting::where('key', 'tax_rate')->value('value')));
     }
 
-    /** Tax included in the total: none on invoices from before tax was added to them. */
+    /** Tax included in the total: none on invoices from before tax was part of it. */
     public function getTaxChargedAttribute(): float
     {
         return $this->tax_rate === null ? 0.0 : (float) $this->tax;
     }
 
     /**
-     * The tax and total once charges (before tax) are added, or taken off when negative.
+     * Bring the total up to date after its lines changed. Call inside a transaction.
      *
-     * @return array{tax: float, total_amount: float}
+     * @param  float  $change  What the lines changed by, before tax
      */
-    public function totalsWith(float $charges): array
-    {
-        $net = max(0, round((float) $this->total_amount - $this->tax_charged + $charges, 2));
-        $tax = $this->tax_rate === null ? (float) $this->tax : round($net * (float) $this->tax_rate / 100, 2);
-
-        return ['tax' => $tax, 'total_amount' => round($net + ($this->tax_rate === null ? 0 : $tax), 2)];
-    }
-
-    /** Add charges and their tax. Call inside a transaction. */
-    public function addCharges(float $charges): void
+    public function recalculate(float $change): void
     {
         $current = static::lockForUpdate()->findOrFail($this->getKey());
-        $current->update($current->totalsWith($charges));
+        $rate = (float) ($current->tax_rate ?? self::currentTaxRate());
+        $net = max(0, (float) $current->total_amount - $current->tax_charged + $change);
+        $tax = round((float) $current->items()->where('taxable', true)->sum('total_price') * $rate / 100, 2);
+
+        $current->update(['tax_rate' => $rate, 'tax' => $tax, 'total_amount' => round($net + $tax, 2)]);
         $this->refresh();
     }
 

@@ -365,8 +365,8 @@ class DashboardController extends Controller
 
             foreach ($invoices as $invoice) {
                 $recommendedCost += $invoice->total_amount;
-                $withTax = 1 + (float) $invoice->tax_rate / 100;
                 foreach ($invoice->items as $item) {
+                    $withTax = $item->taxable ? 1 + (float) $invoice->tax_rate / 100 : 1;
                     if ($item->item_type === 'lab_test') {
                         $isCompleted = LabTestRequest::where('consultation_id', $invoice->consultation_id)
                             ->where('test_type_id', $item->item_id_ref)

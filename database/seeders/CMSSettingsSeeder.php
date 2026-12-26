@@ -156,7 +156,7 @@ class CMSSettingsSeeder extends Seeder
                 'value' => '16',
                 'type' => 'text',
                 'group' => 'general',
-                'label' => 'Standard Tax Rate (%)',
+                'label' => 'Tax Rate for Taxable Items (%)',
             ],
         ];
 

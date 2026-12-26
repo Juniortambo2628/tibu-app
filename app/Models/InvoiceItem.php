@@ -22,6 +22,11 @@ class InvoiceItem extends Model
         'total_price',
         'discount',
         'tax',
+        'taxable',
+    ];
+
+    protected $casts = [
+        'taxable' => 'boolean',
     ];
 
     public function invoice()

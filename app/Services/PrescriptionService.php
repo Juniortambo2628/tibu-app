@@ -256,6 +256,7 @@ class PrescriptionService
                     'quantity' => $item->quantity,
                     'unit_price' => $price,
                     'total_price' => round($item->quantity * $price, 2),
+                    'taxable' => $medicine->taxable,
                 ];
             });
 
@@ -278,19 +279,18 @@ class PrescriptionService
             $prescription->update(['invoice_id' => $invoice->invoice_id]);
         }
 
-        $totals = $invoice->totalsWith((float) $lines->sum('total_price') - (float) $old->sum('total_price'));
-        $paid = PaymentService::committedTotalForInvoice($invoice->invoice_id);
-        if ($paid > $totals['total_amount']) {
-            throw new DomainException(
-                'The patient has already paid Ksh '.number_format($paid, 2)." on invoice {$invoice->invoice_number}, more than it would come to after this change."
-            );
-        }
-
         InvoiceItem::whereKey($old->pluck('item_id'))->delete();
         foreach ($lines as $line) {
             InvoiceItem::create([...$line, 'invoice_id' => $invoice->invoice_id, 'prescription_id' => $prescription->prescription_id]);
         }
-        $invoice->update($totals);
+        $invoice->recalculate((float) $lines->sum('total_price') - (float) $old->sum('total_price'));
+
+        $paid = PaymentService::committedTotalForInvoice($invoice->invoice_id);
+        if ($paid > (float) $invoice->total_amount) {
+            throw new DomainException(
+                'The patient has already paid Ksh '.number_format($paid, 2)." on invoice {$invoice->invoice_number}, more than it would come to after this change."
+            );
+        }
 
         if ($invoice->items()->doesntExist()) {
             $invoice->void("Nothing left to bill from prescription {$prescription->prescription_number}");

@@ -32,7 +32,7 @@ class ConsultationInvoiceService
         $totalAmount += self::addLabTests($invoice, $data, $consultationId);
         $totalAmount += self::addServiceItems($invoice, $data['requested_service_items'] ?? []);
 
-        $invoice->addCharges($totalAmount);
+        $invoice->recalculate($totalAmount);
 
         return $invoice;
     }
@@ -65,6 +65,7 @@ class ConsultationInvoiceService
                     'quantity' => 1,
                     'unit_price' => $fee,
                     'total_price' => $fee,
+                    'taxable' => (bool) $labType?->taxable,
                 ]);
                 $added += $fee;
 
@@ -100,6 +101,7 @@ class ConsultationInvoiceService
                     'quantity' => 1,
                     'unit_price' => $fee,
                     'total_price' => $fee,
+                    'taxable' => (bool) $svcType?->taxable,
                 ]);
                 $added += $fee;
             }
@@ -123,13 +125,14 @@ class ConsultationInvoiceService
                     'quantity' => 1,
                     'unit_price' => $fee,
                     'total_price' => $fee,
+                    'taxable' => (bool) $procedure?->taxable,
                 ]);
                 $added += $fee;
             }
         }
 
         if ($added > 0) {
-            $invoice->addCharges($added);
+            $invoice->recalculate($added);
         }
     }
 
@@ -148,6 +151,7 @@ class ConsultationInvoiceService
             'quantity' => 1,
             'unit_price' => $baseFee->standard_fee,
             'total_price' => $baseFee->standard_fee,
+            'taxable' => $baseFee->taxable,
         ]);
 
         return $baseFee->standard_fee;
@@ -173,6 +177,7 @@ class ConsultationInvoiceService
                 'quantity' => 1,
                 'unit_price' => $fee,
                 'total_price' => $fee,
+                'taxable' => (bool) $procedure?->taxable,
             ]);
             $total += $fee;
         }
@@ -204,6 +209,7 @@ class ConsultationInvoiceService
                 'quantity' => 1,
                 'unit_price' => $fee,
                 'total_price' => $fee,
+                'taxable' => (bool) $labType?->taxable,
             ]);
             $total += $fee;
 
@@ -243,6 +249,7 @@ class ConsultationInvoiceService
                 'quantity' => 1,
                 'unit_price' => $fee,
                 'total_price' => $fee,
+                'taxable' => (bool) $svcType?->taxable,
             ]);
             $total += $fee;
         }
