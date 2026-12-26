@@ -12,6 +12,7 @@ use App\Services\ActivityLogger;
 use App\Services\PrescriptionService;
 use App\Support\PatientId;
 use App\Support\Permissions;
+use App\Support\SafeError;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -57,11 +58,13 @@ class PrescriptionController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        // Patients see totals of their own records, staff the facility's.
+        $totals = fn () => Prescription::query()->when($user?->role === 'patient', fn ($q) => Patient::limitToOwn($q, $user));
         $stats = [
-            'total' => Prescription::count(),
-            'pending' => Prescription::where('status', 'pending')->count(),
-            'dispensed' => Prescription::where('status', 'dispensed')->count(),
-            'today' => Prescription::whereDate('prescription_date', today())->count(),
+            'total' => $totals()->count(),
+            'pending' => $totals()->where('status', 'pending')->count(),
+            'dispensed' => $totals()->where('status', 'dispensed')->count(),
+            'today' => $totals()->whereDate('prescription_date', today())->count(),
         ];
 
         return Inertia::render('Prescriptions/Index', [
@@ -91,7 +94,7 @@ class PrescriptionController extends Controller
 
             return redirect()->route('prescriptions.index')->with('success', 'Prescription created successfully. Invoice auto-generated.');
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => 'Failed to process prescription: '.$e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to process prescription: '.SafeError::message($e)]);
         }
     }
 
@@ -180,7 +183,7 @@ class PrescriptionController extends Controller
             return redirect()->route('prescriptions.show', $prescription->prescription_id)
                 ->with('success', 'Prescription updated successfully.');
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => 'Failed to update prescription: '.$e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to update prescription: '.SafeError::message($e)]);
         }
     }
 

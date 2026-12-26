@@ -13,7 +13,9 @@ use App\Models\Patient;
 use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\ActivityLogger;
+use App\Support\Csv;
 use App\Support\Permissions;
+use App\Support\SafeError;
 use App\Traits\HasBulkActions;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -55,11 +57,13 @@ class InvoiceController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        // Patients see totals of their own records, staff the facility's.
+        $totals = fn () => Invoice::query()->when($user?->role === 'patient', fn ($q) => Patient::limitToOwn($q, $user));
         $stats = [
-            'total' => Invoice::count(),
-            'unpaid' => Invoice::where('status', 'pending')->count(),
-            'paid' => Invoice::where('status', 'paid')->count(),
-            'total_amount' => Invoice::sum('total_amount'),
+            'total' => $totals()->count(),
+            'unpaid' => $totals()->where('status', 'pending')->count(),
+            'paid' => $totals()->where('status', 'paid')->count(),
+            'total_amount' => $totals()->sum('total_amount'),
         ];
 
         return Inertia::render('Invoices/Index', [
@@ -149,7 +153,7 @@ class InvoiceController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return back()->withErrors(['error' => 'Failed to create invoice: '.$e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to create invoice: '.SafeError::message($e)]);
         }
 
         ActivityLogger::log(
@@ -274,10 +278,10 @@ class InvoiceController extends Controller
 
         return response()->streamDownload(function () use ($invoices) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Invoice #', 'Patient', 'Date', 'Due Date', 'Amount', 'Status', 'Payment Method']);
+            Csv::put($handle, ['Invoice #', 'Patient', 'Date', 'Due Date', 'Amount', 'Status', 'Payment Method']);
 
             foreach ($invoices as $invoice) {
-                fputcsv($handle, [
+                Csv::put($handle, [
                     $invoice->invoice_number,
                     trim(($invoice->patient?->user?->first_name ?? '').' '.($invoice->patient?->user?->last_name ?? '')),
                     $invoice->invoice_date,

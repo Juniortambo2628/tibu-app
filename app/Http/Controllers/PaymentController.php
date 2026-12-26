@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\ActivityLogger;
 use App\Services\PaymentService;
+use App\Support\Csv;
 use App\Support\Permissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -199,10 +200,10 @@ class PaymentController extends Controller
 
         return response()->streamDownload(function () use ($payments) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Payment ID', 'Invoice #', 'Patient', 'Amount', 'Method', 'Status', 'Date', 'Reference', 'Received By']);
+            Csv::put($handle, ['Payment ID', 'Invoice #', 'Patient', 'Amount', 'Method', 'Status', 'Date', 'Reference', 'Received By']);
 
             foreach ($payments as $payment) {
-                fputcsv($handle, [
+                Csv::put($handle, [
                     $payment->payment_id,
                     $payment->invoice?->invoice_number,
                     trim(($payment->invoice?->patient?->user?->first_name ?? '').' '.($payment->invoice?->patient?->user?->last_name ?? '')),

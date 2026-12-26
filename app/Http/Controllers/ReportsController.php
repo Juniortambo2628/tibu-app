@@ -13,6 +13,7 @@ use App\Models\Patient;
 use App\Models\Payment;
 use App\Models\Prescription;
 use App\Models\Staff;
+use App\Support\Csv;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -265,13 +266,13 @@ class ReportsController extends Controller
             $handle = fopen('php://output', 'w');
 
             if ($type === 'financial') {
-                fputcsv($handle, ['Invoice #', 'Patient', 'Date', 'Amount', 'Status', 'Payment Method']);
+                Csv::put($handle, ['Invoice #', 'Patient', 'Date', 'Amount', 'Status', 'Payment Method']);
                 Invoice::with('patient.user')
                     ->whereBetween('invoice_date', [$from, $to])
                     ->orderBy('invoice_date', 'desc')
                     ->chunk(200, function ($invoices) use ($handle) {
                         foreach ($invoices as $inv) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 $inv->invoice_number,
                                 ($inv->patient->user->first_name ?? '').' '.($inv->patient->user->last_name ?? ''),
                                 $inv->invoice_date,
@@ -282,12 +283,12 @@ class ReportsController extends Controller
                         }
                     });
             } elseif ($type === 'patients') {
-                fputcsv($handle, ['Patient ID', 'Name', 'Gender', 'DOB', 'Phone', 'Email', 'Blood Group', 'Registered']);
+                Csv::put($handle, ['Patient ID', 'Name', 'Gender', 'DOB', 'Phone', 'Email', 'Blood Group', 'Registered']);
                 Patient::with('user')
                     ->whereBetween('created_at', [$range['from_dt'], $range['to_dt']])
                     ->chunk(200, function ($patients) use ($handle) {
                         foreach ($patients as $p) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 'PAT-'.$p->patient_id,
                                 ($p->user->first_name ?? '').' '.($p->user->last_name ?? ''),
                                 $p->gender ?? 'N/A',
@@ -300,13 +301,13 @@ class ReportsController extends Controller
                         }
                     });
             } elseif ($type === 'appointments') {
-                fputcsv($handle, ['Appointment ID', 'Patient', 'Doctor', 'Date', 'Time', 'Type', 'Status']);
+                Csv::put($handle, ['Appointment ID', 'Patient', 'Doctor', 'Date', 'Time', 'Type', 'Status']);
                 Appointment::with(['patient.user', 'doctor.user'])
                     ->whereBetween('appointment_date', [$from, $to])
                     ->orderBy('appointment_date', 'desc')
                     ->chunk(200, function ($appointments) use ($handle) {
                         foreach ($appointments as $a) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 $a->appointment_id,
                                 ($a->patient->user->first_name ?? '').' '.($a->patient->user->last_name ?? ''),
                                 ($a->doctor->user->first_name ?? '').' '.($a->doctor->user->last_name ?? ''),
@@ -318,13 +319,13 @@ class ReportsController extends Controller
                         }
                     });
             } elseif ($type === 'consultations') {
-                fputcsv($handle, ['Consultation ID', 'Patient', 'Doctor', 'Date', 'Diagnosis', 'Status']);
+                Csv::put($handle, ['Consultation ID', 'Patient', 'Doctor', 'Date', 'Diagnosis', 'Status']);
                 Consultation::with(['patient.user', 'doctor.user'])
                     ->whereBetween('consultation_date', [$range['from_dt'], $range['to_dt']])
                     ->orderBy('consultation_date', 'desc')
                     ->chunk(200, function ($consults) use ($handle) {
                         foreach ($consults as $c) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 $c->consultation_id,
                                 ($c->patient->user->first_name ?? '').' '.($c->patient->user->last_name ?? ''),
                                 ($c->doctor->user->first_name ?? '').' '.($c->doctor->user->last_name ?? ''),
@@ -335,13 +336,13 @@ class ReportsController extends Controller
                         }
                     });
             } elseif ($type === 'laboratory') {
-                fputcsv($handle, ['Request ID', 'Patient', 'Test', 'Request Date', 'Status', 'Priority']);
+                Csv::put($handle, ['Request ID', 'Patient', 'Test', 'Request Date', 'Status', 'Priority']);
                 LabTestRequest::with(['patient.user', 'testType'])
                     ->whereBetween('created_at', [$range['from_dt'], $range['to_dt']])
                     ->orderBy('created_at', 'desc')
                     ->chunk(200, function ($rows) use ($handle) {
                         foreach ($rows as $r) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 $r->request_id,
                                 ($r->patient->user->first_name ?? '').' '.($r->patient->user->last_name ?? ''),
                                 $r->testType->test_name ?? 'N/A',
@@ -352,13 +353,13 @@ class ReportsController extends Controller
                         }
                     });
             } elseif ($type === 'pharmacy') {
-                fputcsv($handle, ['Prescription ID', 'Patient', 'Date', 'Status', 'Medications']);
+                Csv::put($handle, ['Prescription ID', 'Patient', 'Date', 'Status', 'Medications']);
                 Prescription::with(['patient.user', 'items'])
                     ->whereBetween('prescription_date', [$from, $to])
                     ->orderBy('prescription_date', 'desc')
                     ->chunk(200, function ($rows) use ($handle) {
                         foreach ($rows as $p) {
-                            fputcsv($handle, [
+                            Csv::put($handle, [
                                 $p->prescription_id,
                                 ($p->patient->user->first_name ?? '').' '.($p->patient->user->last_name ?? ''),
                                 $p->prescription_date,

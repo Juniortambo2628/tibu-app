@@ -14,7 +14,7 @@ class FollowUpController extends Controller
         $followUps = FollowUp::with(['patient.user', 'consultation.doctor.user', 'createdBy'])
             ->filteredQuery($request)
             ->latest('follow_up_date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return FollowUpResource::collection($followUps);
     }

@@ -33,7 +33,7 @@
             <meta name="robots" content="noindex">
         @endif
 
-        @routes
+        @routes(nonce: Illuminate\Support\Facades\Vite::cspNonce())
         @viteReactRefresh
         @vite(['resources/js/site.jsx'])
 

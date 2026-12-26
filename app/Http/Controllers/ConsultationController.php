@@ -24,6 +24,7 @@ use App\Services\ConsultationInvoiceService;
 use App\Support\ParityValue;
 use App\Support\PatientId;
 use App\Support\Permissions;
+use App\Support\SafeError;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -80,11 +81,13 @@ class ConsultationController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        // Patients see totals of their own records, staff the facility's.
+        $totals = fn () => Consultation::query()->when($user?->role === 'patient', fn ($q) => Patient::limitToOwn($q, $user));
         $stats = [
-            'total' => Consultation::count(),
-            'in_progress' => Consultation::where('consultation_status', 'in_progress')->count(),
-            'completed' => Consultation::where('consultation_status', 'completed')->count(),
-            'today' => Consultation::whereDate('consultation_date', today())->count(),
+            'total' => $totals()->count(),
+            'in_progress' => $totals()->where('consultation_status', 'in_progress')->count(),
+            'completed' => $totals()->where('consultation_status', 'completed')->count(),
+            'today' => $totals()->whereDate('consultation_date', today())->count(),
         ];
 
         return Inertia::render('Consultations/Index', [
@@ -102,12 +105,6 @@ class ConsultationController extends Controller
     {
         $appointmentId = $request->query('appointment_id');
         $patientId = $request->query('patient_id');
-
-        Log::info('Consultation Create Request', [
-            'appointment_id' => $appointmentId,
-            'patient_id' => $patientId,
-            'url' => $request->fullUrl(),
-        ]);
 
         // Auto-redirect if an active draft already exists for this patient/appointment to prevent duplication
         if ($appointmentId || $patientId) {
@@ -214,11 +211,6 @@ class ConsultationController extends Controller
      */
     public function store(StoreConsultationRequest $request)
     {
-        Log::info('Consultation Store Attempt', [
-            'data' => $request->all(),
-            'user' => Auth::id(),
-        ]);
-
         DB::beginTransaction();
         try {
             $data = $request->validated();
@@ -266,13 +258,11 @@ class ConsultationController extends Controller
             DB::rollBack();
 
             Log::error('Consultation store failed', [
-                'message' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-                'data' => $request->except(['password']),
                 'user_id' => Auth::id(),
+                ...SafeError::context($e),
             ]);
 
-            return back()->withErrors(['error' => 'Failed to create consultation: '.$e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to create consultation: '.SafeError::message($e)]);
         }
 
         ActivityLogger::log(
@@ -488,13 +478,11 @@ class ConsultationController extends Controller
 
             Log::error('Consultation update failed', [
                 'consultation_id' => $id,
-                'message' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-                'data' => $request->except(['password']),
                 'user_id' => Auth::id(),
+                ...SafeError::context($e),
             ]);
 
-            return back()->withErrors(['error' => 'Failed to update consultation: '.$e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to update consultation: '.SafeError::message($e)]);
         }
     }
 

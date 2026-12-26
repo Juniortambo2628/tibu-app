@@ -75,7 +75,11 @@ const pages = {
         queue: [{ id: 1, queue_number: 'A1', visit_type: 'walk_in', status: 'waiting', patient }],
         patients: [],
     },
-    'Settings/ApiTokens': { tokens: [{ id: 1, name: 'Lab sync', created_at: '2026-10-01', last_used_at: null }] },
+    'Settings/ApiTokens': {
+        tokens: [{ id: 1, name: 'Lab sync', created_at: '2026-10-01', expires_at: '2026-12-30', last_used_at: null }],
+        lifetimes: [30, 90, 365],
+        defaultLifetime: 90,
+    },
     'DoctorBlockOuts/Index': {
         blockOuts: {
             data: [{ id: 1, block_date: '2026-10-20', doctor: { user: { first_name: 'A', last_name: 'B' } } }],
