@@ -56,6 +56,8 @@ class LabController extends Controller
         $query = $this->scopedRequestsQuery($user)->with([
             'patient.user',
             'doctor.user',
+            // Only the name: shown when a request has no ordering doctor.
+            'requestedBy:user_id,first_name,last_name,role_id',
             'testType',
             'assignedTo',
             'verifiedBy',

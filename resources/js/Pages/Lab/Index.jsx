@@ -93,7 +93,15 @@ export default function LabRequestsIndex({ requests, filters, stats = {}, auth }
             {
                 header: 'Requested By',
                 accessorKey: 'doctor.user.last_name',
-                cell: ({ row }) => <TableCellSub>Dr. {row.original.doctor?.user?.last_name || 'System'}</TableCellSub>,
+                cell: ({ row }) => {
+                    // The ordering doctor; older requests without one show who placed them.
+                    const doctor = row.original.doctor?.user;
+                    const by = row.original.requestedBy;
+                    if (doctor) return <TableCellSub>Dr. {doctor.last_name}</TableCellSub>;
+                    return (
+                        <TableCellSub>{by ? `${by.first_name ?? ''} ${by.last_name ?? ''}`.trim() : '—'}</TableCellSub>
+                    );
+                },
             },
             {
                 header: 'Actions',

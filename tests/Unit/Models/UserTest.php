@@ -89,4 +89,15 @@ class UserTest extends TestCase
         $this->assertNotNull($user->roleRelation);
         $this->assertSame('pharmacist', $user->roleRelation->role_name);
     }
+
+    public function test_google_tokens_are_never_serialized(): void
+    {
+        $user = (new User)->forceFill([
+            'google_token' => 'access-token',
+            'google_refresh_token' => 'refresh-token',
+        ]);
+
+        $this->assertArrayNotHasKey('google_token', $user->toArray());
+        $this->assertArrayNotHasKey('google_refresh_token', $user->toArray());
+    }
 }
