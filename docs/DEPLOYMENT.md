@@ -51,8 +51,11 @@ caches → atomic switch → PHP-FPM reload → PM2 restart → verify `GET /up`
 | `VPS_HOST` / `VPS_PORT` / `VPS_USER` | the server's address, SSH port and login (same as other projects) |
 | `VPS_SSH_KEY` | the shared private deploy key |
 | `VPS_KNOWN_HOSTS` | output of `ssh-keyscan -p <port> <host>` |
-| `PROD_ENV` | the full production `.env` (template below) |
+| `PROD_ENV` | optional: the full production `.env` (template below). When it isn't set, a deploy keeps the server's own `.env` |
 | `KIT_TOKEN` | only if OKJT becomes private: fine-grained PAT with read access to OKJT contents |
+
+Deploys run only while the repository **variable** `DEPLOY_ENABLED` is `true`
+(same settings page, Variables tab).
 
 ### `PROD_ENV` template
 
