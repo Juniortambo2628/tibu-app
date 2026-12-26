@@ -9,9 +9,12 @@ import { formatLabel } from '@/Utils/formatUtils';
 import { BUTTON_ACCENT, BUTTON_SM } from '@/Ui/Buttons';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
+import Notice from '@/Ui/Notice';
+import useConfirmAction from '@/Hooks/useConfirmAction';
 
-export default function Show({ prescription, auth }) {
+export default function Show({ prescription, shortages = [], auth }) {
     const isDoctorOrAdmin = ['doctor', 'admin'].includes(auth.user.role);
+    const confirmAction = useConfirmAction();
     const [isVoidModalOpen, setIsVoidModalOpen] = useState(false);
 
     const columns = [
@@ -42,6 +45,11 @@ export default function Show({ prescription, auth }) {
             accessorKey: 'duration',
             cell: (info) => <span className="text-muted font-semibold text-xs">{info.getValue()}</span>,
         },
+        {
+            header: 'Quantity',
+            accessorKey: 'quantity',
+            cell: (info) => <span className="text-body font-semibold text-sm">{info.getValue()}</span>,
+        },
     ];
 
     const {
@@ -53,6 +61,19 @@ export default function Show({ prescription, auth }) {
     } = useForm({
         void_reason: '',
     });
+
+    const dispense = async () => {
+        const partly = shortages.length > 0;
+        if (
+            partly &&
+            !(await confirmAction(
+                'Give out only what is in stock? The invoice will be lowered to match, and the rest needs a new prescription.',
+            ))
+        ) {
+            return;
+        }
+        router.post(route('prescriptions.dispense', prescription.prescription_id), { partly });
+    };
 
     const handleVoid = (e) => {
         e.preventDefault();
@@ -145,15 +166,25 @@ export default function Show({ prescription, auth }) {
                                 </div>
                             )}
 
+                            {prescription.status === 'pending' && shortages.length > 0 && (
+                                <Notice tone="warning" title="Not enough in stock" className="mt-6 text-left">
+                                    <ul className="mb-0">
+                                        {shortages.map((medicine) => (
+                                            <li key={medicine.name}>
+                                                {medicine.name}: {medicine.available} of {medicine.needed}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </Notice>
+                            )}
                             {auth.user.role === 'pharmacist' && prescription.status === 'pending' && (
                                 <button
-                                    onClick={() =>
-                                        router.post(route('prescriptions.dispense', prescription.prescription_id))
-                                    }
+                                    type="button"
+                                    onClick={dispense}
                                     className={cx(BUTTON_ACCENT, 'mt-6 w-full justify-center')}
                                 >
                                     <Icon name="check-circle" className="mr-2" />
-                                    Mark as Dispensed
+                                    {shortages.length > 0 ? 'Dispense what is in stock' : 'Mark as Dispensed'}
                                 </button>
                             )}
                         </div>

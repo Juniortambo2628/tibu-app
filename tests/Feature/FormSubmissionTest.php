@@ -189,13 +189,13 @@ class FormSubmissionTest extends TestCase
     public function test_appointment_store_with_all_types(): void
     {
         $countBefore = \DB::table('appointments')->count();
-        foreach (\App\Models\Appointment::APPOINTMENT_TYPES as $type) {
+        foreach (\App\Models\Appointment::APPOINTMENT_TYPES as $hour => $type) {
             $response = $this->actingAs($this->doctorUser)
                 ->post(route('appointments.store'), [
                     'patient_id' => $this->patient->patient_id,
                     'doctor_id' => $this->doctor->staff_id,
                     'appointment_date' => now()->addDays(2)->format('Y-m-d'),
-                    'appointment_time' => '14:00',
+                    'appointment_time' => sprintf('%02d:00', 9 + $hour),
                     'appointment_type' => $type,
                     'reason' => "Test appointment type: $type",
                 ]);

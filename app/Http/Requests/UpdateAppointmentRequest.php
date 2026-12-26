@@ -25,7 +25,7 @@ class UpdateAppointmentRequest extends FormRequest
         return [
             'status' => 'sometimes|in:scheduled,confirmed,completed,cancelled,no_show,arrived',
             'appointment_date' => 'sometimes|date',
-            'appointment_time' => 'sometimes',
+            'appointment_time' => ['sometimes', 'required', 'string', 'regex:/^([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/'],
             'notes' => 'nullable|string',
         ];
     }

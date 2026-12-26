@@ -93,6 +93,23 @@ class Invoice extends Model
         return $this->hasMany(Payment::class, 'invoice_id', 'invoice_id');
     }
 
+    /** Statuses with money still to come. */
+    public const UNPAID = ['pending', 'partially_paid', 'overdue'];
+
+    public function scopeUnpaid(Builder $query): Builder
+    {
+        return $query->whereIn('status', self::UNPAID);
+    }
+
+    /** What is still to come on these invoices, less what was already paid. */
+    public static function outstanding(Builder $unpaid): float
+    {
+        $ids = (clone $unpaid)->pluck('invoice_id');
+
+        return round((float) (clone $unpaid)->sum('total_amount')
+            - (float) Payment::completed()->whereIn('invoice_id', $ids)->sum('amount'), 2);
+    }
+
     /** Money received, or waiting to be confirmed: the invoice must stay. */
     public function hasPayments(): bool
     {

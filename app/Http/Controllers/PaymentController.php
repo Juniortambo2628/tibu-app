@@ -15,6 +15,7 @@ use App\Support\Permissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -62,7 +63,7 @@ class PaymentController extends Controller
         }
 
         $pendingInvoices = Invoice::with(['patient.user', 'payments'])
-            ->whereIn('status', ['pending', 'partially_paid', 'overdue'])
+            ->unpaid()
             ->latest()
             ->limit(50)
             ->get();
@@ -81,6 +82,10 @@ class PaymentController extends Controller
         $status = $validated['payment_status'] ?? 'completed';
 
         $payment = DB::transaction(function () use ($validated, $status) {
+            if ($status === 'completed') {
+                PaymentService::lockForPayment((int) $validated['invoice_id'], (float) $validated['amount']);
+            }
+
             $payment = Payment::create([
                 'invoice_id' => $validated['invoice_id'],
                 'amount' => $validated['amount'],
@@ -144,18 +149,30 @@ class PaymentController extends Controller
             return back()->with('error', 'Payment is already completed.');
         }
 
-        $remaining = PaymentService::remainingBalance($payment->invoice);
-        if ((float) $payment->amount > $remaining) {
-            return back()->with('error', 'Payment amount exceeds remaining invoice balance.');
-        }
+        try {
+            $changed = DB::transaction(function () use ($payment) {
+                $invoice = PaymentService::lockForPayment($payment->invoice_id, 0);
+                $payment->refresh();
+                if ($payment->payment_status === 'completed') {
+                    return false;
+                }
+                PaymentService::lockForPayment($payment->invoice_id, (float) $payment->amount);
+                $payment->update([
+                    'payment_status' => 'completed',
+                    'status' => 'completed',
+                ]);
+                PaymentService::syncInvoiceStatus($invoice);
 
-        DB::transaction(function () use ($payment) {
-            $payment->update([
-                'payment_status' => 'completed',
-                'status' => 'completed',
-            ]);
-            PaymentService::syncInvoiceStatus($payment->invoice);
-        });
+                return true;
+            });
+        } catch (ValidationException $e) {
+            return back()->with('error', isset($e->errors()['amount'])
+                ? 'Payment amount exceeds remaining invoice balance.'
+                : $e->getMessage());
+        }
+        if (! $changed) {
+            return back()->with('error', 'Payment is already completed.');
+        }
 
         ActivityLogger::log(
             'billing',

@@ -8,12 +8,13 @@ use App\Http\Resources\PrescriptionResource;
 use App\Models\Patient;
 use App\Models\Prescription;
 use App\Models\Setting;
-use App\Services\ActivityLogger;
 use App\Services\PrescriptionService;
 use App\Support\PatientId;
 use App\Support\Permissions;
 use App\Support\SafeError;
 use App\Traits\HasBulkActions;
+use DomainException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -90,9 +91,12 @@ class PrescriptionController extends Controller
     public function store(StorePrescriptionRequest $request)
     {
         try {
-            PrescriptionService::create($request->validated());
+            $prescription = PrescriptionService::create($request->validated());
+            $short = PrescriptionService::shortagesFor($prescription);
 
-            return redirect()->route('prescriptions.index')->with('success', 'Prescription created successfully. Invoice auto-generated.');
+            return redirect()->route('prescriptions.index')
+                ->with('success', 'Prescription created successfully.')
+                ->with('info', $short === [] ? null : 'Not enough in stock yet: '.PrescriptionService::describe($short).'.');
         } catch (\Exception $e) {
             return back()->withErrors(['error' => 'Failed to process prescription: '.SafeError::message($e)]);
         }
@@ -110,6 +114,7 @@ class PrescriptionController extends Controller
 
         return Inertia::render('Prescriptions/Show', [
             'prescription' => PrescriptionResource::make($prescription),
+            'shortages' => Auth::user()->role === 'patient' ? [] : PrescriptionService::shortagesFor($prescription),
         ]);
     }
 
@@ -139,7 +144,11 @@ class PrescriptionController extends Controller
             return back()->withErrors(['error' => 'Prescription is already dispensed or cancelled.']);
         }
 
-        PrescriptionService::dispense($prescription);
+        try {
+            PrescriptionService::dispense($prescription, $request->boolean('partly'));
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage())->withErrors(['error' => $e->getMessage()]);
+        }
 
         return back()->with('success', 'Prescription marked as dispensed.');
     }
@@ -182,6 +191,8 @@ class PrescriptionController extends Controller
 
             return redirect()->route('prescriptions.show', $prescription->prescription_id)
                 ->with('success', 'Prescription updated successfully.');
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage())->withErrors(['error' => $e->getMessage()]);
         } catch (\Exception $e) {
             return back()->withErrors(['error' => 'Failed to update prescription: '.SafeError::message($e)]);
         }
@@ -191,23 +202,11 @@ class PrescriptionController extends Controller
     {
         $validated = $request->validated();
 
-        $prescription = Prescription::findOrFail($id);
-
-        $prescription->update([
-            'is_voided' => true,
-            'void_reason' => $validated['void_reason'],
-            'voided_by' => Auth::id(),
-            'voided_at' => now(),
-        ]);
-
-        ActivityLogger::log(
-            'pharmacy',
-            "Prescription {$prescription->prescription_number} voided: {$validated['void_reason']}",
-            ['prescription_id' => $prescription->prescription_id],
-            Auth::user(),
-            $prescription,
-            [$prescription->patient->user_id, 1]
-        );
+        try {
+            PrescriptionService::void(Prescription::findOrFail($id), $validated['void_reason']);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()->route('prescriptions.index')->with('success', 'Prescription has been voided.');
     }
@@ -218,28 +217,28 @@ class PrescriptionController extends Controller
     protected function bulkActionMap(): array
     {
         return [
-            'dispense' => function (array $ids, int $count) {
-                $updated = $this->bulkProcessWithLog(
-                    Prescription::class, 'prescription_id', $ids,
-                    fn ($item) => $item->status !== 'dispensed' && ! $item->is_voided,
-                    fn ($item) => ['status' => 'dispensed', 'dispensed_by' => Auth::id(), 'dispensed_at' => now()],
-                    'pharmacy', 'Prescription',
-                    fn ($item) => [$item->patient->user_id, 1]
-                );
-
-                return redirect()->back()->with('success', "{$updated} prescription(s) dispensed.");
-            },
-            'void' => function (array $ids, int $count) {
-                $updated = $this->bulkProcessWithLog(
-                    Prescription::class, 'prescription_id', $ids,
-                    fn ($item) => ! $item->is_voided && $item->status !== 'dispensed',
-                    fn ($item) => ['is_voided' => true, 'void_reason' => 'Bulk voided via toolbar', 'voided_by' => Auth::id(), 'voided_at' => now()],
-                    'pharmacy', 'Prescription',
-                    fn ($item) => [$item->patient->user_id, 1]
-                );
-
-                return redirect()->back()->with('success', "{$updated} prescription(s) voided.");
-            },
+            'dispense' => fn (array $ids) => $this->each($ids, 'dispensed', fn ($item) => PrescriptionService::dispense($item)),
+            'void' => fn (array $ids) => $this->each($ids, 'voided', fn ($item) => PrescriptionService::void($item, 'Bulk voided via toolbar')),
         ];
+    }
+
+    /** One by one, each on its own: those that can't change are kept, with the reason. */
+    private function each(array $ids, string $done, callable $change): RedirectResponse
+    {
+        $changed = 0;
+        $kept = [];
+
+        foreach (Prescription::whereKey($ids)->orderBy('prescription_id')->get() as $prescription) {
+            try {
+                $change($prescription);
+                $changed++;
+            } catch (DomainException $e) {
+                $kept[] = 'RX-'.str_pad((string) $prescription->prescription_id, 5, '0', STR_PAD_LEFT).': '.$e->getMessage();
+            }
+        }
+
+        return back()
+            ->with('success', $changed > 0 ? "{$changed} prescription(s) {$done}." : null)
+            ->with('error', $kept === [] ? null : count($kept).' kept. '.implode(' ', $kept));
     }
 }

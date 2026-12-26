@@ -323,7 +323,7 @@ class PatientClinicalWorkflowTest extends TestCase
         $this->assertEquals('completed', $consultation->consultation_status);
 
         $invoice->refresh();
-        $expectedTotalAfterPrescription = $expectedTotal + (float) $this->medication->price_per_unit;
+        $expectedTotalAfterPrescription = $expectedTotal + 15 * (float) $this->medication->price_per_unit; // three times daily for 5 days
         $this->assertEqualsWithDelta($expectedTotalAfterPrescription, (float) $invoice->total_amount, 0.01);
         $this->assertTrue($invoice->items->contains('item_type', 'medication'));
 

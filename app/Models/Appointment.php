@@ -6,6 +6,8 @@ use App\Traits\DescribesActivity;
 use App\Traits\HasStatusScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
@@ -135,6 +137,42 @@ class Appointment extends Model
     public function scopePending($query)
     {
         return $query->where('status', 'pending');
+    }
+
+    /** Statuses that leave the doctor's time free. */
+    public const FREES_SLOT = ['cancelled', 'no_show'];
+
+    /**
+     * Hold a doctor's diary until the booking is saved, and refuse a time that
+     * is taken. Call inside a transaction.
+     *
+     * @throws ValidationException
+     */
+    public static function claimSlot(?int $doctorId, string $date, ?string $time, string $field = 'appointment_time', ?int $except = null): void
+    {
+        if (! $doctorId || ! $time) {
+            return;
+        }
+
+        Staff::whereKey($doctorId)->lockForUpdate()->first();
+
+        // A locking read: it sees what was saved while this waited for the diary.
+        if (self::slotTaken($doctorId, $date, $time, $except, locking: true)) {
+            throw ValidationException::withMessages([
+                $field => 'That time is already booked for this doctor. Please choose another time.',
+            ]);
+        }
+    }
+
+    public static function slotTaken(int $doctorId, string $date, string $time, ?int $except = null, bool $locking = false): bool
+    {
+        return static::where('doctor_id', $doctorId)
+            ->whereDate('appointment_date', $date)
+            ->where('appointment_time', Carbon::parse($time)->format('H:i:s'))
+            ->whereNotIn('status', self::FREES_SLOT)
+            ->when($except, fn ($query) => $query->whereKeyNot($except))
+            ->when($locking, fn ($query) => $query->lockForUpdate())
+            ->exists();
     }
 
     /** Only a booking that nothing else refers to; the rest is cancelled instead. */

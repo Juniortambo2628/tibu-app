@@ -15,6 +15,7 @@ class InvoiceItem extends Model
         'invoice_id',
         'item_type',
         'item_id_ref',
+        'prescription_id',
         'description',
         'quantity',
         'unit_price',

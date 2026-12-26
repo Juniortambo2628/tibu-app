@@ -19,6 +19,7 @@ class PrescriptionItem extends Model
         'dosage',
         'frequency',
         'quantity',
+        'stock_taken',
         'duration',
         'instructions',
         'status',
@@ -27,6 +28,8 @@ class PrescriptionItem extends Model
     ];
 
     protected $casts = [
+        'quantity' => 'integer',
+        'stock_taken' => 'integer',
         'dispensed_at' => 'datetime',
     ];
 

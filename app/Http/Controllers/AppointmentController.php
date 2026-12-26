@@ -22,6 +22,7 @@ use App\Support\Permissions;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -74,6 +75,19 @@ class AppointmentController extends Controller
         $validated = $request->validated();
         Appointment::releaseExpiredTelehealthHolds();
 
+        // Assign to the first doctor for now.
+        $doctor = Staff::whereHas('user', function ($q) {
+            $q->whereHas('roleRelation', function ($r) {
+                $r->where('role_name', 'doctor');
+            });
+        })->first();
+        $appointment_type = ($validated['type'] ?? '') === 'telehealth' ? 'telehealth' : 'consultation';
+
+        // Before an account is made for someone whose booking can't be taken.
+        if ($doctor && Appointment::slotTaken($doctor->staff_id, $validated['date'], $validated['time'])) {
+            return back()->withErrors(['time' => 'That time is no longer available. Please choose another time.']);
+        }
+
         // 1. Check if user exists
         $user = User::where('email', $validated['email'])->first();
 
@@ -119,38 +133,23 @@ class AppointmentController extends Controller
         }
 
         // 4. Create Appointment
-        // Assign to a default doctor or rotate? For now, pick the first available doctor or leave null if constraints allow.
-        // Looking at schema, doctor_id might be required. Let's find a default doctor or making it nullable if DB allows.
-        // Assuming strict schema, let's pick the first doctor.
-        $doctor = Staff::whereHas('user', function ($q) {
-            $q->whereHas('roleRelation', function ($r) {
-                $r->where('role_name', 'doctor');
-            });
-        })->first();
+        $appointment = DB::transaction(function () use ($validated, $patient, $doctor, $user, $appointment_type) {
+            Appointment::claimSlot($doctor?->staff_id, $validated['date'], $validated['time'], 'time');
 
-        $appointment_type = ($validated['type'] ?? '') === 'telehealth' ? 'telehealth' : 'consultation';
-
-        if ($appointment_type === 'telehealth' && Appointment::where('doctor_id', $doctor?->staff_id)
-            ->whereDate('appointment_date', $validated['date'])
-            ->where('appointment_time', $validated['time'])
-            ->whereNotIn('status', ['cancelled', 'no_show'])
-            ->exists()) {
-            return back()->withErrors(['time' => 'That telehealth time is no longer available. Please choose another time.']);
-        }
-
-        $appointment = Appointment::create([
-            'patient_id' => $patient->patient_id,
-            'doctor_id' => $doctor ? $doctor->staff_id : 1, // Fallback to 1 if no doctor found (risky but needed)
-            'appointment_date' => $validated['date'],
-            'appointment_time' => $validated['time'],
-            'appointment_type' => $appointment_type,
-            'reason' => $validated['reason'],
-            'status' => 'pending', // Guest appointments start as pending
-            'created_by' => $user->user_id, // Self-created
-            'telehealth_payment_amount' => $appointment_type === 'telehealth' ? FacilityBranding::telehealthFee() : null,
-            'telehealth_payment_expires_at' => $appointment_type === 'telehealth' ? now()->addMinutes(15) : null,
-            'telehealth_payment_token' => $appointment_type === 'telehealth' ? Str::random(64) : null,
-        ]);
+            return Appointment::create([
+                'patient_id' => $patient->patient_id,
+                'doctor_id' => $doctor ? $doctor->staff_id : 1, // Fallback to 1 if no doctor found (risky but needed)
+                'appointment_date' => $validated['date'],
+                'appointment_time' => $validated['time'],
+                'appointment_type' => $appointment_type,
+                'reason' => $validated['reason'],
+                'status' => 'pending', // Guest appointments start as pending
+                'created_by' => $user->user_id, // Self-created
+                'telehealth_payment_amount' => $appointment_type === 'telehealth' ? FacilityBranding::telehealthFee() : null,
+                'telehealth_payment_expires_at' => $appointment_type === 'telehealth' ? now()->addMinutes(15) : null,
+                'telehealth_payment_token' => $appointment_type === 'telehealth' ? Str::random(64) : null,
+            ]);
+        });
 
         // Send payment notification for telehealth guest appointments
         if ($appointment_type === 'telehealth' && $user->email) {
@@ -344,7 +343,12 @@ class AppointmentController extends Controller
             $validated['telehealth_payment_token'] = Str::random(64);
         }
 
-        $appointment = Appointment::create($validated);
+        Appointment::releaseExpiredTelehealthHolds();
+        $appointment = DB::transaction(function () use ($validated) {
+            Appointment::claimSlot((int) $validated['doctor_id'], $validated['appointment_date'], $validated['appointment_time']);
+
+            return Appointment::create($validated);
+        });
 
         // Send payment notification for telehealth appointments
         if (($validated['appointment_type'] ?? '') === Appointment::TYPE_TELEHEALTH) {
@@ -399,7 +403,22 @@ class AppointmentController extends Controller
     {
         $appointment = Appointment::findOrFail($id);
         $validated = $request->validated();
-        $appointment->update($validated);
+
+        DB::transaction(function () use ($appointment, $validated) {
+            $moved = array_intersect_key($validated, array_flip(['appointment_date', 'appointment_time'])) !== [];
+            $reopened = in_array($appointment->status, Appointment::FREES_SLOT, true);
+            $holdsSlot = ! in_array($validated['status'] ?? $appointment->status, Appointment::FREES_SLOT, true);
+
+            if ($holdsSlot && ($moved || $reopened)) {
+                Appointment::claimSlot(
+                    $appointment->doctor_id,
+                    $validated['appointment_date'] ?? $appointment->appointment_date,
+                    $validated['appointment_time'] ?? $appointment->appointment_time,
+                    except: $appointment->appointment_id,
+                );
+            }
+            $appointment->update($validated);
+        });
 
         ActivityLogger::log(
             'appointments',
@@ -436,19 +455,39 @@ class AppointmentController extends Controller
     public function checkIn($id)
     {
         $appointment = Appointment::with(['patient.user', 'doctor.user'])->findOrFail($id);
-        $appointment->update(['status' => 'arrived']);
-        PatientQueue::enqueue($appointment->patient_id, $appointment->appointment_id, Auth::id());
 
-        $consultation = Consultation::create([
-            'patient_id' => $appointment->patient_id,
-            'doctor_id' => $appointment->doctor_id,
-            'appointment_id' => $appointment->appointment_id,
-            'consultation_date' => now(),
-            'consultation_status' => 'in_progress',
-            'diagnosis' => null,
-            'complaint' => $appointment->reason_for_visit ?? null,
-            'created_by' => Auth::id(),
-        ]);
+        if (in_array($appointment->status, Appointment::FREES_SLOT, true)) {
+            return back()->with('error', 'This appointment was cancelled or missed. Reschedule it first.');
+        }
+
+        $consultation = DB::transaction(function () use ($appointment) {
+            // Locked, so two clicks can't open two consultations.
+            Appointment::whereKey($appointment->appointment_id)->lockForUpdate()->first();
+            $existing = Consultation::where('appointment_id', $appointment->appointment_id)->oldest('consultation_id')->lockForUpdate()->first();
+            if ($existing) {
+                return $existing;
+            }
+
+            $appointment->update(['status' => 'arrived']);
+            PatientQueue::enqueue($appointment->patient_id, $appointment->appointment_id, Auth::id());
+
+            return Consultation::create([
+                'patient_id' => $appointment->patient_id,
+                'doctor_id' => $appointment->doctor_id,
+                'appointment_id' => $appointment->appointment_id,
+                'consultation_date' => now(),
+                'consultation_status' => 'in_progress',
+                'diagnosis' => null,
+                'complaint' => $appointment->reason_for_visit ?? null,
+                'created_by' => Auth::id(),
+            ]);
+        });
+
+        if (! $consultation->wasRecentlyCreated) {
+            return redirect()
+                ->route($consultation->consultation_status === 'in_progress' ? 'consultations.edit' : 'consultations.show', $consultation->consultation_id)
+                ->with('info', 'This patient was already checked in. This is their consultation.');
+        }
 
         ActivityLogger::log(
             'consultations',
@@ -523,9 +562,16 @@ class AppointmentController extends Controller
     {
         return [
             'confirm' => function (array $ids, int $count) {
-                Appointment::whereIn('appointment_id', $ids)->update(['status' => 'confirmed']);
+                // A cancelled booking's time may be someone else's by now.
+                $open = Appointment::whereIn('appointment_id', $ids)->whereNotIn('status', Appointment::FREES_SLOT);
+                $confirmed = (clone $open)->count();
+                $open->update(['status' => 'confirmed']);
+                $kept = $count - $confirmed;
 
-                return redirect()->back()->with('success', "{$count} appointment(s) confirmed.");
+                return redirect()->back()->with(
+                    $confirmed > 0 ? 'success' : 'error',
+                    "{$confirmed} appointment(s) confirmed.".($kept > 0 ? " {$kept} cancelled or missed one(s) kept: reschedule those instead." : '')
+                );
             },
             'cancel' => function (array $ids, int $count) {
                 Appointment::whereIn('appointment_id', $ids)->update(['status' => 'cancelled']);

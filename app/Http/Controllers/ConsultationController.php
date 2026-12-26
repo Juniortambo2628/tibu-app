@@ -8,19 +8,19 @@ use App\Http\Resources\ConsultationResource;
 use App\Models\Appointment;
 use App\Models\Consultation;
 use App\Models\Invoice;
-use App\Models\InvoiceItem;
 use App\Models\LabTestType;
 use App\Models\MedicalProcedure;
 use App\Models\Medication;
 use App\Models\Patient;
 use App\Models\Prescription;
-use App\Models\PrescriptionItem;
 use App\Models\Setting;
 use App\Models\Staff;
 use App\Models\User;
 use App\Models\Vital;
 use App\Services\ActivityLogger;
 use App\Services\ConsultationInvoiceService;
+use App\Services\PaymentService;
+use App\Services\PrescriptionService;
 use App\Support\ParityValue;
 use App\Support\PatientId;
 use App\Support\Permissions;
@@ -30,6 +30,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class ConsultationController extends Controller
@@ -207,6 +208,34 @@ class ConsultationController extends Controller
     }
 
     /**
+     * A new consultation, or the empty one that check-in opened for the same
+     * appointment. An appointment has one consultation.
+     *
+     * @throws ValidationException
+     */
+    private function openConsultation(array $data): Consultation
+    {
+        if (! empty($data['appointment_id'])) {
+            Appointment::whereKey($data['appointment_id'])->lockForUpdate()->first();
+            $existing = Consultation::where('appointment_id', $data['appointment_id'])->oldest('consultation_id')->lockForUpdate()->first();
+
+            // Saving a consultation always fills in the diagnosis, if only with ''.
+            if ($existing && ($existing->diagnosis !== null || $existing->invoices()->withVoided()->exists())) {
+                throw ValidationException::withMessages([
+                    'appointment_id' => 'This appointment already has a consultation. Open that one to add to it.',
+                ]);
+            }
+            if ($existing) {
+                $existing->update($data);
+
+                return $existing;
+            }
+        }
+
+        return Consultation::create($data);
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreConsultationRequest $request)
@@ -242,7 +271,7 @@ class ConsultationController extends Controller
                 $data['appointment_id'] = null;
             }
 
-            $consultation = Consultation::create($data);
+            $consultation = $this->openConsultation($data);
 
             ConsultationInvoiceService::createForConsultation($data, $consultation->consultation_id);
 
@@ -254,6 +283,10 @@ class ConsultationController extends Controller
 
             DB::commit();
 
+        } catch (ValidationException $e) {
+            DB::rollBack();
+
+            throw $e;
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -397,61 +430,40 @@ class ConsultationController extends Controller
 
         DB::beginTransaction();
         try {
+            // Locked, so saving twice at once can't bill the visit twice.
+            $consultation = Consultation::lockForUpdate()->findOrFail($id);
+            $wasOpen = $consultation->consultation_status === 'in_progress';
             $consultation->update($data);
 
-            // Process any NEW items added during this edit session
-            $invoice = Invoice::withoutGlobalScope('not_voided')
+            // The visit's own invoice, not one a prescription made for itself.
+            $invoices = Invoice::withVoided()
                 ->where('consultation_id', $consultation->consultation_id)
-                ->where('is_voided', false)
-                ->first();
+                ->where(fn ($q) => $q->whereNull('notes')->orWhere('notes', 'not like', PrescriptionService::INVOICE_NOTE.'%'))
+                ->orderBy('invoice_id')
+                ->get();
+            $invoice = $invoices->firstWhere('is_voided', false);
+            $items = [...$data, 'patient_id' => $consultation->patient_id];
 
             if ($invoice) {
-                ConsultationInvoiceService::addNewItemsToExisting(
-                    $invoice,
-                    $data,
-                    $consultation->consultation_id
-                );
+                // Process any NEW items added during this edit session
+                ConsultationInvoiceService::addNewItemsToExisting($invoice, $items, $consultation->consultation_id);
+                PaymentService::syncAfterChange($invoice->refresh());
+            } elseif ($wasOpen && $invoices->isEmpty()) {
+                // A visit opened at check-in is billed the first time it is saved.
+                $invoice = ConsultationInvoiceService::createForConsultation($items, $consultation->consultation_id);
             }
 
-            // Create new prescriptions
+            $short = [];
             if (! empty($data['requested_prescriptions'])) {
-                $prescription = Prescription::create([
+                $short = PrescriptionService::shortagesFor(PrescriptionService::create([
                     'consultation_id' => $consultation->consultation_id,
                     'patient_id' => $consultation->patient_id,
-                    'prescribed_by' => Auth::id(),
                     'prescription_date' => now(),
-                    'status' => 'pending',
                     'notes' => 'Prescribed during consultation edit',
-                ]);
-
-                foreach ($data['requested_prescriptions'] as $rx) {
-                    $medId = $rx['medication_id'] ?? null;
-                    $medication = $medId ? Medication::find($medId) : null;
-
-                    PrescriptionItem::create([
-                        'prescription_id' => $prescription->prescription_id,
-                        'medication_id' => $medId,
-                        'dosage' => $rx['dosage'] ?? '',
-                        'frequency' => $rx['frequency'] ?? '',
-                        'quantity' => 1,
-                        'duration' => $rx['duration'] ?? '',
-                        'instructions' => $rx['instructions'] ?? '',
-                    ]);
-
-                    if ($invoice && $medication) {
-                        InvoiceItem::create([
-                            'invoice_id' => $invoice->invoice_id,
-                            'item_type' => 'medication',
-                            'item_id_ref' => $medId,
-                            'description' => 'Rx: '.$medication->medication_name.' '.($medication->strength ?? ''),
-                            'quantity' => 1,
-                            'unit_price' => $medication->price_per_unit ?? 0,
-                            'total_price' => $medication->price_per_unit ?? 0,
-                        ]);
-                        $invoice->increment('total_amount', $medication->price_per_unit ?? 0);
-                    }
-                }
+                    'items' => $data['requested_prescriptions'],
+                ], $invoice));
             }
+            $stockNote = $short === [] ? null : 'Not enough in stock yet: '.PrescriptionService::describe($short).'.';
 
             $status = $data['consultation_status'] ?? $consultation->consultation_status;
 
@@ -469,10 +481,10 @@ class ConsultationController extends Controller
             DB::commit();
 
             if ($status === 'in_progress') {
-                return redirect()->back()->with('success', 'Progress saved successfully.');
+                return redirect()->back()->with('success', 'Progress saved successfully.')->with('info', $stockNote);
             }
 
-            return redirect()->route('dashboard')->with('success', 'Consultation concluded successfully.');
+            return redirect()->route('dashboard')->with('success', 'Consultation concluded successfully.')->with('info', $stockNote);
         } catch (\Exception $e) {
             DB::rollBack();
 
