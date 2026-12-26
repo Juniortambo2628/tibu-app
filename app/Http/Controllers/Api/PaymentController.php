@@ -14,7 +14,7 @@ class PaymentController extends Controller
         $payments = Payment::with(['invoice.patient.user', 'receivedBy'])
             ->filteredQuery($request)
             ->latest('payment_date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return PaymentResource::collection($payments);
     }

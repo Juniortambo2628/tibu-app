@@ -50,7 +50,9 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Minutes. The longest any token lasts from when it was made; new tokens
+    // usually have a shorter date of their own (config/security.php).
+    'expiration' => 365 * 24 * 60,
 
     /*
     |--------------------------------------------------------------------------

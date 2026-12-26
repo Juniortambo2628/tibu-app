@@ -18,7 +18,7 @@ class DepartmentController extends Controller
         $departments = Department::withCount('staffMembers')
             ->filteredQuery($request)
             ->orderBy('department_name')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return DepartmentResource::collection($departments);
     }

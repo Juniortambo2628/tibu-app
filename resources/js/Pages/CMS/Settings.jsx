@@ -151,7 +151,7 @@ export default function Settings({ settings, serviceTabs }) {
                                                             allowMultiple={false}
                                                             maxFiles={1}
                                                             labelIdle='Drag and drop an image or <span class="filepond--label-action">Browse</span>'
-                                                            acceptedFileTypes={['image/*']}
+                                                            acceptedFileTypes={['image/png', 'image/jpeg', 'image/webp', 'image/gif']}
                                                         />
                                                         {value && typeof value === 'string' && (
                                                             <div className="flex items-center gap-3 rounded-2xl border border-tone-100 bg-tint p-4">

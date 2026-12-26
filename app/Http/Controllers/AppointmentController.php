@@ -290,12 +290,14 @@ class AppointmentController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        // Patients see totals of their own records, staff the facility's.
+        $totals = fn () => Appointment::query()->when($user?->role === 'patient', fn ($q) => Patient::limitToOwn($q, $user));
         $stats = [
-            'total' => Appointment::count(),
-            'pending' => Appointment::where('status', 'pending')->count(),
-            'scheduled' => Appointment::where('status', 'scheduled')->count(),
-            'completed' => Appointment::where('status', 'completed')->count(),
-            'today' => Appointment::whereDate('appointment_date', today())->count(),
+            'total' => $totals()->count(),
+            'pending' => $totals()->where('status', 'pending')->count(),
+            'scheduled' => $totals()->where('status', 'scheduled')->count(),
+            'completed' => $totals()->where('status', 'completed')->count(),
+            'today' => $totals()->whereDate('appointment_date', today())->count(),
         ];
 
         return Inertia::render('Appointments/Index', [
