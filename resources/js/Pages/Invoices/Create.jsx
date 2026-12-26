@@ -13,7 +13,7 @@ import TextArea from '@/Ui/TextArea';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
 
-export default function Create({ patient_id, consultation_id, consultation, consultation_fee }) {
+export default function Create({ patient_id, consultation_id, consultation, consultation_fee, taxRate = 0 }) {
     const { data, setData, post, errors } = useForm({
         patient_id: patient_id || '',
         consultation_id: consultation_id || '',
@@ -29,6 +29,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
     };
 
     const [totalAmount, setTotalAmount] = useState(calculateTotal(data.items));
+    const tax = (totalAmount * taxRate) / 100;
 
     useEffect(() => {
         setTotalAmount(calculateTotal(data.items));
@@ -219,7 +220,14 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                             <div className="tibu-card rounded-2xl border-0 bg-accent text-white shadow-lg">
                                 <div className="p-6">
                                     <h6 className="text-white/70 text-xs font-semibold mb-1">Total Payable</h6>
-                                    <div className="text-5xl font-semibold mb-0">{formatCurrency(totalAmount)}</div>
+                                    <div className="text-5xl font-semibold mb-0">
+                                        {formatCurrency(totalAmount + tax)}
+                                    </div>
+                                    {tax > 0 && (
+                                        <div className="mt-2 text-xs font-semibold text-white/70">
+                                            {formatCurrency(totalAmount)} + {taxRate}% tax
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>

@@ -270,6 +270,7 @@ class PrescriptionService
                 'invoice_date' => now()->toDateString(),
                 'due_date' => now()->addDays(30)->toDateString(),
                 'total_amount' => 0,
+                'tax_rate' => Invoice::currentTaxRate(),
                 'status' => 'pending',
                 'created_by' => Auth::id(),
                 'notes' => self::INVOICE_NOTE.$prescription->prescription_number,
@@ -277,9 +278,9 @@ class PrescriptionService
             $prescription->update(['invoice_id' => $invoice->invoice_id]);
         }
 
-        $total = round((float) $invoice->total_amount - (float) $old->sum('total_price') + (float) $lines->sum('total_price'), 2);
+        $totals = $invoice->totalsWith((float) $lines->sum('total_price') - (float) $old->sum('total_price'));
         $paid = PaymentService::committedTotalForInvoice($invoice->invoice_id);
-        if ($paid > max(0, $total)) {
+        if ($paid > $totals['total_amount']) {
             throw new DomainException(
                 'The patient has already paid Ksh '.number_format($paid, 2)." on invoice {$invoice->invoice_number}, more than it would come to after this change."
             );
@@ -289,7 +290,7 @@ class PrescriptionService
         foreach ($lines as $line) {
             InvoiceItem::create([...$line, 'invoice_id' => $invoice->invoice_id, 'prescription_id' => $prescription->prescription_id]);
         }
-        $invoice->update(['total_amount' => max(0, $total)]);
+        $invoice->update($totals);
 
         if ($invoice->items()->doesntExist()) {
             $invoice->void("Nothing left to bill from prescription {$prescription->prescription_number}");

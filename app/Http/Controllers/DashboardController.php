@@ -365,6 +365,7 @@ class DashboardController extends Controller
 
             foreach ($invoices as $invoice) {
                 $recommendedCost += $invoice->total_amount;
+                $withTax = 1 + (float) $invoice->tax_rate / 100;
                 foreach ($invoice->items as $item) {
                     if ($item->item_type === 'lab_test') {
                         $isCompleted = LabTestRequest::where('consultation_id', $invoice->consultation_id)
@@ -372,7 +373,7 @@ class DashboardController extends Controller
                             ->where('status', 'completed')
                             ->exists();
                         if ($isCompleted) {
-                            $actualCost += $item->total_price;
+                            $actualCost += $item->total_price * $withTax;
                         }
                     } elseif ($item->item_type === 'medication') {
                         $isDispensed = PrescriptionItem::whereHas('prescription', function ($q) use ($invoice) {
@@ -382,16 +383,16 @@ class DashboardController extends Controller
                             ->where('medication_id', $item->item_id_ref)
                             ->exists();
                         if ($isDispensed) {
-                            $actualCost += $item->total_price;
+                            $actualCost += $item->total_price * $withTax;
                         }
                     } else {
                         // Services, Procedures, Consultations are generally considered done if billed
-                        $actualCost += $item->total_price;
+                        $actualCost += $item->total_price * $withTax;
                     }
                 }
             }
             $stats['dynamic_billing'] = [
-                'actual_cost' => $actualCost,
+                'actual_cost' => round($actualCost, 2),
                 'recommended_cost' => $recommendedCost,
                 'pending_invoices_count' => $invoices->count(),
             ];

@@ -169,13 +169,15 @@ export default function Create({ invoice, pendingInvoices, paymentMethods, prese
                                     <div className="font-semibold mb-4">{selectedInvoice.invoice_number}</div>
                                     <div className="text-sm text-muted mb-1">Total</div>
                                     <div className="font-semibold mb-4">
-                                        {formatCurrency(selectedInvoice.total_amount)}
+                                        {formatCurrency(selectedInvoice.total_amount, { maximumFractionDigits: 2 })}
                                     </div>
                                     {selectedInvoice.amount_paid != null && (
                                         <>
                                             <div className="text-sm text-muted mb-1">Already Paid</div>
                                             <div className="font-semibold text-emerald-700 mb-4">
-                                                {formatCurrency(selectedInvoice.amount_paid)}
+                                                {formatCurrency(selectedInvoice.amount_paid, {
+                                                    maximumFractionDigits: 2,
+                                                })}
                                             </div>
                                             <div className="text-sm text-muted mb-1">Balance Due</div>
                                             <div className="text-lg font-bold tracking-widest text-accent">

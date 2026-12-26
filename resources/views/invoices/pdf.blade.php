@@ -71,7 +71,7 @@
 
     <div class="totals">
         <div>Subtotal: Ksh {{ number_format($subtotal, 2) }}</div>
-        @if($taxRate > 0)
+        @if($taxAmount > 0)
         <div>Tax ({{ $taxRate }}%): Ksh {{ number_format($taxAmount, 2) }}</div>
         @endif
         @if($invoice->discount > 0)

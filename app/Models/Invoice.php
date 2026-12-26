@@ -50,6 +50,7 @@ class Invoice extends Model
         'total_amount',
         'discount',
         'tax',
+        'tax_rate',
         'status',
         'payment_method',
         'notes',
@@ -69,6 +70,7 @@ class Invoice extends Model
         'total_amount' => 'decimal:2',
         'discount' => 'decimal:2',
         'tax' => 'decimal:2',
+        'tax_rate' => 'decimal:2',
         'insurance_coverage' => 'decimal:2',
         'patient_responsibility' => 'decimal:2',
     ];
@@ -91,6 +93,39 @@ class Invoice extends Model
     public function payments()
     {
         return $this->hasMany(Payment::class, 'invoice_id', 'invoice_id');
+    }
+
+    /** The facility's tax, in percent, for a new invoice. An invoice keeps the rate it was made at. */
+    public static function currentTaxRate(): float
+    {
+        return min(100, max(0, (float) Setting::where('key', 'tax_rate')->value('value')));
+    }
+
+    /** Tax included in the total: none on invoices from before tax was added to them. */
+    public function getTaxChargedAttribute(): float
+    {
+        return $this->tax_rate === null ? 0.0 : (float) $this->tax;
+    }
+
+    /**
+     * The tax and total once charges (before tax) are added, or taken off when negative.
+     *
+     * @return array{tax: float, total_amount: float}
+     */
+    public function totalsWith(float $charges): array
+    {
+        $net = max(0, round((float) $this->total_amount - $this->tax_charged + $charges, 2));
+        $tax = $this->tax_rate === null ? (float) $this->tax : round($net * (float) $this->tax_rate / 100, 2);
+
+        return ['tax' => $tax, 'total_amount' => round($net + ($this->tax_rate === null ? 0 : $tax), 2)];
+    }
+
+    /** Add charges and their tax. Call inside a transaction. */
+    public function addCharges(float $charges): void
+    {
+        $current = static::lockForUpdate()->findOrFail($this->getKey());
+        $current->update($current->totalsWith($charges));
+        $this->refresh();
     }
 
     /** Statuses with money still to come. */
