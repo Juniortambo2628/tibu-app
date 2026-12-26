@@ -39,13 +39,13 @@ class InvoiceController extends Controller
         if ($request->has('quick_filter') && $request->quick_filter) {
             switch ($request->quick_filter) {
                 case 'unpaid':
-                    $query->where('status', 'pending');
+                    $query->unpaid();
                     break;
                 case 'paid':
                     $query->where('status', 'paid');
                     break;
                 case 'overdue':
-                    $query->where('status', 'pending')->whereDate('due_date', '<', today());
+                    $query->unpaid()->whereDate('due_date', '<', today());
                     break;
             }
         }
@@ -61,7 +61,7 @@ class InvoiceController extends Controller
         $totals = fn () => Invoice::query()->when($user?->role === 'patient', fn ($q) => Patient::limitToOwn($q, $user));
         $stats = [
             'total' => $totals()->count(),
-            'unpaid' => $totals()->where('status', 'pending')->count(),
+            'unpaid' => $totals()->unpaid()->count(),
             'paid' => $totals()->where('status', 'paid')->count(),
             'total_amount' => $totals()->sum('total_amount'),
         ];

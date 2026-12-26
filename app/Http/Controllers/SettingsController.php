@@ -24,7 +24,7 @@ class SettingsController extends Controller
             'patients' => Patient::count(),
             'appointments_today' => Appointment::whereDate('appointment_date', today())->count(),
             'consultations' => Consultation::count(),
-            'invoices_pending' => Invoice::where('status', 'pending')->count(),
+            'invoices_pending' => Invoice::unpaid()->count(),
             'prescriptions_pending' => Prescription::where('status', 'pending')->count(),
             'newsletter_subscribers' => NewsletterSubscriber::count(),
         ];

@@ -27,7 +27,7 @@ class StoreGuestAppointmentRequest extends FormRequest
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:20',
             'date' => 'required|date|after_or_equal:today',
-            'time' => 'required',
+            'time' => ['required', 'string', 'regex:/^([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/'],
             'reason' => 'required|string|max:500',
             'type' => 'nullable|string|in:in_person,telehealth',
         ];

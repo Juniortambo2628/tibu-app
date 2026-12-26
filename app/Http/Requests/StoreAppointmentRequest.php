@@ -28,7 +28,7 @@ class StoreAppointmentRequest extends FormRequest
             'patient_id' => 'required|exists:patients,patient_id',
             'doctor_id' => 'required|exists:staff,staff_id',
             'appointment_date' => 'required|date',
-            'appointment_time' => 'required',
+            'appointment_time' => ['required', 'string', 'regex:/^([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/'],
             'appointment_type' => ['nullable', 'string', Rule::in(Appointment::APPOINTMENT_TYPES)],
             'reason' => 'nullable|string|max:500',
             'notes' => 'nullable|string',

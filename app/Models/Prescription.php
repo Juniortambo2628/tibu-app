@@ -35,6 +35,7 @@ class Prescription extends Model
         'prescribed_by', // User ID of doctor
         'appointment_id',
         'consultation_id',
+        'invoice_id',
         'prescription_date',
         'prescription_number',
         'status', // pending, dispensed, cancelled
@@ -65,6 +66,11 @@ class Prescription extends Model
     public function items()
     {
         return $this->hasMany(PrescriptionItem::class, 'prescription_id', 'prescription_id');
+    }
+
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class, 'invoice_id', 'invoice_id');
     }
 
     public function consultation()

@@ -75,13 +75,10 @@ class PrescriptionServiceTest extends TestCase
         $this->assertEquals('pending', $prescription->status);
         $this->assertEquals($user->user_id, $prescription->prescribed_by);
 
-        // Check stock deduction
-        $medication1->refresh();
-        $medication2->refresh();
-        // twice daily * 7 = 14
-        $this->assertEquals(86, $medication1->stock_quantity);
-        // three times daily * 5 = 15
-        $this->assertEquals(35, $medication2->stock_quantity);
+        // The stock changes when it is dispensed: twice daily * 7 = 14, three times daily * 5 = 15
+        $this->assertEquals([14, 15], $prescription->items->pluck('quantity')->all());
+        $this->assertEquals(100, $medication1->refresh()->stock_quantity);
+        $this->assertEquals(50, $medication2->refresh()->stock_quantity);
 
         // Check invoice was created
         $invoice = Invoice::where('patient_id', $patient->patient_id)->latest()->first();

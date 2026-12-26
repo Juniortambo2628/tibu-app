@@ -56,7 +56,7 @@ class AppointmentSlotController extends Controller
 
         $booked = Appointment::where('doctor_id', $doctorId)
             ->whereDate('appointment_date', $date)
-            ->whereNotIn('status', ['cancelled', 'no_show'])
+            ->whereNotIn('status', Appointment::FREES_SLOT)
             ->pluck('appointment_time')
             ->map(fn ($time) => Carbon::parse($time)->format('H:i'))
             ->all();
