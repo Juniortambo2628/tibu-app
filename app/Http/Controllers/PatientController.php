@@ -11,7 +11,9 @@ use App\Models\Patient;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\PatientRegistrationService;
+use App\Support\Csv;
 use App\Support\PatientId;
+use App\Support\SafeError;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -334,9 +336,9 @@ class PatientController extends Controller
         } catch (\Exception $e) {
             fclose($handle);
             DB::rollBack();
-            Log::error('Patient CSV Import failed: '.$e->getMessage());
+            Log::error('Patient CSV import failed', SafeError::context($e));
 
-            return redirect()->back()->with('error', 'An error occurred during import: '.$e->getMessage());
+            return redirect()->back()->with('error', 'An error occurred during import: '.SafeError::message($e));
         }
 
         return redirect()->back()->with('success', "CSV Import completed. Imported: {$importedCount}, Skipped (Duplicates): {$skippedCount}.");
@@ -363,9 +365,9 @@ class PatientController extends Controller
         $callback = function () use ($patients) {
             $handle = fopen('php://output', 'w');
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF)); // UTF-8 BOM
-            fputcsv($handle, ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Gender', 'Date of Birth', 'Blood Group', 'Address', 'Registered']);
+            Csv::put($handle, ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Gender', 'Date of Birth', 'Blood Group', 'Address', 'Registered']);
             foreach ($patients as $p) {
-                fputcsv($handle, [
+                Csv::put($handle, [
                     'PAT-'.$p->patient_id,
                     $p->user->first_name ?? '',
                     $p->user->last_name ?? '',

@@ -17,7 +17,7 @@ class AppointmentController extends Controller
         AppointmentQueryService::applyFilters($query, $request);
 
         $appointments = $query->latest('appointment_date')
-            ->paginate($request->integer('per_page', 15));
+            ->paginate($this->perPage($request));
 
         return AppointmentResource::collection($appointments);
     }

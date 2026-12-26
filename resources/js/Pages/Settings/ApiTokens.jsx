@@ -10,15 +10,17 @@ import FormField from '@/Ui/FormField';
 import useConfirmAction from '@/Hooks/useConfirmAction';
 import { BUTTON_ACCENT, BUTTON_ACCENT_SM, BUTTON_DANGER_SM } from '@/Ui/Buttons';
 import TextInput from '@/Ui/TextInput';
+import FormSelect from '@/Ui/FormSelect';
 import Icon from '@/Ui/Icon';
 
-export default function ApiTokens({ tokens }) {
+export default function ApiTokens({ tokens, lifetimes, defaultLifetime }) {
     const confirmAction = useConfirmAction();
     const { flash } = usePage().props;
     const [revealedToken, setRevealedToken] = useState(flash?.new_api_token || null);
 
     const { data, setData, post, processing, reset, errors } = useForm({
         name: '',
+        days: defaultLifetime,
     });
 
     useEffect(() => {
@@ -55,6 +57,14 @@ export default function ApiTokens({ tokens }) {
         {
             header: 'Last used',
             cell: ({ row }) => (row.original.last_used_at ? formatDateTime(row.original.last_used_at) : 'Never'),
+        },
+        {
+            header: 'Expires',
+            cell: ({ row }) => {
+                const date = row.original.expires_at;
+                if (!date) return '—';
+                return new Date(date) < new Date() ? 'Expired' : formatDateOnly(date);
+            },
         },
         {
             id: 'actions',
@@ -96,6 +106,20 @@ export default function ApiTokens({ tokens }) {
                                         onChange={(e) => setData('name', e.target.value)}
                                         required
                                     />
+                                </FormField>
+                                <FormField label="Expires after" htmlFor="token_days" className="" error={errors.days}>
+                                    <FormSelect
+                                        id="token_days"
+                                        placeholder={null}
+                                        value={data.days}
+                                        onChange={(e) => setData('days', Number(e.target.value))}
+                                    >
+                                        {lifetimes.map((days) => (
+                                            <option key={days} value={days}>
+                                                {days} days
+                                            </option>
+                                        ))}
+                                    </FormSelect>
                                 </FormField>
                                 <button type="submit" disabled={processing} className={BUTTON_ACCENT}>
                                     {processing ? 'Creating…' : 'Generate token'}

@@ -19,7 +19,7 @@
         <title inertia>{{ \App\Support\FacilityBranding::name() }}</title>
 
         <!-- Scripts -->
-        @routes
+        @routes(nonce: Illuminate\Support\Facades\Vite::cspNonce())
         @viteReactRefresh
         @vite(['resources/js/app.jsx'])
         
