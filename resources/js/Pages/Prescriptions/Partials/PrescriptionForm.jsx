@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import useUnsavedChanges from '@/Hooks/useUnsavedChanges';
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import UnifiedToolbar from '@/Ui/UnifiedToolbar';
 import DashboardSelect from '@/Ui/DashboardSelect';
 import QuickMedicationModal from '@/Components/QuickMedicationModal';
@@ -42,6 +42,8 @@ export default function PrescriptionForm({
     });
     useUnsavedChanges(isDirty, data);
 
+    // Only the pharmacy adds medicines to the catalogue; others pick from it.
+    const canAddMedicine = (usePage().props.auth?.permissions ?? []).includes('manage-pharmacy');
     const [isQuickMedModalOpen, setIsQuickMedModalOpen] = useState(false);
     const [activeItemIndex, setActiveItemIndex] = useState(null);
 
@@ -180,10 +182,14 @@ export default function PrescriptionForm({
                                                     }}
                                                     initialLabel={item.medicine_name}
                                                     placeholder="Search..."
-                                                    onAddNew={() => {
-                                                        setActiveItemIndex(index);
-                                                        setIsQuickMedModalOpen(true);
-                                                    }}
+                                                    onAddNew={
+                                                        canAddMedicine
+                                                            ? () => {
+                                                                  setActiveItemIndex(index);
+                                                                  setIsQuickMedModalOpen(true);
+                                                              }
+                                                            : null
+                                                    }
                                                     addNewLabel="Medicine not found? Add to Catalog"
                                                 />
                                             </div>

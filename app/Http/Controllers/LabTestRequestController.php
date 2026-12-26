@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Consultation;
 use App\Models\LabTestRequest;
 use App\Models\LabTestType;
 use App\Models\Patient;
+use App\Models\Staff;
 use App\Services\ActivityLogger;
 use App\Support\PatientId;
 use Illuminate\Http\Request;
@@ -42,6 +44,7 @@ class LabTestRequestController extends Controller
             'patient_id' => $validated['patient_id'],
             'consultation_id' => $validated['consultation_id'] ?? null,
             'test_type_id' => $validated['test_type_id'],
+            'doctor_id' => $this->orderingDoctorId($validated['consultation_id'] ?? null),
             'requested_by' => Auth::id(),
             'request_date' => now(),
             'status' => 'pending',
@@ -81,5 +84,23 @@ class LabTestRequestController extends Controller
         );
 
         return back()->with('success', 'Lab test request removed successfully.');
+    }
+
+    /**
+     * The ordering doctor (a staff_id): the consultation's doctor when the test
+     * comes from a consultation, otherwise the doctor placing the order. Null when
+     * someone else (a nurse, an admin) orders without a consultation.
+     */
+    private function orderingDoctorId(?int $consultationId): ?int
+    {
+        if ($consultationId && ($doctorId = Consultation::whereKey($consultationId)->value('doctor_id'))) {
+            return (int) $doctorId;
+        }
+
+        $user = Auth::user();
+
+        return $user?->role === 'doctor'
+            ? Staff::where('user_id', $user->user_id)->value('staff_id')
+            : null;
     }
 }

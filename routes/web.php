@@ -152,7 +152,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/patients/{id}/shared-records/verify', [SharedRecordsController::class, 'verify'])->name('patients.shared-records.verify');
         Route::post('/patients/{id}/shared-records/revoke', [SharedRecordsController::class, 'revoke'])->name('patients.shared-records.revoke');
     });
-    Route::middleware('permission:'.Permissions::MANAGE_PHARMACY)->group(function () {
+    // Searching the formulary: the pharmacy, and whoever writes prescriptions.
+    Route::middleware('permission:'.Permissions::MANAGE_PHARMACY.'|'.Permissions::MANAGE_PRESCRIPTIONS)->group(function () {
         Route::get('/medications/search', [PharmacyController::class, 'searchAjax'])->name('medications.search');
     });
 
