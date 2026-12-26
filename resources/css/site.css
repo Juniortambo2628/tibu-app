@@ -1,0 +1,62 @@
+/*
+ * The public website pages (resources/js/site.jsx): the Tibu platform website
+ * and each facility's own website, drawn with the OKJT kit (@okjt/site).
+ * Tailwind 4 and the kit only.
+ *
+ * Colours and fonts are the theme (okjt.config.js → okjt-theme.css), the same
+ * tokens the dashboards use. A facility's brand colour overrides the accent at
+ * runtime (App\Support\FacilityBranding::brandCss).
+ */
+@import "tailwindcss" source(none);
+@import "./okjt-theme.css";
+@import "@fontsource-variable/source-sans-3";
+
+/* Class names Tailwind should generate: the kit's, and Tibu's website code. */
+@source "../../node_modules/@okjt/site/dist";
+@source "../../node_modules/@okjt/ui/dist";
+@source "../js/Site";
+@source "../js/Pages/Central";
+@source "../js/Pages/Website";
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background: var(--color-tint);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+}
+
+
+/*
+ * A facility's website (resources/js/Site/FacilitySite.jsx): the kit's nav
+ * shows the logo alone, and a facility's logo is often a mark without its
+ * name. Write the name beside it, and give the logo a white tile so a dark
+ * logo still shows over a photo. (Kit candidate: a brand name beside the logo.)
+ */
+.facility-site .okjt-site-nav a[aria-label$=" home"] img {
+    height: 2.5rem;
+    width: 2.5rem;
+    object-fit: contain;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+}
+
+.facility-site .okjt-site-nav a[aria-label$=" home"]::after {
+    content: var(--facility-name);
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+}
+
+.facility-site .okjt-site-nav-over a[aria-label$=" home"]::after {
+    color: white;
+}

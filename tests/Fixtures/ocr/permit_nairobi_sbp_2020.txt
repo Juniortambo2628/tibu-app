@@ -1,0 +1,33 @@
+6/26/2020 NCCG ePayments Portal
+
+NAIROBI CITY COUNTY
+SINGLE BUSINESS PERMIT
+
+Effectwe Date 26th June 20270
+
+Expiry Date 25th June 2021
+Duration 12 Months
+Nairebi City County grant this Business Permit to
+pp licant/Business/Commercial Name Business ID
+SAMPLE GROUP LIMITED
+KRA Pin POS 1234568D 1234567
+o engage in the activity /b usiness\p rofession or Occupation of Activity Code
+ICT Company 15sq ft, Over 10 Employees
+‘ 895
+Having Paid a Business Permit Fee of KES 19,500
+Amountinworls *** Nineteen thousand five hundred shillings only
+t+
+Business under this permit shall be conducted at the address as indicated below
+P.O, Box 1234-00100 Plot Ne: SAMPLE MARKET
+Road Street SAMPLE ROAD
+
+Building: SAMPLE HOUSE Floor: Door/stall No:
+
+Date of Issue 2020-06-26 16:00; 13 By order of
+
+Netwe Iu am effeme te pve fake mfeormathen Grantmg thas permit dees net exempt the bucmess identified above frem
+temphang aed wey eter relevant wi wed repulations as established by thee Goverment ef Kerya aid Namela City C eunry
+
+https epayments.naiobigoke/get permit?business_id=12345674a.method=on
+
+ww

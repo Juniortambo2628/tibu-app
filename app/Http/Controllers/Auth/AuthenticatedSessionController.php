@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Models\Setting;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class AuthenticatedSessionController extends Controller
+{
+    /**
+     * Display the generic login view (Redirects to Patient by default).
+     */
+    public function create(): Response
+    {
+        return $this->createPatient();
+    }
+
+    /**
+     * Display the Patient login view.
+     */
+    public function createPatient(): Response
+    {
+        return Inertia::render('Auth/Login', [
+            'authType' => 'patient',
+            'canResetPassword' => Route::has('password.request'),
+            'status' => session('status'),
+            'cms' => Setting::where('key', 'contact_email')->pluck('value', 'key'),
+        ]);
+    }
+
+    /**
+     * Display the Staff login view.
+     */
+    public function createStaff(): Response
+    {
+        return Inertia::render('Auth/Login', [
+            'authType' => 'staff',
+            'canResetPassword' => Route::has('password.request'),
+            'status' => session('status'),
+            'cms' => Setting::where('key', 'contact_email')->pluck('value', 'key'),
+        ]);
+    }
+
+    /**
+     * Handle an incoming authentication request.
+     */
+    public function store(LoginRequest $request): RedirectResponse
+    {
+        $request->authenticate();
+
+        $request->session()->regenerate();
+
+        // Two-step sign-in: the password was right; now ask for the code.
+        $user = $request->user();
+        if ($user?->hasTwoFactor()) {
+            Auth::guard('web')->logout();
+            $request->session()->put(TwoFactorChallengeController::SESSION, [
+                'id' => $user->getKey(),
+                'remember' => $request->boolean('remember'),
+                'at' => now()->timestamp,
+            ]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
+        return redirect()->intended(route('dashboard', absolute: false));
+    }
+
+    /**
+     * Destroy an authenticated session.
+     */
+    public function destroy(Request $request): RedirectResponse
+    {
+        Auth::guard('web')->logout();
+
+        $request->session()->invalidate();
+
+        $request->session()->regenerateToken();
+
+        return redirect()->route('welcome');
+    }
+}
