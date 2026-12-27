@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\BackupStatus;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -24,3 +25,13 @@ Schedule::command('tibu:document-expiry')->dailyAt('07:15')->timezone('Africa/Na
 
 // Onboarding v2 phase 2: expire Get Started requests whose email was never confirmed.
 Schedule::command('tibu:expire-requests')->hourly();
+
+// Backups of every database and upload (docs/BACKUPS.md), from the day someone
+// has run "scripts/backup.sh setup" on the server and saved the key. Not in the
+// user's crontab: Hestia rewrites that file.
+$backup = 'bash '.escapeshellarg(base_path('scripts/backup.sh'));
+Schedule::exec("{$backup} run")->dailyAt('02:15')->timezone('Africa/Nairobi')->runInBackground()
+    ->when(fn () => BackupStatus::read()->ready())->appendOutputTo(storage_path('logs/backup.log'));
+Schedule::exec("{$backup} verify")->weeklyOn(0, '03:30')->timezone('Africa/Nairobi')->runInBackground()
+    ->when(fn () => BackupStatus::read()->ready())->appendOutputTo(storage_path('logs/backup.log'));
+Schedule::command('tibu:backup-check')->dailyAt('08:20')->timezone('Africa/Nairobi');

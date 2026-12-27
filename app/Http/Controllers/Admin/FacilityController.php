@@ -9,6 +9,7 @@ use App\Models\FacilityRequest;
 use App\Models\Tenant;
 use App\Services\FacilityProvisioner;
 use App\Services\TenantDatabasePool;
+use App\Support\BackupStatus;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -45,6 +46,7 @@ class FacilityController extends Controller
                 'database' => $f->database_name,
             ])->values(),
             'stats' => $stats,
+            'backups' => BackupStatus::read()->summary(),
             // Shown once after provisioning: the generated admin password.
             'provisioned' => session('provisioned'),
         ]);

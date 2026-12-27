@@ -64,9 +64,10 @@ jobs:
           cp .env.example .env
           php artisan key:generate --force
 
-      # Onboarding document reading (phase 4) shells out to these, as on the server.
-      - name: Install OCR tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils zbar-tools
+      # Onboarding document reading (phase 4) and scripts/backup.sh shell out to
+      # these, as on the server.
+      - name: Install OCR and backup tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils zbar-tools mariadb-client rclone gnupg
 
       - name: PHPUnit
         run: php vendor/bin/phpunit --no-progress
