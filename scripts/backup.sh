@@ -92,6 +92,9 @@ start() {
   host="$(env_value DB_HOST)"; port="$(env_value DB_PORT)"
   printf '[client]\nhost=%s\nport=%s\nuser=%s\npassword=%s\ndefault-character-set=utf8mb4\n' \
     "$(quoted "${host:-127.0.0.1}")" "${port:-3306}" "$(quoted "$(env_value DB_USERNAME)")" "$(quoted "$(env_value DB_PASSWORD)")" > "$WORK/my.cnf"
+  # Newer clients refuse a server without TLS. On this machine there is no
+  # network to protect; for any other host their default stands.
+  case "${host:-127.0.0.1}" in localhost|127.0.0.1|::1) echo loose-skip-ssl >> "$WORK/my.cnf" ;; esac
   MYSQL="$(command -v mariadb || command -v mysql)" || die "no MariaDB client found"
   DUMP="$(command -v mariadb-dump || command -v mysqldump)" || die "no mariadb-dump found"
 
