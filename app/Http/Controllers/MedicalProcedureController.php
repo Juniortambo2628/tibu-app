@@ -24,6 +24,7 @@ class MedicalProcedureController extends Controller
             'description' => 'nullable|string',
             'category' => 'required|string',
             'standard_fee' => 'required|numeric|min:0',
+            'taxable' => 'sometimes|boolean',
         ]);
 
         MedicalProcedure::create($validated);
@@ -39,6 +40,7 @@ class MedicalProcedureController extends Controller
             'description' => 'nullable|string',
             'category' => 'required|string',
             'standard_fee' => 'required|numeric|min:0',
+            'taxable' => 'sometimes|boolean',
         ]);
 
         $procedure->update($validated);

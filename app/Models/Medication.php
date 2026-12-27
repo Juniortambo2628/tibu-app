@@ -20,6 +20,11 @@ class Medication extends Model
         'stock_quantity',
         'price_per_unit',
         'expiry_date',
+        'taxable',
+    ];
+
+    protected $casts = [
+        'taxable' => 'boolean',
     ];
 
     public function scopeSearchByNameOrType($query, $search)

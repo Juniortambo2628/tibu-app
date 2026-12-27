@@ -108,6 +108,7 @@ class InvoiceController extends Controller
             'consultation_id' => $consultation_id,
             'consultation' => $consultation,
             'consultation_fee' => Setting::where('key', 'consultation_fee')->value('value') ?: 1500,
+            'taxRate' => Invoice::currentTaxRate(),
         ]);
     }
 
@@ -130,7 +131,8 @@ class InvoiceController extends Controller
                 'invoice_number' => 'INV-'.strtoupper(uniqid()), // Simple generator, can be improved
                 'invoice_date' => $validated['invoice_date'],
                 'due_date' => $validated['due_date'],
-                'total_amount' => $totalAmount,
+                'total_amount' => 0,
+                'tax_rate' => Invoice::currentTaxRate(),
                 'status' => 'pending',
                 'created_by' => Auth::id(),
                 'notes' => $validated['notes'] ?? null,
@@ -145,8 +147,11 @@ class InvoiceController extends Controller
                     'quantity' => $item['quantity'],
                     'unit_price' => $item['unit_price'],
                     'total_price' => $item['quantity'] * $item['unit_price'],
+                    'taxable' => (bool) ($item['taxable'] ?? false),
                 ]);
             }
+
+            $invoice->recalculate($totalAmount);
 
             DB::commit();
 
@@ -159,7 +164,7 @@ class InvoiceController extends Controller
         ActivityLogger::log(
             'billing',
             "New invoice #{$invoice->invoice_number} created for ".($invoice->patient->user->full_name ?? 'Patient'),
-            ['invoice_id' => $invoice->invoice_id, 'amount' => $totalAmount],
+            ['invoice_id' => $invoice->invoice_id, 'amount' => $invoice->total_amount],
             Auth::user(),
             $invoice,
             [$invoice->patient->user_id, 1]
@@ -327,9 +332,9 @@ class InvoiceController extends Controller
         $settings = Setting::clinicInvoiceSettings();
 
         $subtotal = $invoice->items->sum('total_price');
-        $taxRate = (float) ($settings['tax_rate'] ?? 0);
-        $taxAmount = $subtotal * ($taxRate / 100);
-        $total = $subtotal + $taxAmount - (float) ($invoice->discount ?? 0);
+        $taxRate = (float) $invoice->tax_rate;
+        $taxAmount = $invoice->tax_charged;
+        $total = (float) $invoice->total_amount;
         $amountPaid = $invoice->payments->where('payment_status', 'completed')->sum('amount');
         $balanceDue = max(0, $total - $amountPaid);
 

@@ -17,10 +17,12 @@ class MedicalProcedure extends Model
         'category',
         'standard_fee',
         'is_active',
+        'taxable',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'taxable' => 'boolean',
         'standard_fee' => 'decimal:2',
     ];
 }

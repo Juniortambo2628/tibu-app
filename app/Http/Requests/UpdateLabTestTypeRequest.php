@@ -18,6 +18,7 @@ class UpdateLabTestTypeRequest extends FormRequest
             'description' => 'nullable|string',
             'category' => 'required|string|max:50',
             'price' => 'required|numeric|min:0',
+            'taxable' => 'sometimes|boolean',
             'normal_range' => 'nullable|string|max:100',
             'units' => 'nullable|string|max:20',
             'is_active' => 'required|boolean',

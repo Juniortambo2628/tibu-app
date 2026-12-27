@@ -60,7 +60,7 @@
         <tbody>
             @foreach($invoice->items as $item)
             <tr>
-                <td>{{ $item->description ?? $item->item_name }}</td>
+                <td>{{ $item->description ?? $item->item_name }}@if($taxAmount > 0 && $item->taxable) (taxed at {{ $taxRate }}%)@endif</td>
                 <td>{{ $item->quantity }}</td>
                 <td>Ksh {{ number_format($item->unit_price, 2) }}</td>
                 <td>Ksh {{ number_format($item->total_price, 2) }}</td>
@@ -71,7 +71,7 @@
 
     <div class="totals">
         <div>Subtotal: Ksh {{ number_format($subtotal, 2) }}</div>
-        @if($taxRate > 0)
+        @if($taxAmount > 0)
         <div>Tax ({{ $taxRate }}%): Ksh {{ number_format($taxAmount, 2) }}</div>
         @endif
         @if($invoice->discount > 0)

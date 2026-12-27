@@ -9,17 +9,18 @@ import { useState, useEffect } from 'react';
 import { formatCurrency } from '@/Utils/formatUtils';
 import { facilityUrl } from '@/Utils/facilityUrl';
 import { BUTTON_SM } from '@/Ui/Buttons';
+import Checkbox from '@/Ui/Checkbox';
 import TextArea from '@/Ui/TextArea';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
 
-export default function Create({ patient_id, consultation_id, consultation, consultation_fee }) {
+export default function Create({ patient_id, consultation_id, consultation, consultation_fee, taxRate = 0 }) {
     const { data, setData, post, errors } = useForm({
         patient_id: patient_id || '',
         consultation_id: consultation_id || '',
         invoice_date: new Date().toISOString().slice(0, 10),
         due_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10), // Default 7 days due
-        items: [{ description: 'Consultation Fee', quantity: 1, unit_price: consultation_fee || 0 }],
+        items: [{ description: 'Consultation Fee', quantity: 1, unit_price: consultation_fee || 0, taxable: false }],
         notes: '',
     });
 
@@ -29,6 +30,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
     };
 
     const [totalAmount, setTotalAmount] = useState(calculateTotal(data.items));
+    const tax = (calculateTotal(data.items.filter((item) => item.taxable)) * taxRate) / 100;
 
     useEffect(() => {
         setTotalAmount(calculateTotal(data.items));
@@ -41,7 +43,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
     };
 
     const addItem = () => {
-        setData('items', [...data.items, { description: '', quantity: 1, unit_price: 0 }]);
+        setData('items', [...data.items, { description: '', quantity: 1, unit_price: 0, taxable: false }]);
     };
 
     const removeItem = (index) => {
@@ -86,7 +88,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                                         <tbody>
                                             {data.items.map((item, index) => (
                                                 <tr key={index} className="align-middle border-b border-tone-100">
-                                                    <td>
+                                                    <td className="py-3 pr-2">
                                                         <TextInput
                                                             placeholder="Item Description"
                                                             value={item.description}
@@ -95,6 +97,16 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                                                             }
                                                             className={`w-full ${errors[`items.${index}.description`] ? 'is-invalid' : ''}`}
                                                         />
+                                                        {taxRate > 0 && (
+                                                            <Checkbox
+                                                                className="mt-2"
+                                                                label="Taxable"
+                                                                checked={item.taxable}
+                                                                onChange={(e) =>
+                                                                    handleItemChange(index, 'taxable', e.target.checked)
+                                                                }
+                                                            />
+                                                        )}
                                                     </td>
                                                     <td>
                                                         <TextInput
@@ -219,7 +231,14 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                             <div className="tibu-card rounded-2xl border-0 bg-accent text-white shadow-lg">
                                 <div className="p-6">
                                     <h6 className="text-white/70 text-xs font-semibold mb-1">Total Payable</h6>
-                                    <div className="text-5xl font-semibold mb-0">{formatCurrency(totalAmount)}</div>
+                                    <div className="text-5xl font-semibold mb-0">
+                                        {formatCurrency(totalAmount + tax)}
+                                    </div>
+                                    {tax > 0 && (
+                                        <div className="mt-2 text-xs font-semibold text-white/70">
+                                            {formatCurrency(totalAmount)} + {formatCurrency(tax)} tax ({taxRate}%)
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>

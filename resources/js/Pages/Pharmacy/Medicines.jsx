@@ -1,3 +1,4 @@
+import TaxableField from '@/Components/TaxableField';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, router, useForm } from '@inertiajs/react';
 import PaginationFooter from '@/Ui/PaginationFooter';
@@ -32,6 +33,7 @@ export default function Medicines({ medicines, filters }) {
         price_per_unit: '',
         description: '',
         expiry_date: '',
+        taxable: false,
     });
 
     const handleSearch = (searchValue, quickFilterValue = filters?.quick_filter) => {
@@ -62,6 +64,7 @@ export default function Medicines({ medicines, filters }) {
             price_per_unit: med.price_per_unit || 0,
             description: med.description || '',
             expiry_date: med.expiry_date || '',
+            taxable: !!med.taxable,
         });
         setShowModal(true);
     };
@@ -284,6 +287,11 @@ export default function Medicines({ medicines, filters }) {
                                 onChange={(e) => setData('description', e.target.value)}
                             />
                         </FormField>
+                        <TaxableField
+                            className="sm:col-span-2"
+                            checked={data.taxable}
+                            onChange={(taxable) => setData('taxable', taxable)}
+                        />
                     </ModalBody>
                     <ModalFooter>
                         <FormActions

@@ -1,3 +1,4 @@
+import TaxableField from '@/Components/TaxableField';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import TextInput from '@/Ui/TextInput';
@@ -15,6 +16,7 @@ export default function Form({ test = null }) {
         description: test?.description || '',
         category: test?.category || 'General',
         price: test?.price || 0,
+        taxable: test?.taxable ?? false,
         normal_range: test?.normal_range || '',
         units: test?.units || '',
         is_active: test?.is_active ?? true,
@@ -109,6 +111,11 @@ export default function Form({ test = null }) {
                                 required
                             />
                             <InputError message={errors.price} className="mt-2" />
+                            <TaxableField
+                                className="mt-4"
+                                checked={data.taxable}
+                                onChange={(taxable) => setData('taxable', taxable)}
+                            />
                         </div>
 
                         <div className="col-span-12 md:col-span-4">

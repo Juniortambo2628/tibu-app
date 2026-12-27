@@ -6,9 +6,7 @@ import PrintLayout, { MUTED, PrintField, clinicContact } from '@/Layouts/PrintLa
 export default function Print({ invoice, clinic_settings = {} }) {
     const patient = invoice.patient?.user;
     const subtotal = (invoice.items || []).reduce((acc, item) => acc + Number(item.total_price || 0), 0);
-    const taxRate = parseFloat(clinic_settings.tax_rate || 0);
-    const taxAmount = subtotal * (taxRate / 100);
-    const total = subtotal + taxAmount - Number(invoice.discount || 0);
+    const total = Number(invoice.total_amount);
     const paid = invoice.amount_paid ?? 0;
     const balance = invoice.balance_due ?? Math.max(0, total - paid);
     const money = (v) => formatCurrency(v, { maximumFractionDigits: 2 });
@@ -48,7 +46,10 @@ export default function Print({ invoice, clinic_settings = {} }) {
                 <tbody>
                     {(invoice.items || []).map((item, idx) => (
                         <tr key={idx}>
-                            <td>{item.description || item.item_name}</td>
+                            <td>
+                                {item.description || item.item_name}
+                                {invoice.tax > 0 && item.taxable && ` (taxed at ${invoice.tax_rate}%)`}
+                            </td>
                             <td>{item.quantity}</td>
                             <td>{money(item.unit_price)}</td>
                             <td>{money(item.total_price)}</td>
@@ -58,16 +59,16 @@ export default function Print({ invoice, clinic_settings = {} }) {
             </table>
 
             <div className="text-right">
-                <div>Subtotal: {formatCurrency(subtotal)}</div>
-                {taxRate > 0 && (
+                <div>Subtotal: {money(subtotal)}</div>
+                {invoice.tax > 0 && (
                     <div>
-                        Tax ({taxRate}%): {formatCurrency(taxAmount)}
+                        Tax ({invoice.tax_rate}%): {money(invoice.tax)}
                     </div>
                 )}
-                {Number(invoice.discount) > 0 && <div>Discount: -{formatCurrency(invoice.discount)}</div>}
-                <div className="text-lg font-bold">Total: {formatCurrency(total)}</div>
-                {paid > 0 && <div>Paid: {formatCurrency(paid)}</div>}
-                {balance > 0 && <div className="font-bold">Balance Due: {formatCurrency(balance)}</div>}
+                {Number(invoice.discount) > 0 && <div>Discount: -{money(invoice.discount)}</div>}
+                <div className="text-lg font-bold">Total: {money(total)}</div>
+                {paid > 0 && <div>Paid: {money(paid)}</div>}
+                {balance > 0 && <div className="font-bold">Balance Due: {money(balance)}</div>}
             </div>
 
             {invoice.notes && <PrintField label="Notes" value={invoice.notes} />}

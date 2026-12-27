@@ -25,7 +25,7 @@ class Setting extends Model
     public static function clinicInvoiceSettings(): Collection
     {
         return static::whereIn('key', [
-            'contact_address', 'contact_email', 'contact_phone', 'tax_rate',
+            'contact_address', 'contact_email', 'contact_phone',
         ])->pluck('value', 'key');
     }
 }

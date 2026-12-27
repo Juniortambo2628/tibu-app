@@ -1,3 +1,4 @@
+import TaxableField from '@/Components/TaxableField';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, router } from '@inertiajs/react';
 import { useState, useMemo, useCallback } from 'react';
@@ -36,6 +37,7 @@ export default function Index({ procedures }) {
         description: '',
         category: 'surgery',
         standard_fee: '',
+        taxable: false,
     });
 
     const openModal = useCallback(
@@ -48,6 +50,7 @@ export default function Index({ procedures }) {
                     description: procedure.description || '',
                     category: procedure.category,
                     standard_fee: procedure.standard_fee,
+                    taxable: !!procedure.taxable,
                 });
             } else {
                 setIsEditing(false);
@@ -277,6 +280,11 @@ export default function Index({ procedures }) {
                                     required
                                 />
                             </FormField>
+                            <TaxableField
+                                className="col-span-12"
+                                checked={data.taxable}
+                                onChange={(taxable) => setData('taxable', taxable)}
+                            />
                         </div>
                     </ModalBody>
                     <ModalFooter>

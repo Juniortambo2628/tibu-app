@@ -50,6 +50,7 @@ class Invoice extends Model
         'total_amount',
         'discount',
         'tax',
+        'tax_rate',
         'status',
         'payment_method',
         'notes',
@@ -69,6 +70,7 @@ class Invoice extends Model
         'total_amount' => 'decimal:2',
         'discount' => 'decimal:2',
         'tax' => 'decimal:2',
+        'tax_rate' => 'decimal:2',
         'insurance_coverage' => 'decimal:2',
         'patient_responsibility' => 'decimal:2',
     ];
@@ -91,6 +93,34 @@ class Invoice extends Model
     public function payments()
     {
         return $this->hasMany(Payment::class, 'invoice_id', 'invoice_id');
+    }
+
+    /** The facility's tax, in percent, for a new invoice. An invoice keeps the rate it was made at. */
+    public static function currentTaxRate(): float
+    {
+        return min(100, max(0, (float) Setting::where('key', 'tax_rate')->value('value')));
+    }
+
+    /** Tax included in the total: none on invoices from before tax was part of it. */
+    public function getTaxChargedAttribute(): float
+    {
+        return $this->tax_rate === null ? 0.0 : (float) $this->tax;
+    }
+
+    /**
+     * Bring the total up to date after its lines changed. Call inside a transaction.
+     *
+     * @param  float  $change  What the lines changed by, before tax
+     */
+    public function recalculate(float $change): void
+    {
+        $current = static::lockForUpdate()->findOrFail($this->getKey());
+        $rate = (float) ($current->tax_rate ?? self::currentTaxRate());
+        $net = max(0, (float) $current->total_amount - $current->tax_charged + $change);
+        $tax = round((float) $current->items()->where('taxable', true)->sum('total_price') * $rate / 100, 2);
+
+        $current->update(['tax_rate' => $rate, 'tax' => $tax, 'total_amount' => round($net + $tax, 2)]);
+        $this->refresh();
     }
 
     /** Statuses with money still to come. */

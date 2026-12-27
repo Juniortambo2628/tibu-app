@@ -31,6 +31,7 @@ class StoreInvoiceRequest extends FormRequest
             'items.*.description' => 'required|string',
             'items.*.quantity' => 'required|numeric|min:1',
             'items.*.unit_price' => 'required|numeric|min:0',
+            'items.*.taxable' => 'sometimes|boolean',
             'notes' => 'nullable|string',
         ];
     }

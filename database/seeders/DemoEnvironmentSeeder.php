@@ -410,7 +410,6 @@ class DemoEnvironmentSeeder extends Seeder
                     'invoice_date' => Carbon::parse($consultation->consultation_date)->toDateString(),
                     'due_date' => Carbon::parse($consultation->consultation_date)->addDays(14)->toDateString(),
                     'total_amount' => $amount,
-                    'tax' => round($amount * 0.16, 2),
                     'status' => $i % 2 === 0 ? 'paid' : 'pending',
                     'payment_method' => $i % 2 === 0 ? 'cash' : null,
                     'created_by' => $admin->user_id,

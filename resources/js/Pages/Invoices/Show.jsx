@@ -20,10 +20,9 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
     const handlePrint = () => window.open(route('invoices.print', invoice.invoice_id), '_blank');
     const handleDownloadPdf = () => window.open(route('invoices.pdf', invoice.invoice_id), '_blank');
 
-    const taxRate = parseFloat(clinic_settings.tax_rate || 0);
     const subtotal = invoice.items.reduce((acc, item) => acc + Number(item.total_price), 0);
-    const taxAmount = subtotal * (taxRate / 100);
-    const finalTotal = subtotal + taxAmount - Number(invoice.discount || 0);
+    const finalTotal = Number(invoice.total_amount);
+    const money = (value) => formatCurrency(value, { maximumFractionDigits: 2 });
 
     const [isVoidModalOpen, setIsVoidModalOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -147,7 +146,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                         </h1>
                                         <div className="space-y-1">
                                             <div className="mb-1 font-semibold text-muted text-xs">Reference</div>
-                                            <div className="mb-4 text-lg font-bold tracking-widest text-accent">
+                                            <div className="mb-4 whitespace-nowrap text-lg font-bold text-accent">
                                                 {invoice.invoice_number}
                                             </div>
                                             <div className="flex flex-col sm:items-end">
@@ -235,15 +234,20 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                                     <td className="px-6 py-4 text-muted text-sm">{index + 1}</td>
                                                     <td className="px-6 py-4 font-semibold text-ink">
                                                         {item.description}
+                                                        {invoice.tax > 0 && item.taxable && (
+                                                            <span className="block text-xs font-normal text-muted">
+                                                                Taxed at {invoice.tax_rate}%
+                                                            </span>
+                                                        )}
                                                     </td>
                                                     <td className="px-6 py-4 text-right text-muted text-sm">
-                                                        {formatCurrency(item.unit_price)}
+                                                        {money(item.unit_price)}
                                                     </td>
                                                     <td className="px-6 py-4 text-center text-body font-semibold text-sm">
                                                         {item.quantity}
                                                     </td>
                                                     <td className="px-6 py-4 text-right font-semibold text-ink">
-                                                        {formatCurrency(item.total_price)}
+                                                        {money(item.total_price)}
                                                     </td>
                                                 </tr>
                                             ))}
@@ -257,30 +261,30 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                             <div className="space-y-3">
                                                 <div className="flex justify-between items-center">
                                                     <span className="text-muted text-xs font-semibold">Subtotal</span>
-                                                    <span className="font-semibold text-ink">
-                                                        {formatCurrency(subtotal)}
-                                                    </span>
+                                                    <span className="font-semibold text-ink">{money(subtotal)}</span>
                                                 </div>
                                                 {invoice.discount > 0 && (
                                                     <div className="flex justify-between items-center text-red-700">
                                                         <span className="text-xs font-semibold">Discount</span>
                                                         <span className="font-semibold">
-                                                            - {formatCurrency(invoice.discount)}
+                                                            - {money(invoice.discount)}
                                                         </span>
                                                     </div>
                                                 )}
-                                                <div className="flex justify-between items-center border-b border-tone-100 border-tone-200 pb-4">
-                                                    <span className="text-muted text-xs font-semibold">
-                                                        Tax ({taxRate}%)
-                                                    </span>
-                                                    <span className="font-semibold text-ink">
-                                                        {formatCurrency(taxAmount)}
-                                                    </span>
-                                                </div>
+                                                {invoice.tax > 0 && (
+                                                    <div className="flex justify-between items-center border-b border-tone-100 border-tone-200 pb-4">
+                                                        <span className="text-muted text-xs font-semibold">
+                                                            Tax ({invoice.tax_rate}%)
+                                                        </span>
+                                                        <span className="font-semibold text-ink">
+                                                            {money(invoice.tax)}
+                                                        </span>
+                                                    </div>
+                                                )}
                                                 <div className="flex justify-between items-center pt-2">
                                                     <span className="mr-4 font-semibold text-ink">Total due</span>
-                                                    <span className="text-lg font-bold tracking-widest text-accent">
-                                                        {formatCurrency(finalTotal)}
+                                                    <span className="whitespace-nowrap text-lg font-bold text-accent">
+                                                        {money(finalTotal)}
                                                     </span>
                                                 </div>
                                             </div>
@@ -321,11 +325,11 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-semibold">Amount paid</span>
-                                        <span className="font-semibold text-sm">{formatCurrency(amountPaid)}</span>
+                                        <span className="font-semibold text-sm">{money(amountPaid)}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-semibold">Balance due</span>
-                                        <span className="font-semibold text-sm">{formatCurrency(balanceDue)}</span>
+                                        <span className="font-semibold text-sm">{money(balanceDue)}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-semibold">Method</span>
@@ -338,7 +342,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                         <StatusBadge status={invoice.status} />
                                     </div>
                                     <div className="pt-6 border-t border-white/10 text-center">
-                                        <div className="text-4xl font-semibold">{formatCurrency(finalTotal)}</div>
+                                        <div className="text-3xl font-semibold">{money(finalTotal)}</div>
                                     </div>
                                 </div>
                             </div>
@@ -371,7 +375,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                                         href={route('payments.show', p.payment_id)}
                                                         className="font-semibold text-emerald-700 no-underline"
                                                     >
-                                                        {formatCurrency(p.amount)}
+                                                        {money(p.amount)}
                                                     </Link>
                                                     <div className="text-xs text-muted">
                                                         {p.payment_method_label} · {p.payment_date}
@@ -453,7 +457,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                 <form onSubmit={submitPayment}>
                     <ModalHeader
                         title="Record payment"
-                        subtitle={`Invoice ${invoice.invoice_number} · balance due ${formatCurrency(balanceDue)}`}
+                        subtitle={`Invoice ${invoice.invoice_number} · balance due ${money(balanceDue)}`}
                         icon="money-bill-wave"
                         onClose={closePayment}
                     />
