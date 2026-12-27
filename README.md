@@ -82,7 +82,8 @@ facility's admin login (provisioning prints a generated password).
 Every push to `main` is tested and deployed to the VPS by
 `.github/workflows/deploy.yml` (shared OKJTech deploy-kit): central and facility
 migrations run automatically. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for
-secrets, the first deploy, backups and rollback.
+secrets, the first deploy and rollback, and [`docs/BACKUPS.md`](docs/BACKUPS.md) for
+backups and restoring.
 
 ---
 

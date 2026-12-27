@@ -32,7 +32,7 @@ caches → atomic switch → PHP-FPM reload → PM2 restart → verify `GET /up`
   (`TENANT_DB_POOL`) is no longer needed; it stays available for hosts where
   the app cannot create databases.
 - **Hestia does not back up databases it did not create**, so facility
-  databases are backed up by `scripts/backup-databases.sh` (cron, below).
+  databases are backed up by `scripts/backup.sh` ([`BACKUPS.md`](BACKUPS.md)).
 - Queue worker and scheduler run continuously under PM2 (no cron hacks).
 - **No reverse proxy.** Hestia's nginx hands requests straight to PHP-FPM, so
   Laravel sees the real client IP and `https` without trusting any forwarded
@@ -122,12 +122,8 @@ TIBU_PAYMENT_INSTRUCTIONS="M-Pesa Paybill 000000, account = invoice number"
    ```
 6. **Cutover:** A record `tibu` → the server's IP → Hestia: SSL with
    Let's Encrypt + force HTTPS → re-run the deploy.
-7. **Backups** (as the site's user): `crontab -e` and add
-   ```
-   15 2 * * * bash ~/web/tibu.okjtech.co.ke/private/tibu/current/scripts/backup-databases.sh >> ~/backups/tibu/backup.log 2>&1
-   ```
-   Dumps land in `~/backups/tibu/<timestamp>/` (14 days kept). Copy them off
-   the server too — they contain patient data; keep them encrypted.
+7. **Backups:** `bash scripts/backup.sh setup`, then `setup-offsite`. See
+   [`BACKUPS.md`](BACKUPS.md).
 
 ## Day to day
 

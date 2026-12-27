@@ -11,7 +11,7 @@ import ControlLayout from '@/Layouts/ControlLayout';
 import { BUTTON_ACCENT } from '@/Ui/Buttons';
 import Icon from '@/Ui/Icon';
 
-export default function Index({ facilities, stats, provisioned }) {
+export default function Index({ facilities, stats, backups, provisioned }) {
     const [offboarding, setOffboarding] = useState(null);
     const [processing, setProcessing] = useState(false);
 
@@ -151,6 +151,12 @@ export default function Index({ facilities, stats, provisioned }) {
                         : { label: 'Databases', value: 'On demand', icon: 'database', color: 'info' },
                 ]}
             />
+
+            <Notice tone={backups.tone} title={backups.title} className="mb-6">
+                {backups.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                ))}
+            </Notice>
 
             <DashboardPanel title="All facilities" icon="hospital" headerVariant="section">
                 <DashboardTable
