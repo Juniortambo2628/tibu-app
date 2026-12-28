@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { formatDateLong } from '@/Utils/dateUtils';
+import { formatDateLong, todayISO } from '@/Utils/dateUtils';
 import { TableCellPrimary } from '@/Ui/TableCells';
 import TableActions from '@/Ui/TableActions';
 import RegistryTablePanel from '@/Ui/RegistryTablePanel';
@@ -139,7 +139,7 @@ export default function Index({ blockOuts, doctors = [] }) {
                                     type="date"
                                     value={data.block_date}
                                     onChange={(e) => setData('block_date', e.target.value)}
-                                    min={new Date().toISOString().split('T')[0]}
+                                    min={todayISO()}
                                     required
                                 />
                             </FormField>

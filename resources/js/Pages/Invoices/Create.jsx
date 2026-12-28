@@ -13,13 +13,14 @@ import Checkbox from '@/Ui/Checkbox';
 import TextArea from '@/Ui/TextArea';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
+import { todayISO } from '@/Utils/dateUtils';
 
 export default function Create({ patient_id, consultation_id, consultation, consultation_fee, taxRate = 0 }) {
     const { data, setData, post, errors } = useForm({
         patient_id: patient_id || '',
         consultation_id: consultation_id || '',
-        invoice_date: new Date().toISOString().slice(0, 10),
-        due_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10), // Default 7 days due
+        invoice_date: todayISO(),
+        due_date: todayISO(7), // Default 7 days due
         items: [{ description: 'Consultation Fee', quantity: 1, unit_price: consultation_fee || 0, taxable: false }],
         notes: '',
     });

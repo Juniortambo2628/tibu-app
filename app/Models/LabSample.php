@@ -29,7 +29,7 @@ class LabSample extends Model
     ];
 
     protected $casts = [
-        'collected_date' => 'date',
+        'collected_date' => 'date:Y-m-d',
         'collected_at' => 'datetime',
         'completed_at' => 'datetime',
         'urgent' => 'boolean',

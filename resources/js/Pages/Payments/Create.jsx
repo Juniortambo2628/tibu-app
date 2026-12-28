@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { formatCurrency } from '@/Utils/formatUtils';
 import TextInput from '@/Ui/TextInput';
 import TextArea from '@/Ui/TextArea';
+import { toLocalISO } from '@/Utils/dateUtils';
 
 export default function Create({ invoice, pendingInvoices, paymentMethods, preselected_invoice_id }) {
     const defaultAmount = invoice?.balance_due ?? invoice?.total_amount ?? '';
@@ -16,7 +17,7 @@ export default function Create({ invoice, pendingInvoices, paymentMethods, prese
         invoice_id: preselected_invoice_id || invoice?.invoice_id || '',
         amount: defaultAmount ? String(defaultAmount) : '',
         payment_method: 'cash',
-        payment_date: new Date().toISOString().slice(0, 16),
+        payment_date: toLocalISO(),
         transaction_reference: '',
         payment_status: 'completed',
         notes: '',

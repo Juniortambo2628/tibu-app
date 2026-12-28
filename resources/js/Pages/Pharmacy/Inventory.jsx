@@ -11,6 +11,7 @@ import StatusBadge from '@/Ui/StatusBadge';
 import { TableCellPrimary } from '@/Ui/TableCells';
 import TextInput from '@/Ui/TextInput';
 import TextArea from '@/Ui/TextArea';
+import { toDate } from '@/Utils/dateUtils';
 
 export default function Inventory({ inventory, filters }) {
     const [search, setSearch] = useState(filters?.search || '');
@@ -94,7 +95,7 @@ export default function Inventory({ inventory, filters }) {
                     const expiry = row.original.expiry_date;
                     if (!expiry) return <TableCellPrimary className="text-muted">—</TableCellPrimary>;
 
-                    const expDate = new Date(expiry);
+                    const expDate = toDate(expiry);
                     const today = new Date();
                     today.setHours(0, 0, 0, 0);
                     expDate.setHours(0, 0, 0, 0);

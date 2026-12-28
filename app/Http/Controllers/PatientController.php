@@ -374,7 +374,7 @@ class PatientController extends Controller
                     $p->user->email ?? '',
                     $p->user->phone ?? '',
                     $p->gender ?? '',
-                    $p->date_of_birth ?? '',
+                    $p->date_of_birth?->toDateString() ?? '',
                     $p->blood_group ?? '',
                     $p->address ?? '',
                     $p->created_at?->format('Y-m-d') ?? '',

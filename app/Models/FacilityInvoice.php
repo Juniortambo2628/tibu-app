@@ -31,10 +31,10 @@ class FacilityInvoice extends Model
     {
         return [
             'amount_minor' => 'integer',
-            'period_start' => 'date',
-            'period_end' => 'date',
-            'issued_on' => 'date',
-            'due_on' => 'date',
+            'period_start' => 'date:Y-m-d',
+            'period_end' => 'date:Y-m-d',
+            'issued_on' => 'date:Y-m-d',
+            'due_on' => 'date:Y-m-d',
             'paid_at' => 'datetime',
         ];
     }

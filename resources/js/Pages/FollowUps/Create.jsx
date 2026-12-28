@@ -6,7 +6,7 @@ import FormField from '@/Ui/FormField';
 import DashboardSelect from '@/Ui/DashboardSelect';
 import FollowUpFields from './Partials/FollowUpFields';
 import { useEffect, useMemo, useState } from 'react';
-import { formatDateOnly } from '@/Utils/dateUtils';
+import { formatDateOnly, todayISO } from '@/Utils/dateUtils';
 
 export default function Create({
     consultation,
@@ -30,7 +30,7 @@ export default function Create({
     const { data, setData, post, processing, errors } = useForm({
         patient_id: consultation?.patient_id || '',
         consultation_id: preselected_consultation_id || consultation?.consultation_id || '',
-        follow_up_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+        follow_up_date: todayISO(7),
         follow_up_type: 'general',
         reason: default_reason || '',
         status: 'scheduled',

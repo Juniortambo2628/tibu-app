@@ -30,8 +30,8 @@ class FacilitySubscription extends Model
         return [
             'amount_minor' => 'integer',
             'discount_percent' => 'decimal:2',
-            'starts_on' => 'date',
-            'next_invoice_on' => 'date',
+            'starts_on' => 'date:Y-m-d',
+            'next_invoice_on' => 'date:Y-m-d',
             'grace_days' => 'integer',
             'auto_suspend' => 'boolean',
             'suspended_by_billing' => 'boolean',

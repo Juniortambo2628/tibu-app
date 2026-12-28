@@ -9,7 +9,7 @@ import { BUTTON_SM } from '@/Ui/Buttons';
 import { useMemo } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link } from '@inertiajs/react';
-import { formatDateTime } from '@/Utils/dateUtils';
+import { formatDateOnly } from '@/Utils/dateUtils';
 
 export default function Pharmacist({ auth, stats }) {
     const columns = useMemo(
@@ -35,7 +35,7 @@ export default function Pharmacist({ auth, stats }) {
                 accessorKey: 'prescription_date',
                 cell: ({ row }) => (
                     <TableCellPrimary className="text-muted">
-                        {formatDateTime(row.original.prescription_date)}
+                        {formatDateOnly(row.original.prescription_date)}
                     </TableCellPrimary>
                 ),
             },

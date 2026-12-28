@@ -76,8 +76,8 @@ class AppointmentSlotController extends Controller
             $label = $cursor->format('H:i');
             $slotTime = $cursor->copy();
 
-            // Check if slot falls within any block-out period
-            $isBlocked = false;
+            // Already gone today, or within a block-out period
+            $isBlocked = $slotTime->isPast();
             foreach ($blockOuts as $block) {
                 $blockStart = Carbon::parse($date.' '.$block->start_time);
                 $blockEnd = Carbon::parse($date.' '.$block->end_time);

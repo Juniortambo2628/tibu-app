@@ -19,7 +19,7 @@ class FacilityPayment extends Model
 
     protected function casts(): array
     {
-        return ['amount_minor' => 'integer', 'paid_on' => 'date'];
+        return ['amount_minor' => 'integer', 'paid_on' => 'date:Y-m-d'];
     }
 
     public function invoice(): BelongsTo

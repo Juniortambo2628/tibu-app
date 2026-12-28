@@ -14,7 +14,7 @@ import { TableDateTimeCell, TableDoctorCell } from '@/Ui/TableCells';
 import UnifiedToolbar from '@/Ui/UnifiedToolbar';
 import GridCardActions from '@/Ui/GridCardActions';
 import { PatientIdLabel } from '@/Ui/PatientTableCell';
-import { calculateAge as calculateAgeUtil } from '@/Utils/dateUtils';
+import { calculateAge as calculateAgeUtil, toDate } from '@/Utils/dateUtils';
 import StatCardGrid from '@/Ui/StatCardGrid';
 import EmptyState from '@/Ui/EmptyState';
 import FactList from '@/Ui/FactList';
@@ -29,7 +29,7 @@ const EYEBROW = 'mb-2 text-xs font-semibold text-muted';
 
 /** A scheduled visit whose time has passed. */
 const isOverdue = (apt) =>
-    apt.status === 'scheduled' && new Date(`${apt.appointment_date}T${apt.appointment_time}`) < new Date();
+    apt.status === 'scheduled' && toDate(`${apt.appointment_date}T${apt.appointment_time}`) < new Date();
 
 export default function Index({ appointments, filters, auth, stats }) {
     const { viewMode, handleViewChange } = useViewToggle({ storageKey: 'appointments_view', defaultView: 'list' });
