@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class Setting extends Model
 {
+    use RecordsChanges;
+
     protected $fillable = [
         'key',
         'value',

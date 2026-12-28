@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Permissions;
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Permission as SpatiePermission;
@@ -10,7 +11,7 @@ use Spatie\Permission\Models\Role as SpatieRole;
 
 class Role extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsChanges;
 
     protected $table = 'roles';
 

@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Notifications\SystemNotification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Notification;
-use Spatie\Activitylog\Models\Activity;
 
 class ActivityLogger
 {

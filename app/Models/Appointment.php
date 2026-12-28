@@ -46,6 +46,7 @@ class Appointment extends Model
     {
         return LogOptions::defaults()
             ->logFillable()
+            ->logExcept(['telehealth_payment_token'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }

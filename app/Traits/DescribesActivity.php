@@ -6,20 +6,12 @@ use Spatie\Activitylog\Models\Activity;
 
 trait DescribesActivity
 {
+    /** Names the record in entries made for a change; others bring their own words. */
     public function tapActivity(Activity $activity, string $eventName): void
     {
-        $model = class_basename(static::class);
-        $label = $this->getActivityLabel();
-
-        $changes = $activity->properties->get('attributes', []);
-        $key = $this->getKey();
-
-        match ($eventName) {
-            'created' => $activity->description = "{$label} #{$key} created",
-            'updated' => $activity->description = "{$label} #{$key} updated",
-            'deleted' => $activity->description = "{$label} #{$key} deleted",
-            default => $activity->description = "{$label} #{$key} {$eventName}",
-        };
+        if (in_array($eventName, ['created', 'updated', 'deleted'], true)) {
+            $activity->description = "{$this->getActivityLabel()} #{$this->getKey()} {$eventName}";
+        }
     }
 
     protected function getActivityLabel(): string

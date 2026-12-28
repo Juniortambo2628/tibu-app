@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -162,7 +163,7 @@ class UserController extends Controller
 
         $roleName = $user->role;
         if ($roleName === 'patient') {
-            Staff::where('user_id', $user->user_id)->delete();
+            Staff::where('user_id', $user->user_id)->get()->each->delete();
         } else {
             $deptId = $request->input('department_id');
             $departmentName = null;
@@ -198,7 +199,7 @@ class UserController extends Controller
     {
         return [
             'activate' => function (array $ids, int $count) {
-                User::whereIn('user_id', $ids)->update(['is_active' => true]);
+                $this->bulkUpdate(User::class, 'user_id', ['is_active' => true], $ids);
 
                 return redirect()->back()->with('success', "{$count} user(s) activated.");
             },
@@ -206,7 +207,7 @@ class UserController extends Controller
                 $ids = array_diff($ids, [Auth::id()]);
                 $count = count($ids);
                 if ($count > 0) {
-                    User::whereIn('user_id', $ids)->update(['is_active' => false]);
+                    $this->bulkUpdate(User::class, 'user_id', ['is_active' => false], $ids);
                 }
 
                 return redirect()->back()->with('success', "{$count} user(s) deactivated.");
@@ -215,7 +216,7 @@ class UserController extends Controller
                 $ids = array_diff($ids, [Auth::id()]);
                 $count = count($ids);
                 if ($count > 0) {
-                    User::whereIn('user_id', $ids)->delete();
+                    DB::transaction(fn () => User::whereIn('user_id', $ids)->get()->each->delete());
                 }
 
                 return redirect()->back()->with('success', "{$count} user(s) deleted.");

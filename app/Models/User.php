@@ -36,6 +36,10 @@ class User extends Authenticatable implements MustVerifyEmail
         });
 
         static::updated(function (self $user): void {
+            if ($user->wasChanged('password')) {
+                activity()->performedOn($user)->event(Activity::PASSWORD_CHANGED)->log("Password of user #{$user->user_id} changed");
+            }
+
             if ($user->isDirty('role_id')) {
                 $user->syncLegacyRoleToSpatieRole();
             }
@@ -46,6 +50,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return LogOptions::defaults()
             ->logFillable()
+            ->logExcept(['password', 'last_login'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }

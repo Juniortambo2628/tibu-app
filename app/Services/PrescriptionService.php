@@ -57,7 +57,7 @@ class PrescriptionService
             ]);
 
             self::returnStock($prescription);
-            $prescription->items()->delete();
+            $prescription->items()->get()->each->delete();
             self::addItems($prescription, $data['items']);
             self::syncInvoice($prescription);
             self::log($prescription, "Prescription {$prescription->prescription_number} updated");
@@ -209,7 +209,7 @@ class PrescriptionService
         $taken = $prescription->items()->where('stock_taken', '>', 0)->whereNotNull('medication_id')->orderBy('medication_id')->get();
 
         foreach ($taken as $item) {
-            Medication::whereKey($item->medication_id)->increment('stock_quantity', $item->stock_taken);
+            Medication::find($item->medication_id)?->increment('stock_quantity', $item->stock_taken);
             $item->update(['stock_taken' => 0]);
         }
     }
@@ -279,7 +279,7 @@ class PrescriptionService
             $prescription->update(['invoice_id' => $invoice->invoice_id]);
         }
 
-        InvoiceItem::whereKey($old->pluck('item_id'))->delete();
+        InvoiceItem::whereKey($old->pluck('item_id'))->get()->each->delete();
         foreach ($lines as $line) {
             InvoiceItem::create([...$line, 'invoice_id' => $invoice->invoice_id, 'prescription_id' => $prescription->prescription_id]);
         }

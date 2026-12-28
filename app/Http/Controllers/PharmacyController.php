@@ -204,7 +204,7 @@ class PharmacyController extends Controller
             $order->update(['status' => $validated['status']]);
 
             if ($validated['status'] === 'received' && $order->medication_id) {
-                Medication::whereKey($order->medication_id)->increment('stock_quantity', $order->quantity);
+                Medication::find($order->medication_id)?->increment('stock_quantity', $order->quantity);
             }
 
             return true;

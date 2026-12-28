@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\HasStatusScope;
+use App\Traits\RecordsChanges;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Http\Request;
 
 class FollowUp extends Model
 {
-    use HasFactory, HasStatusScope;
+    use HasFactory, HasStatusScope, RecordsChanges;
 
     protected $table = 'follow_ups';
 

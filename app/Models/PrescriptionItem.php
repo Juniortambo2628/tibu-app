@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PrescriptionItem extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsChanges;
 
     protected $table = 'prescription_items';
 

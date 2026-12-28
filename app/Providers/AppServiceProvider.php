@@ -5,10 +5,15 @@ namespace App\Providers;
 use App\Interop\Sms\AfricasTalkingSmsSender;
 use App\Interop\Sms\LogSmsSender;
 use App\Interop\Sms\SmsSender;
+use App\Models\Activity;
 use App\Models\User;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Events\MigrationsEnded;
+use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
@@ -52,6 +57,17 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('get-started-steps', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
         // Sending codes and creating the workspace (the code itself allows 5 tries).
         RateLimiter::for('get-started-account', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
+        // Setting up a database is nobody's doing, and an old migration runs
+        // before the audit log has its newer columns.
+        Event::listen(fn (MigrationsStarted $event) => activity()->disableLogging());
+        Event::listen(fn (MigrationsEnded $event) => activity()->enableLogging());
+
+        Event::listen(function (Login $event) {
+            if (tenancy()->initialized && $event->user instanceof User) {
+                activity()->causedBy($event->user)->event(Activity::SIGNED_IN)->log('Signed in');
+            }
+        });
 
         Gate::before(function ($user, $ability) {
             if ($user instanceof User && $user->role === 'admin') {

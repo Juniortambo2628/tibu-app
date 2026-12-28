@@ -563,9 +563,9 @@ class AppointmentController extends Controller
         return [
             'confirm' => function (array $ids, int $count) {
                 // A cancelled booking's time may be someone else's by now.
-                $open = Appointment::whereIn('appointment_id', $ids)->whereNotIn('status', Appointment::FREES_SLOT);
-                $confirmed = (clone $open)->count();
-                $open->update(['status' => 'confirmed']);
+                $confirmed = DB::transaction(fn () => Appointment::whereIn('appointment_id', $ids)
+                    ->whereNotIn('status', Appointment::FREES_SLOT)->lockForUpdate()->get()
+                    ->each(fn (Appointment $item) => $item->update(['status' => 'confirmed']))->count());
                 $kept = $count - $confirmed;
 
                 return redirect()->back()->with(
@@ -574,7 +574,7 @@ class AppointmentController extends Controller
                 );
             },
             'cancel' => function (array $ids, int $count) {
-                Appointment::whereIn('appointment_id', $ids)->update(['status' => 'cancelled']);
+                $this->bulkUpdate(Appointment::class, 'appointment_id', ['status' => 'cancelled'], $ids);
 
                 return redirect()->back()->with('success', "{$count} appointment(s) cancelled.");
             },
