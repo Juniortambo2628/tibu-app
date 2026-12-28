@@ -89,6 +89,9 @@ class AppointmentController extends Controller
 
         // Before an account is made for someone whose booking can't be taken.
         $start = Carbon::parse("{$validated['date']} {$validated['time']}");
+        if ($start->isPast()) {
+            return back()->withErrors(['time' => 'That time has already passed. Please choose a later time.']);
+        }
         if ($doctor && (Appointment::slotTaken($doctor->staff_id, $validated['date'], $validated['time'])
             || DoctorBusyTime::overlaps($doctor->staff_id, $start, $start->copy()->addMinutes(30)))) {
             return back()->withErrors(['time' => 'That time is no longer available. Please choose another time.']);

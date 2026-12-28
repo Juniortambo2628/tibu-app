@@ -38,7 +38,7 @@ class FacilityDocument extends Model
 
     protected function casts(): array
     {
-        return ['size' => 'integer', 'expires_on' => 'date', 'fields' => 'array', 'extraction' => 'array', 'reviewed_at' => 'datetime'];
+        return ['size' => 'integer', 'expires_on' => 'date:Y-m-d', 'fields' => 'array', 'extraction' => 'array', 'reviewed_at' => 'datetime'];
     }
 
     public function tenant(): BelongsTo

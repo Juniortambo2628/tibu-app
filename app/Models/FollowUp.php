@@ -30,7 +30,7 @@ class FollowUp extends Model
     ];
 
     protected $casts = [
-        'follow_up_date' => 'date',
+        'follow_up_date' => 'date:Y-m-d',
     ];
 
     public const TYPES = [

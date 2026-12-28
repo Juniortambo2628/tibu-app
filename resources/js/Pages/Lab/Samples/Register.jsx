@@ -9,6 +9,7 @@ import { formatPatientId } from '@/Ui/PatientTableCell';
 import TextInput from '@/Ui/TextInput';
 import TextArea from '@/Ui/TextArea';
 import Checkbox from '@/Ui/Checkbox';
+import { toLocalISO, todayISO } from '@/Utils/dateUtils';
 
 export default function Register({
     prefillRequest,
@@ -44,8 +45,8 @@ export default function Register({
         [sampleTypes],
     );
 
-    const today = new Date().toISOString().slice(0, 10);
-    const nowLocal = new Date().toISOString().slice(0, 16);
+    const today = todayISO();
+    const nowLocal = toLocalISO();
 
     const { data, setData, post, processing, errors } = useForm({
         lab_request_id: preselected_lab_request_id || prefillRequest?.request_id || '',

@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
     toLocalISO,
+    todayISO,
     formatDateTime,
     formatDateOnly,
     formatDateLong,
@@ -9,10 +10,31 @@ import {
 } from '@/Utils/dateUtils';
 
 describe('dateUtils', () => {
-    it('toLocalISO converts a known UTC date to local ISO (YYYY-MM-DDTHH:mm)', () => {
-        const result = toLocalISO('2026-04-13T22:45:00.000Z');
-        expect(result).toHaveLength(16);
-        expect(result).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+    afterEach(() => vi.useRealTimers());
+
+    it('toLocalISO gives the clinic date and time', () => {
+        expect(toLocalISO('2026-04-13T22:45:00.000Z')).toBe('2026-04-14T01:45');
+        expect(toLocalISO('2026-04-14T01:45:00+03:00')).toBe('2026-04-14T01:45');
+        expect(toLocalISO('2026-04-14 01:45')).toBe('2026-04-14T01:45');
+    });
+
+    it('todayISO changes at midnight in Nairobi', () => {
+        vi.useFakeTimers({ now: new Date('2026-12-31T20:59:00Z') });
+        expect(todayISO()).toBe('2026-12-31');
+        vi.setSystemTime(new Date('2026-12-31T21:00:00Z'));
+        expect(todayISO()).toBe('2027-01-01');
+        expect(todayISO(7)).toBe('2027-01-08');
+        expect(calculateAge('2000-01-01')).toBe(27);
+        expect(calculateAge('2000-01-02')).toBe(26);
+    });
+
+    it('shows clinic time and never moves a plain date', () => {
+        expect(formatDateTime('2026-04-13T22:45:00.000Z')).toBe('Apr 14, 2026, 1:45 AM');
+        expect(formatDateTime('2026-04-14 01:45')).toBe('Apr 14, 2026, 1:45 AM');
+        expect(formatTime('2026-04-13T22:45:00.000Z')).toBe('1:45 AM');
+        expect(formatDateOnly('2026-04-14')).toBe('Apr 14, 2026');
+        expect(formatDateOnly('2026-04-14T00:00:00.000000Z')).toBe('Apr 14, 2026');
+        expect(formatDateLong('2026-04-14')).toContain('14 April 2026');
     });
 
     it('formatDateTime returns a readable string for a valid ISO date', () => {

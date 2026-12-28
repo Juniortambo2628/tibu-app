@@ -14,6 +14,7 @@ import TextArea from '@/Ui/TextArea';
 import TextInput from '@/Ui/TextInput';
 import { BUTTON } from '@/Ui/Buttons';
 import Icon from '@/Ui/Icon';
+import { todayISO } from '@/Utils/dateUtils';
 
 export default function Create({
     preselected_patient_id,
@@ -25,7 +26,7 @@ export default function Create({
     const { data, setData, post, processing, errors, reset } = useForm({
         patient_id: preselected_patient_id || '',
         doctor_id: preselected_doctor_id || '',
-        appointment_date: new Date().toISOString().split('T')[0],
+        appointment_date: todayISO(),
         appointment_time: '08:00',
         appointment_type: preselected_type || 'consultation',
         status: 'scheduled',

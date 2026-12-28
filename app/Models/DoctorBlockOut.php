@@ -25,7 +25,7 @@ class DoctorBlockOut extends Model
     ];
 
     protected $casts = [
-        'block_date' => 'date',
+        'block_date' => 'date:Y-m-d',
     ];
 
     public function doctor()

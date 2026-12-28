@@ -11,10 +11,9 @@ import FormSelect from '@/Ui/FormSelect';
 import ConsultationDraftSwitcher from '@/Components/ConsultationDraftSwitcher';
 import InfoModal from '@/Ui/InfoModal';
 import UnifiedToolbar from '@/Ui/UnifiedToolbar';
-import { formatDateTime } from '@/Utils/dateUtils';
+import { formatDateTime, toLocalISO } from '@/Utils/dateUtils';
 import { useState } from 'react';
 
-import { toLocalISO } from '@/Utils/dateUtils';
 import useConfirmAction from '@/Hooks/useConfirmAction';
 import useConsultationForm from './Partials/useConsultationForm';
 import { ClinicalHistorySections, ImpressionPlanSection } from './Partials/ConsultationSections';
@@ -59,7 +58,7 @@ export default function Edit({
         patient_label: getPatientName(consultation),
         doctor_id: consultation.doctor_id || '',
         appointment_id: consultation.appointment_id || '',
-        consultation_date: consultation.consultation_date ? consultation.consultation_date.slice(0, 16) : toLocalISO(),
+        consultation_date: toLocalISO(consultation.consultation_date),
         priority: consultation.priority || 'normal',
         is_walk_in: consultation.is_walk_in,
         status: consultation.consultation_status || 'in_progress',

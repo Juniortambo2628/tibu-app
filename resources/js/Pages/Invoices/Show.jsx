@@ -5,7 +5,7 @@ import UnifiedToolbar from '@/Ui/UnifiedToolbar';
 import { PatientIdLabel } from '@/Ui/PatientTableCell';
 import VoidDialog from '@/Ui/VoidDialog';
 import { formatCurrency } from '@/Utils/formatUtils';
-import { formatDateTime } from '@/Utils/dateUtils';
+import { formatDateTime, toLocalISO } from '@/Utils/dateUtils';
 import { useState } from 'react';
 import FacilityLogo from '@/Components/FacilityLogo';
 import FacilityName from '@/Components/FacilityName';
@@ -48,7 +48,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
         invoice_id: invoice.invoice_id,
         amount: String(invoice.balance_due ?? finalTotal),
         payment_method: 'cash',
-        payment_date: new Date().toISOString().slice(0, 16),
+        payment_date: toLocalISO(),
         transaction_reference: '',
         payment_status: 'completed',
         notes: '',
@@ -61,7 +61,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
             invoice_id: invoice.invoice_id,
             amount: String(invoice.balance_due ?? finalTotal),
             payment_method: 'cash',
-            payment_date: new Date().toISOString().slice(0, 16),
+            payment_date: toLocalISO(),
             transaction_reference: '',
             payment_status: 'completed',
             notes: '',

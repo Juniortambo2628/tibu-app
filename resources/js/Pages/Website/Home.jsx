@@ -8,6 +8,7 @@ import FacilitySite, { facilityPhotos } from '@/Site/FacilitySite';
 import { serviceIcon } from '@/Site/serviceIcons';
 import { FeatureCard, Field, InlineNotice, PillButton, Tile } from '@/Site/ui';
 import { resolvePublicImageUrl } from '@/Utils/imageUtils';
+import { todayISO } from '@/Utils/dateUtils';
 
 const SECTIONS = 'hero,appointment,about,services,blog,contact';
 
@@ -72,8 +73,6 @@ function Hero({ cms, name, signedIn, services }) {
     );
 }
 
-const today = () => new Date().toISOString().split('T')[0];
-
 /** A guest books a visit; they get a patient account and an email with the details. */
 function Appointment() {
     const form = useForm({ name: '', email: '', phone: '', date: '', time: '', type: 'in_person', reason: '' });
@@ -128,7 +127,7 @@ function Appointment() {
                     />
                     <Field {...field('email')} type="email" label="Email" required autoComplete="email" />
                     <Field {...field('phone')} type="tel" label="Mobile number" required autoComplete="tel" />
-                    <Field {...field('date')} type="date" label="Preferred date" required min={today()} />
+                    <Field {...field('date')} type="date" label="Preferred date" required min={todayISO()} />
                     <Field {...field('time')} type="time" label="Preferred time" required />
                     <Field
                         {...field('type')}

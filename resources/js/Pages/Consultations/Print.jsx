@@ -8,6 +8,7 @@ import PrintLayout, {
     PrintSignatures,
     clinicContact,
 } from '@/Layouts/PrintLayout';
+import { toLocalISO } from '@/Utils/dateUtils';
 
 export default function Print({ consultation, clinic_settings = {} }) {
     const patient = consultation.patient?.user;
@@ -19,7 +20,7 @@ export default function Print({ consultation, clinic_settings = {} }) {
         <PrintLayout
             title="Clinical Consultation Record"
             reference={`CON-${consultation.consultation_id}`}
-            date={consultation.consultation_date?.slice?.(0, 10) || consultation.consultation_date}
+            date={consultation.consultation_date && toLocalISO(consultation.consultation_date).slice(0, 10)}
             meta={<div className={`${MUTED} uppercase`}>{formatLabel(consultation.consultation_status)}</div>}
             contact={clinicContact(clinic_settings)}
             footer="Computer-generated clinical record"

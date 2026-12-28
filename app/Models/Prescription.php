@@ -49,7 +49,7 @@ class Prescription extends Model
     ];
 
     protected $casts = [
-        'prescription_date' => 'date',
+        'prescription_date' => 'date:Y-m-d',
         'dispensed_at' => 'datetime',
     ];
 

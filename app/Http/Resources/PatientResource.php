@@ -16,7 +16,7 @@ class PatientResource extends JsonResource
             'national_id_type' => $this->national_id_type,
             'national_id' => $this->national_id,
             'gender' => $this->gender ?? ($this->user?->gender),
-            'date_of_birth' => $this->date_of_birth ?? ($this->user?->date_of_birth),
+            'date_of_birth' => $this->date_of_birth?->toDateString() ?? $this->user?->date_of_birth,
             'address' => $this->address ?? ($this->user?->address),
             'blood_group' => $this->blood_group,
             'height' => $this->height,

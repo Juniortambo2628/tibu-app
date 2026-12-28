@@ -7,12 +7,14 @@ use App\Interop\Sms\LogSmsSender;
 use App\Interop\Sms\SmsSender;
 use App\Models\Activity;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -51,6 +53,12 @@ class AppServiceProvider extends ServiceProvider
         Vite::prefetch(event: 'hover');
         // So Inertia receives the same shape as raw models (no top-level "data" wrapper)
         JsonResource::withoutWrapping();
+
+        // A date sent to a page keeps the clinic's day: in UTC, midnight in
+        // Nairobi is the day before.
+        $clinicTime = fn (\DateTimeInterface $date) => $date->format(\DateTimeInterface::ATOM);
+        Carbon::serializeUsing($clinicTime);
+        CarbonImmutable::serializeUsing($clinicTime);
 
         // Public onboarding form: a handful of requests per visitor per hour.
         RateLimiter::for('get-started', fn (Request $request) => Limit::perHour(5)->by($request->ip()));

@@ -110,7 +110,8 @@ class AuditLogController extends Controller
     {
         return Str::limit(match (true) {
             is_bool($value) => $value ? 'Yes' : 'No',
-            is_string($value) && preg_match('/^\d{4}-\d\d-\d\dT[\d:.]+Z$/', $value) === 1 => $this->date($value),
+            is_string($value) && preg_match('/^\d{4}-\d\d-\d\dT[\d:.]+(Z|\+\d\d:\d\d)$/', $value) === 1 => $this->date($value),
+            is_string($value) && preg_match('/^\d{4}-\d\d-\d\d$/', $value) === 1 => CarbonImmutable::parse($value)->format('j M Y'),
             is_array($value) => (string) json_encode($value, JSON_UNESCAPED_UNICODE),
             default => (string) $value,
         }, 200);
@@ -120,7 +121,7 @@ class AuditLogController extends Controller
     {
         $date = CarbonImmutable::parse($value);
 
-        // A day without a time is stored as midnight.
+        // Earlier entries hold a day without a time as midnight.
         return $date->format('H:i:s') === '00:00:00'
             ? $date->format('j M Y')
             : $date->setTimezone(self::TIMEZONE)->format('j M Y, H:i');

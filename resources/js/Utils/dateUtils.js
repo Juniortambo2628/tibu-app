@@ -1,13 +1,34 @@
+// Tibu shows the clinic's time wherever the reader is. Kenya has no daylight saving.
+const CLINIC_ZONE = 'Africa/Nairobi';
+const CLINIC_OFFSET = '+03:00';
+const CLINIC_OFFSET_MS = 3 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 /**
- * Converts a Date object or string to a local ISO string (YYYY-MM-DDTHH:mm)
- * suitable for <input type="datetime-local" />
+ * Reads a date or time from the server. One without a time zone is the clinic's.
+ */
+export const toDate = (value) => {
+    if (typeof value === 'string') {
+        if (/^\d{4}-\d\d-\d\d$/.test(value)) return new Date(`${value}T00:00:00${CLINIC_OFFSET}`);
+        if (/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(value)) {
+            return new Date(value.replace(' ', 'T') + CLINIC_OFFSET);
+        }
+    }
+    return new Date(value);
+};
+
+/**
+ * The clinic's date and time as YYYY-MM-DDTHH:mm, for <input type="datetime-local" />
  */
 export const toLocalISO = (date) => {
-    const d = date ? new Date(date) : new Date();
-    const tzOffset = d.getTimezoneOffset() * 60000;
-    const localISOTime = new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
-    return localISOTime;
+    const d = date ? toDate(date) : new Date();
+    return new Date(d.getTime() + CLINIC_OFFSET_MS).toISOString().slice(0, 16);
 };
+
+/**
+ * Today at the clinic, or some days from today, as YYYY-MM-DD
+ */
+export const todayISO = (daysAhead = 0) => toLocalISO(new Date(Date.now() + daysAhead * DAY_MS)).slice(0, 10);
 
 /**
  * Formats a date string into a human-readable format
@@ -17,7 +38,7 @@ export const formatDateTime = (dateString, options = {}) => {
     if (!dateString) return 'N/A';
 
     try {
-        const date = new Date(dateString);
+        const date = toDate(dateString);
         return new Intl.DateTimeFormat('en-US', {
             month: 'short',
             day: 'numeric',
@@ -25,6 +46,7 @@ export const formatDateTime = (dateString, options = {}) => {
             hour: 'numeric',
             minute: '2-digit',
             hour12: true,
+            timeZone: CLINIC_ZONE,
             ...options,
         }).format(date);
     } catch {
@@ -52,7 +74,8 @@ export const formatDateLong = (dateString, locale = 'en-KE') => {
             year: 'numeric',
             month: 'long',
             day: 'numeric',
-        }).format(new Date(dateString));
+            timeZone: CLINIC_ZONE,
+        }).format(toDate(dateString));
     } catch {
         return dateString;
     }
@@ -69,8 +92,9 @@ export const formatTime = (dateString, options = {}) => {
             hour: 'numeric',
             minute: '2-digit',
             hour12: true,
+            timeZone: CLINIC_ZONE,
             ...options,
-        }).format(new Date(dateString));
+        }).format(toDate(dateString));
     } catch {
         return dateString;
     }
@@ -84,11 +108,9 @@ export const formatTime = (dateString, options = {}) => {
  */
 export const calculateAge = (dob, fallback = null) => {
     if (!dob) return fallback;
-    const birthDate = new Date(dob);
-    if (isNaN(birthDate.getTime())) return fallback;
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const m = today.getMonth() - birthDate.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
-    return age;
+    if (isNaN(toDate(dob).getTime())) return fallback;
+    const [year, month, day] = toLocalISO(dob).slice(0, 10).split('-').map(Number);
+    const [thisYear, thisMonth, thisDay] = todayISO().split('-').map(Number);
+    const hadBirthday = thisMonth > month || (thisMonth === month && thisDay >= day);
+    return thisYear - year - (hadBirthday ? 0 : 1);
 };

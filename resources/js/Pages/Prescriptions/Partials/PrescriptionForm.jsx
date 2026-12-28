@@ -11,6 +11,7 @@ import TextInput from '@/Ui/TextInput';
 import TextArea from '@/Ui/TextArea';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
+import { todayISO } from '@/Utils/dateUtils';
 
 /**
  * Write or edit a prescription. `prescription` is null when writing a new
@@ -26,7 +27,7 @@ export default function PrescriptionForm({
     const { data, setData, post, put, errors, isDirty } = useForm({
         patient_id: prescription?.patient_id ?? (preselected_patient_id || ''),
         ...(!isEdit && { consultation_id: consultation_id || '' }),
-        prescription_date: prescription?.prescription_date ?? new Date().toISOString().split('T')[0],
+        prescription_date: prescription?.prescription_date ?? todayISO(),
         items: isEdit
             ? (prescription.items || []).map((item) => ({
                   medication_id: item.medication_id || '',
