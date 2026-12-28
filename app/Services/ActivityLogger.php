@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\LabSample;
+use App\Models\Payment;
 use App\Models\User;
 use App\Notifications\SystemNotification;
 use Illuminate\Database\Eloquent\Model;
@@ -17,13 +19,14 @@ class ActivityLogger
      * @param  array  $properties  Extra data for the log
      * @param  User|null  $causer  The user who performed the action
      * @param  mixed  $subject  The model being acted upon
-     * @param  array  $notifyUserIds  IDs of users to notify
+     * @param  array  $notifyUserIds  People told in Tibu and by email (the patient, whoever ordered a test)
+     * @param  StaffAlert|null  $staff  Staff to tell
      */
-    public static function log($module, $description, $properties = [], $causer = null, $subject = null, $notifyUserIds = [])
+    public static function log($module, $description, $properties = [], $causer = null, $subject = null, $notifyUserIds = [], ?StaffAlert $staff = null)
     {
         // 1. Log to Activity Log
-        $activity = activity()
-            ->causedBy($causer ?? auth()->user());
+        $causer ??= auth()->user();
+        $activity = activity()->causedBy($causer);
 
         if ($subject instanceof Model) {
             $activity->performedOn($subject);
@@ -32,36 +35,50 @@ class ActivityLogger
         $activity = $activity->withProperties(array_merge($properties, ['module' => $module]))
             ->log($description);
 
-        // 2. Send Notifications
-        if (! empty($notifyUserIds)) {
-            $users = User::whereIn('user_id', $notifyUserIds)->get();
+        // 2. Send Notifications, except to whoever did it
+        $named = User::active()->whereIn('user_id', array_filter($notifyUserIds))->get()->except([$causer?->getKey()]);
+        $others = $staff ? $staff->users()->except([...$named->modelKeys(), $causer?->getKey()]) : collect();
 
-            $notificationData = [
-                'subject' => $module.' Activity',
-                'message' => $description,
-                'activity_id' => $activity->id,
-                'link' => self::getModuleLink($module, $subject),
-            ];
-
-            Notification::send($users, new SystemNotification($module, $notificationData));
+        foreach ([[$named, true], [$others, $staff?->byEmail ?? false]] as [$users, $byEmail]) {
+            foreach ($users->groupBy(fn (User $user) => $user->role === 'patient' ? 'patient' : 'staff') as $kind => $group) {
+                Notification::send($group, new SystemNotification($module, [
+                    'subject' => ucfirst($module).' update',
+                    'message' => $description,
+                    'activity_id' => $activity->id,
+                    'url' => self::page($module, $subject, $kind === 'patient'),
+                ], $byEmail));
+            }
         }
 
         return $activity;
     }
 
-    private static function getModuleLink($module, $subject)
+    /** The page an alert opens, or null when there is none its reader may see. */
+    private static function page(string $module, $subject, bool $forPatient): ?string
     {
-        // Logic to return the correct URL based on module and subject
-        $path = match ($module) {
-            'appointments' => '/appointments',
-            'consultations' => '/consultations',
-            'lab' => '/lab/requests',
-            'pharmacy' => '/pharmacy/prescriptions',
-            'billing' => '/invoices',
-            default => '/dashboard',
+        $id = $subject instanceof Model ? $subject->getKey() : null;
+        $path = match (true) {
+            $module === 'appointments' => '/appointments',
+            $module === 'consultations' => '/consultations',
+            $module === 'pharmacy' => '/prescriptions',
+            $module === 'billing' => '/invoices',
+            // Patients see results once they are out, on a page of their own.
+            $module === 'lab' && $forPatient => '/lab-results',
+            $module === 'lab' => $subject instanceof LabSample ? '/lab/samples' : '/lab/requests',
+            $module === 'radiology' && ! $forPatient => '/radiology/requests',
+            $module === 'clinical' && ! $forPatient => '/follow-ups',
+            default => null,
+        };
+        if ($path === null) {
+            return null;
+        }
+        $id = match (true) {
+            $module === 'lab' && $forPatient => null,
+            $subject instanceof Payment => $subject->invoice_id,
+            default => $id,
         };
 
         // Facility pages live under /f/{tenant}; keep stored links inside it.
-        return tenancy()->initialized ? '/f/'.tenant('id').$path : $path;
+        return (tenancy()->initialized ? '/f/'.tenant('id') : '').$path.($id ? "/{$id}" : '');
     }
 }

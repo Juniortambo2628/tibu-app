@@ -13,6 +13,7 @@ use App\Models\Patient;
 use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use App\Support\Csv;
 use App\Support\Permissions;
 use App\Support\SafeError;
@@ -167,7 +168,8 @@ class InvoiceController extends Controller
             ['invoice_id' => $invoice->invoice_id, 'amount' => $invoice->total_amount],
             Auth::user(),
             $invoice,
-            [$invoice->patient->user_id, 1]
+            [$invoice->patient->user_id],
+            StaffAlert::to('receptionist')
         );
 
         return redirect()->route('invoices.show', $invoice->invoice_id)
@@ -195,7 +197,8 @@ class InvoiceController extends Controller
                 ['invoice_id' => $invoice->invoice_id, 'status' => $invoice->status],
                 Auth::user(),
                 $invoice,
-                [$invoice->patient->user_id, 1]
+                [$invoice->patient->user_id],
+                StaffAlert::to('receptionist')
             );
 
             return back()->with('success', 'Invoice status updated.');
@@ -231,7 +234,8 @@ class InvoiceController extends Controller
             ['invoice_id' => $invoice->invoice_id, 'amount' => $invoice->total_amount],
             Auth::user(),
             $invoice,
-            [$invoice->patient->user_id, 1]
+            [$invoice->patient->user_id],
+            StaffAlert::to('receptionist')
         );
 
         return redirect()->route('invoices.index')->with('success', 'Invoice has been voided.');
@@ -249,7 +253,8 @@ class InvoiceController extends Controller
                     fn ($item) => $item->status !== 'paid' && ! $item->is_voided && ! $item->hasPayments(),
                     fn ($item) => ['is_voided' => true, 'void_reason' => 'Bulk voided via toolbar', 'voided_by' => Auth::id(), 'voided_at' => now()],
                     'billing', 'Invoice',
-                    fn ($item) => [$item->patient->user_id, 1]
+                    fn ($item) => [$item->patient->user_id],
+                    StaffAlert::to('receptionist')
                 );
 
                 $kept = $count - $updated;

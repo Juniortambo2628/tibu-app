@@ -8,6 +8,7 @@ use App\Models\LabTestType;
 use App\Models\Patient;
 use App\Models\Staff;
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use App\Support\PatientId;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -58,7 +59,7 @@ class LabTestRequestController extends Controller
             ['request_id' => $labRequest->request_id],
             Auth::user(),
             $labRequest,
-            [1] // Notify Admin and maybe add Lab Tech group later
+            staff: StaffAlert::to('lab_technician')
         );
 
         return redirect()->route('lab.index')->with('success', 'Lab test request created successfully.');
@@ -80,7 +81,7 @@ class LabTestRequestController extends Controller
             ['request_id' => $labRequest->request_id],
             Auth::user(),
             null,
-            [1]
+            staff: StaffAlert::to('lab_technician')
         );
 
         return back()->with('success', 'Lab test request removed successfully.');

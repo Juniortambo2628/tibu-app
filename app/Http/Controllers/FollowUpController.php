@@ -109,7 +109,7 @@ class FollowUpController extends Controller
             ['follow_up_id' => $followUp->follow_up_id],
             Auth::user(),
             $followUp,
-            [$followUp->patient->user_id ?? null, 1]
+            [$followUp->patient->user_id ?? null]
         );
 
         return redirect()->route('follow-ups.show', $followUp->follow_up_id)

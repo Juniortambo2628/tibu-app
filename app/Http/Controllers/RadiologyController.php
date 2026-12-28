@@ -6,6 +6,7 @@ use App\Http\Resources\RadiologyRequestResource;
 use App\Models\Patient;
 use App\Models\RadiologyRequest;
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use App\Support\PatientId;
 use App\Support\Permissions;
 use App\Traits\HasBulkActions;
@@ -108,7 +109,7 @@ class RadiologyController extends Controller
             ['request_id' => $radRequest->request_id],
             Auth::user(),
             $radRequest,
-            [1] // Notify Admin
+            staff: StaffAlert::to('lab_technician')
         );
 
         return redirect()->route('radiology.index')->with('success', 'Radiology scan request created successfully.');
@@ -153,7 +154,7 @@ class RadiologyController extends Controller
             ['request_id' => $radRequest->request_id],
             Auth::user(),
             $radRequest,
-            [1]
+            staff: StaffAlert::to('lab_technician')
         );
 
         return redirect()->route('radiology.show', $radRequest->request_id)
@@ -229,7 +230,8 @@ class RadiologyController extends Controller
             ['request_id' => $radRequest->request_id, 'status' => $validated['status']],
             Auth::user(),
             $radRequest,
-            [$radRequest->requested_by, $radRequest->patient->user_id, 1]
+            [$radRequest->requested_by, $radRequest->patient->user_id],
+            $validated['status'] === 'cancelled' ? StaffAlert::to('lab_technician') : null
         );
 
         return redirect()->back()->with('success', 'Radiology request status updated to '.$validated['status']);
@@ -251,7 +253,7 @@ class RadiologyController extends Controller
             ['request_id' => $radRequest->request_id],
             Auth::user(),
             null,
-            [1]
+            staff: StaffAlert::to('lab_technician')
         );
 
         return back()->with('success', 'Radiology request removed successfully.');
@@ -269,7 +271,7 @@ class RadiologyController extends Controller
                     fn ($item) => ! in_array($item->status, ['completed', 'cancelled']),
                     fn ($item) => ['status' => 'completed', 'completed_at' => now(), 'assigned_to' => Auth::id()],
                     'radiology', 'Radiology request',
-                    fn ($item) => [$item->requested_by, $item->patient->user_id, 1]
+                    fn ($item) => [$item->requested_by, $item->patient->user_id]
                 );
 
                 return redirect()->back()->with('success', "{$updated} radiology request(s) completed.");
@@ -280,7 +282,8 @@ class RadiologyController extends Controller
                     fn ($item) => ! in_array($item->status, ['completed', 'cancelled']),
                     fn ($item) => ['status' => 'cancelled'],
                     'radiology', 'Radiology request',
-                    fn ($item) => [$item->requested_by, $item->patient->user_id, 1]
+                    fn ($item) => [$item->requested_by, $item->patient->user_id],
+                    StaffAlert::to('lab_technician')
                 );
 
                 return redirect()->back()->with('success', "{$updated} radiology request(s) cancelled.");

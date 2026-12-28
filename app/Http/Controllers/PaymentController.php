@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\Setting;
 use App\Services\ActivityLogger;
 use App\Services\PaymentService;
+use App\Services\StaffAlert;
 use App\Support\Csv;
 use App\Support\Permissions;
 use Illuminate\Http\Request;
@@ -113,7 +114,8 @@ class PaymentController extends Controller
             ['payment_id' => $payment->payment_id, 'invoice_id' => $payment->invoice_id],
             Auth::user(),
             $payment,
-            [$payment->invoice->patient->user_id ?? null, 1]
+            [$payment->invoice->patient->user_id ?? null],
+            StaffAlert::to('receptionist')
         );
 
         return redirect()->route('payments.show', $payment->payment_id)

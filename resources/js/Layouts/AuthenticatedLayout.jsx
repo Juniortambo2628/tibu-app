@@ -515,7 +515,10 @@ const MENU_GROUPS = [
     ['Diagnostics', ['lab-requests', 'lab-results', 'lab-samples', 'radiology', 'lab-catalog']],
     ['Pharmacy', ['prescriptions', 'inventory', 'medicines']],
     ['Billing', ['invoices', 'payments', 'billing', 'insurance-manage']],
-    ['Administration', ['departments', 'users', 'reports', 'void-audit', 'audit-log', 'admin-settings', 'verification-documents']],
+    [
+        'Administration',
+        ['departments', 'users', 'reports', 'void-audit', 'audit-log', 'admin-settings', 'verification-documents'],
+    ],
     ['Website and email', ['cms-manage', 'blog-manage', 'contact-messages', 'mail-templates']],
     ['Account', ['profile']],
 ];
@@ -632,6 +635,7 @@ function AppShell({ children }) {
                                 message: notification.data?.title ? notification.message : null,
                                 when: notification.created_at_human,
                                 read_at: notification.read_at,
+                                link: route('notifications.open', notification.id),
                                 icon: NOTIFICATION_ICONS[notification.type] ?? 'bell',
                             }))}
                             markAllUrl={route('notifications.read-all')}

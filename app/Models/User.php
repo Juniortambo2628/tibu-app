@@ -132,6 +132,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->is_active === false;
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     /** Two-step sign-in with an authenticator app is on (App\Security\TwoFactor). */
     public function hasTwoFactor(): bool
     {

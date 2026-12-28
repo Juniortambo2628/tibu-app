@@ -16,11 +16,15 @@ class SystemNotification extends Notification implements ShouldQueue
 
     protected $module;
 
+    // Not a constructor property: alerts already queued don't have it.
+    protected bool $byEmail = true;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct($module, $data)
+    public function __construct($module, $data, bool $byEmail = true)
     {
+        $this->byEmail = $byEmail;
         $this->module = $module;
         $this->data = $data;
     }
@@ -34,8 +38,7 @@ class SystemNotification extends Notification implements ShouldQueue
     {
         $channels = ['database'];
 
-        // Add mail if user has email and template exists
-        if ($notifiable->email) {
+        if ($this->byEmail && $notifiable->email) {
             $channels[] = 'mail';
         }
 
@@ -47,14 +50,10 @@ class SystemNotification extends Notification implements ShouldQueue
      */
     public function toMail(object $notifiable): MailMessage
     {
-        // This will be handled by spatie/laravel-database-mail-templates
-        // But for now, we'll provide a fallback or the Mailable itself.
-        // Actually, the package expects a Mailable.
-        // I'll create a Mailable instead.
         return (new MailMessage)
             ->subject($this->data['subject'] ?? FacilityBranding::name().' notification')
             ->line($this->data['message'] ?? 'You have a new activity in '.$this->module)
-            ->action('View Dashboard', route('dashboard'))
+            ->action('Open in '.FacilityBranding::name(), isset($this->data['url']) ? url($this->data['url']) : route('dashboard'))
             ->line('Thank you for using our application!');
     }
 
