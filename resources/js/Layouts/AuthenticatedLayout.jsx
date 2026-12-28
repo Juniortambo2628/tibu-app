@@ -140,6 +140,13 @@ const sidebarMenus = {
             permission: 'view-reports',
         },
         {
+            id: 'audit-log',
+            text: 'Audit Log',
+            url: route('admin.audit-log.index'),
+            icon: 'history',
+            permission: 'manage-system',
+        },
+        {
             id: 'block-outs',
             text: 'Block-Out Dates',
             url: facilityUrl('/doctor-block-outs'),
@@ -508,7 +515,7 @@ const MENU_GROUPS = [
     ['Diagnostics', ['lab-requests', 'lab-results', 'lab-samples', 'radiology', 'lab-catalog']],
     ['Pharmacy', ['prescriptions', 'inventory', 'medicines']],
     ['Billing', ['invoices', 'payments', 'billing', 'insurance-manage']],
-    ['Administration', ['departments', 'users', 'reports', 'void-audit', 'admin-settings', 'verification-documents']],
+    ['Administration', ['departments', 'users', 'reports', 'void-audit', 'audit-log', 'admin-settings', 'verification-documents']],
     ['Website and email', ['cms-manage', 'blog-manage', 'contact-messages', 'mail-templates']],
     ['Account', ['profile']],
 ];

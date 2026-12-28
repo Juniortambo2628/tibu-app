@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\HasStatusScope;
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Http\Request;
 
 class Payment extends Model
 {
-    use HasFactory, HasStatusScope;
+    use HasFactory, HasStatusScope, RecordsChanges;
 
     protected $statusColumn = 'payment_status';
 

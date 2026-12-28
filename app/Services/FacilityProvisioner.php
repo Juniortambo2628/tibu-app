@@ -54,7 +54,8 @@ class FacilityProvisioner
         $tenant = Tenant::create($attributes);
 
         if ($seed) {
-            Artisan::call('tenants:seed', ['--tenants' => [$tenant->id], '--force' => true]);
+            // Not anyone's doing, so not in the new facility's audit log.
+            activity()->withoutLogs(fn () => Artisan::call('tenants:seed', ['--tenants' => [$tenant->id], '--force' => true]));
             $password = $this->configureAdmin($tenant, $adminEmail, $adminPassword);
         }
 

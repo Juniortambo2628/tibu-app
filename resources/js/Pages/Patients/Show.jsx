@@ -572,6 +572,12 @@ export default function Show({ patient, clinical_summary, auth }) {
                         href: route('patients.edit', patient.patient_id),
                         color: 'gray',
                     },
+                    auth.user.role === 'admin' && {
+                        label: 'Who opened this',
+                        icon: 'history',
+                        href: route('admin.audit-log.index', { patient_id: patient.patient_id }),
+                        color: 'gray',
+                    },
                 ].filter(Boolean)}
             />
 

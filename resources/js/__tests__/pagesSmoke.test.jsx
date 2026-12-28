@@ -45,6 +45,26 @@ const patient = {
 };
 
 const pages = {
+    'Admin/AuditLog/Index': {
+        filters: { patient_id: 7 },
+        patient: 'Jane Wanjiru',
+        entries: {
+            data: [
+                {
+                    id: 1,
+                    at: '2026-12-28T08:00:00Z',
+                    kind: 'changed',
+                    what: 'Payment #3 updated',
+                    who: 'Ann K',
+                    role: 'admin',
+                    patient_id: 7,
+                    patient: 'Jane Wanjiru',
+                    ip_address: '10.0.0.1',
+                    changes: [{ field: 'Amount', old: '100.00', new: '200.00' }],
+                },
+            ],
+        },
+    },
     'Patients/Create': {},
     'Patients/Edit': { patient },
     'Insurances/Create': {},

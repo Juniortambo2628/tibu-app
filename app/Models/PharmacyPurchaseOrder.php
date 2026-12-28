@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PharmacyPurchaseOrder extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsChanges;
 
     protected $fillable = [
         'order_number',

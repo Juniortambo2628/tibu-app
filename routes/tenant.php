@@ -7,6 +7,7 @@ use App\Http\Middleware\DefaultBackToFacilityHome;
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\EnsureFacilityVerified;
 use App\Http\Middleware\EnsureTenantNotSuspended;
+use App\Http\Middleware\RecordAccess;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -46,7 +47,7 @@ $tenantMiddleware = [
 
 // AuthenticateSession signs out a person's other sessions when their password
 // changes; EnsureAccountActive signs out anyone an administrator deactivates.
-Route::middleware(['web', ...$tenantMiddleware, AuthenticateSession::class, EnsureAccountActive::class, DefaultBackToFacilityHome::class])
+Route::middleware(['web', ...$tenantMiddleware, AuthenticateSession::class, EnsureAccountActive::class, DefaultBackToFacilityHome::class, RecordAccess::class])
     ->prefix('f/{tenant}')
     ->group(function () {
         // Diagnostic probe: which facility/database is this request bound to?
@@ -72,6 +73,6 @@ Route::middleware(['web', ...$tenantMiddleware, AuthenticateSession::class, Ensu
         Route::group([], base_path('routes/web.php'));
     });
 
-Route::middleware(['api', ...$tenantMiddleware])
+Route::middleware(['api', ...$tenantMiddleware, RecordAccess::class])
     ->prefix('f/{tenant}/api')
     ->group(base_path('routes/api.php'));

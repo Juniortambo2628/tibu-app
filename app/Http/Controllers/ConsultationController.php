@@ -546,7 +546,7 @@ class ConsultationController extends Controller
     {
         return [
             'mark_complete' => function (array $ids, int $count) {
-                Consultation::whereIn('consultation_id', $ids)->update(['consultation_status' => 'completed']);
+                $this->bulkUpdate(Consultation::class, 'consultation_id', ['consultation_status' => 'completed'], $ids);
 
                 return redirect()->back()->with('success', "{$count} consultation(s) marked as complete.");
             },

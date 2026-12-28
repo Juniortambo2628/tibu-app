@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Appointment;
 use App\Models\Consultation;
 use App\Models\Invoice;
+use App\Models\InvoiceItem;
 use App\Models\LabTestRequest;
 use App\Models\Medication;
 use App\Models\Patient;
@@ -17,7 +19,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
-use Spatie\Activitylog\Models\Activity;
 
 class DashboardController extends Controller
 {
@@ -59,6 +60,10 @@ class DashboardController extends Controller
         ];
 
         $recent_activity = Activity::with(['causer', 'subject'])
+            ->where(fn ($q) => $q->whereNull('event')->orWhereNotIn('event', Activity::ACCESS))
+            // Lines of an invoice or prescription, which has an entry itself.
+            ->where(fn ($q) => $q->whereNull('subject_type')
+                ->orWhereNotIn('subject_type', [InvoiceItem::class, PrescriptionItem::class]))
             ->latest()
             ->limit(10)
             ->get()

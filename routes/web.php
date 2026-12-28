@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogPublicController;
@@ -397,6 +398,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/telehealth-consents', [TelehealthController::class, 'adminIndex'])->name('telehealth.admin.index');
         Route::get('/admin/telehealth-consents/{id}', [TelehealthController::class, 'show'])->name('telehealth.admin.show');
         Route::post('/admin/telehealth-consents/{id}/doctor-sign', [TelehealthController::class, 'signDoctor'])->name('telehealth.admin.sign-doctor');
+        Route::get('/admin/audit-log', [AuditLogController::class, 'index'])->name('admin.audit-log.index');
         Route::get('/admin/api-tokens', [ApiTokenController::class, 'index'])->name('admin.api-tokens.index');
         Route::post('/admin/api-tokens', [ApiTokenController::class, 'store'])->name('admin.api-tokens.store');
         Route::delete('/admin/api-tokens/{id}', [ApiTokenController::class, 'destroy'])->name('admin.api-tokens.destroy');

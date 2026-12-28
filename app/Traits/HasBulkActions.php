@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 trait HasBulkActions
 {
@@ -34,7 +35,8 @@ trait HasBulkActions
     }
 
     /**
-     * Bulk-update rows by primary key.
+     * Update records by primary key, each through its model, so the audit
+     * log records every one.
      *
      * @param  string  $model  FQCN of the model
      * @param  string  $primaryKey  Column name of the primary key
@@ -44,7 +46,8 @@ trait HasBulkActions
      */
     protected function bulkUpdate(string $model, string $primaryKey, array $attributes, array $ids): int
     {
-        return $model::whereIn($primaryKey, $ids)->update($attributes);
+        return DB::transaction(fn () => $model::whereIn($primaryKey, $ids)->lockForUpdate()->get()
+            ->each(fn (Model $item) => $item->update($attributes))->count());
     }
 
     /**

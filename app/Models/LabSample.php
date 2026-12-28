@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\RecordsChanges;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class LabSample extends Model
 {
-    use HasFactory;
+    use HasFactory, RecordsChanges;
 
     protected $table = 'lab_samples';
 
