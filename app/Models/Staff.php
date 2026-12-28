@@ -28,6 +28,14 @@ class Staff extends Model
         'emergency_name',
     ];
 
+    protected static function booted(): void
+    {
+        static::deleted(function (self $staff) {
+            DoctorCalendar::where('staff_id', $staff->staff_id)->get()->each->delete();
+            DoctorBusyTime::where('staff_id', $staff->staff_id)->delete();
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'user_id');

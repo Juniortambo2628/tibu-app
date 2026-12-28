@@ -53,11 +53,11 @@ class TelehealthNotificationService
 
     public static function confirmPaymentAndSendInvite(Appointment $appointment): string
     {
-        $meetingId = 'tibu-'.strtolower(Str::random(12));
-        // The meeting room lives inside the facility (/f/{tenant}/telehealth/meeting/...).
-        $link = route('telehealth.meeting', $meetingId);
-
-        $appointment->notes = ($appointment->notes ?? '')."\nMeeting Link: {$link}";
+        // Confirming again keeps the address the patient already has.
+        $appointment->meeting_id ??= 'tibu-'.strtolower(Str::random(12));
+        // Inside the facility (/f/{tenant}/telehealth/meeting/...); it leads on
+        // to the call for those who may join (TelehealthController).
+        $link = route('telehealth.meeting', $appointment->meeting_id);
         $appointment->status = 'confirmed';
         $appointment->save();
 

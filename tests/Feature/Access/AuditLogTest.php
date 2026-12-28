@@ -26,7 +26,7 @@ class AuditLogTest extends AccessTestCase
 {
     /** Pages about one thing that is not a patient's record. */
     private const NOT_RECORDS = [
-        'dashboard.role', 'blogs.public.show', 'telehealth.payment', 'telehealth.meeting', 'tenant.files',
+        'dashboard.role', 'blogs.public.show', 'telehealth.payment', 'telehealth.meeting', 'calendar.feed', 'tenant.files',
         'departments.show', 'departments.edit', 'lab-tests.show', 'lab-tests.edit', 'insurances.edit', 'blog.edit',
         'mail-templates.edit', 'admin.messages.show', 'setup.documents.show', 'api.departments.show',
         'password.reset', 'verification.verify', 'invitation.show',

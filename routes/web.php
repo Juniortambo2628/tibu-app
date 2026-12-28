@@ -14,6 +14,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DoctorBlockOutController;
+use App\Http\Controllers\DoctorCalendarController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\InsuranceController;
@@ -99,6 +100,9 @@ Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])
 Route::get('/telehealth', [TelehealthController::class, 'index'])->name('telehealth.index');
 Route::post('/telehealth/consent', [TelehealthController::class, 'store'])->middleware('throttle:5,1')->name('telehealth.store');
 Route::get('/telehealth/meeting/{meetingId}', [TelehealthController::class, 'meetingRoom'])->middleware('auth')->name('telehealth.meeting');
+// For calendar apps: a doctor's appointment times, behind a private address.
+Route::get('/calendar/{staff}/{token}.ics', [DoctorCalendarController::class, 'feed'])
+    ->whereNumber('staff')->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:60,1')->name('calendar.feed');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
@@ -120,6 +124,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/appointments/{id}/check-in', [AppointmentController::class, 'checkIn'])->name('appointments.check-in');
         Route::get('/appointments/{id}/telehealth-receipt', [AppointmentController::class, 'telehealthReceipt'])->whereNumber('id')->name('appointments.telehealth-receipt');
         Route::post('/appointments/{id}/confirm-telehealth-payment', [AppointmentController::class, 'confirmTelehealthPayment'])->name('appointments.confirm-telehealth-payment');
+        Route::patch('/appointments/{id}/meeting-link', [AppointmentController::class, 'updateMeetingLink'])->whereNumber('id')->name('appointments.meeting-link');
         Route::get('/doctors/search', [AppointmentController::class, 'searchDoctorsAjax'])->name('doctors.search');
         Route::get('/doctor-block-outs', [DoctorBlockOutController::class, 'index'])->name('doctor-block-outs.index');
         Route::post('/doctor-block-outs', [DoctorBlockOutController::class, 'store'])->name('doctor-block-outs.store');
@@ -423,6 +428,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/image', [ProfileController::class, 'updateImage'])->name('profile.image.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // A doctor's video call link and calendar sync.
+    Route::patch('/profile/calendar/meet', [DoctorCalendarController::class, 'updateMeet'])->name('profile.calendar.meet');
+    Route::post('/profile/calendar/feed', [DoctorCalendarController::class, 'newFeed'])->name('profile.calendar.feed');
+    Route::delete('/profile/calendar/feed', [DoctorCalendarController::class, 'stopFeed'])->name('profile.calendar.feed.stop');
+    Route::post('/profile/calendar/busy', [DoctorCalendarController::class, 'connectBusy'])->middleware('throttle:10,1')->name('profile.calendar.busy');
+    Route::delete('/profile/calendar/busy', [DoctorCalendarController::class, 'disconnectBusy'])->name('profile.calendar.busy.stop');
 
     // Sign-in security: two-step sign-in and recovery codes.
     Route::controller(SecurityController::class)->prefix('security')->name('security.')->group(function () {

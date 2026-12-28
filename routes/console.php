@@ -13,6 +13,9 @@ Artisan::command('inspire', function () {
 // Clinical data lives in each facility's database, so run per facility.
 Schedule::command('tenants:run app:send-appointment-reminders')->dailyAt('08:00');
 
+// When doctors are busy, from the calendars they have connected.
+Schedule::command('tenants:run tibu:sync-calendars')->everyFifteenMinutes()->withoutOverlapping(30)->runInBackground();
+
 // Clear out API tokens that have expired.
 Schedule::command('tenants:run sanctum:prune-expired')->dailyAt('03:10')->timezone('Africa/Nairobi');
 

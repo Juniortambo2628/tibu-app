@@ -17,6 +17,7 @@ const CLAUSES = [
     'I understand that telehealth involves the use of electronic communications to enable consultation between me and my healthcare provider at a distance.',
     'I understand that the laws that protect the privacy and confidentiality of health information also apply to telehealth.',
     'I understand that I have the right to withhold or withdraw my consent to telehealth at any time without affecting my right to future care or treatment.',
+    'I understand that the video call runs on Google Meet, a service outside this clinic, and that the clinic does not record it.',
     'I understand that I have the right to inspect all information obtained and recorded during the telehealth interaction.',
     'I understand that a variety of alternative methods of care may be available to me, and I may choose one or more of these at any time.',
     'I understand that telehealth may involve electronic communication of my personal medical information to other medical practitioners who may be located in other areas.',

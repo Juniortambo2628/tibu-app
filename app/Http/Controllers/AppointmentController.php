@@ -8,11 +8,14 @@ use App\Http\Requests\UpdateAppointmentRequest;
 use App\Http\Resources\AppointmentResource;
 use App\Models\Appointment;
 use App\Models\Consultation;
+use App\Models\DoctorBusyTime;
+use App\Models\DoctorCalendar;
 use App\Models\Patient;
 use App\Models\PatientQueue;
 use App\Models\Role;
 use App\Models\Staff;
 use App\Models\User;
+use App\Rules\MeetLink;
 use App\Services\ActivityLogger;
 use App\Services\AppointmentQueryService;
 use App\Services\TelehealthNotificationService;
@@ -21,6 +24,7 @@ use App\Support\PatientId;
 use App\Support\Permissions;
 use App\Traits\HasBulkActions;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -84,7 +88,9 @@ class AppointmentController extends Controller
         $appointment_type = ($validated['type'] ?? '') === 'telehealth' ? 'telehealth' : 'consultation';
 
         // Before an account is made for someone whose booking can't be taken.
-        if ($doctor && Appointment::slotTaken($doctor->staff_id, $validated['date'], $validated['time'])) {
+        $start = Carbon::parse("{$validated['date']} {$validated['time']}");
+        if ($doctor && (Appointment::slotTaken($doctor->staff_id, $validated['date'], $validated['time'])
+            || DoctorBusyTime::overlaps($doctor->staff_id, $start, $start->copy()->addMinutes(30)))) {
             return back()->withErrors(['time' => 'That time is no longer available. Please choose another time.']);
         }
 
@@ -393,7 +399,36 @@ class AppointmentController extends Controller
 
         return Inertia::render('Appointments/Show', [
             'appointment' => AppointmentResource::make($appointment),
+            'call' => $this->callFor($appointment, Auth::user()),
         ]);
+    }
+
+    /** What the page shows about a video call, or null when there is none. */
+    private function callFor(Appointment $appointment, User $user): ?array
+    {
+        if ($appointment->appointment_type !== Appointment::TYPE_TELEHEALTH
+            || in_array($appointment->status, ['completed', ...Appointment::FREES_SLOT], true)) {
+            return null;
+        }
+        $canEdit = $user->role !== 'patient' && $user->can(Permissions::MANAGE_APPOINTMENTS);
+
+        return [
+            'join_url' => $appointment->meeting_id && $appointment->mayJoinCall($user)
+                ? route('telehealth.meeting', $appointment->meeting_id) : null,
+            'can_edit' => $canEdit,
+            'meeting_url' => $canEdit ? $appointment->meeting_url : null,
+            'doctor_has_link' => $canEdit && DoctorCalendar::where('staff_id', $appointment->doctor_id)->whereNotNull('meet_url')->exists(),
+        ];
+    }
+
+    /** The Google Meet link of one visit; empty goes back to the doctor's own. */
+    public function updateMeetingLink(Request $request, $id)
+    {
+        $request->validate(['meeting_url' => ['nullable', 'string', 'max:255', new MeetLink]]);
+        $appointment = Appointment::where('appointment_type', Appointment::TYPE_TELEHEALTH)->findOrFail($id);
+        $appointment->update(['meeting_url' => MeetLink::clean($request->input('meeting_url'))]);
+
+        return redirect()->back()->with('success', 'Video call link saved.');
     }
 
     /**
@@ -552,7 +587,9 @@ class AppointmentController extends Controller
             [1]
         );
 
-        return redirect()->back()->with('success', 'Payment confirmed. Meeting link has been sent to the patient.');
+        return redirect()->back()->with('success', $appointment->callUrl()
+            ? 'Payment confirmed. The call link has been sent to the patient.'
+            : 'Payment confirmed and the patient has been told. Now add a Google Meet link to this appointment so the call can open.');
     }
 
     /**

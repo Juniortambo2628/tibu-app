@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Appointment;
 use App\Models\Patient;
 use App\Models\Staff;
@@ -23,36 +24,44 @@ class TelehealthController extends Controller
         ]);
     }
 
+    /** Minutes before the start that a patient can join, and hours after. */
+    private const JOIN_FROM = 15;
+
+    private const JOIN_UNTIL = 3;
+
     /**
-     * Jitsi Meeting Room page.
+     * A call's address: leads on to Google Meet for the people in the call.
      */
-    public function meetingRoom($meetingId)
+    public function meetingRoom(Request $request)
     {
-        $user = Auth::user();
+        $user = $request->user();
+        $appointment = Appointment::with(['patient', 'doctor'])
+            ->where('meeting_id', (string) $request->route('meetingId'))->first();
+        abort_unless($appointment?->mayJoinCall($user), 403, 'You do not have access to this call.');
 
-        $appointment = Appointment::where('notes', 'like', "%Meeting Link: %{$meetingId}%")
-            ->where(function ($q) use ($user) {
-                $q->where('patient_id', function ($subq) use ($user) {
-                    $subq->select('patient_id')->from('patients')->where('user_id', $user->user_id);
-                })
-                    ->orWhere('doctor_id', function ($subq) use ($user) {
-                        $subq->select('staff_id')->from('staff')->where('user_id', $user->user_id);
-                    })
-                    ->orWhere('created_by', $user->user_id);
-            })
-            ->first();
+        $start = $appointment->startsAt();
+        $url = $appointment->callUrl();
+        $isPatient = $appointment->patient?->user_id === $user->user_id;
+        $reason = match (true) {
+            in_array($appointment->status, Appointment::FREES_SLOT, true) => 'cancelled',
+            $isPatient && ($appointment->status === 'completed' || now()->greaterThan($start->addHours(self::JOIN_UNTIL))) => 'over',
+            $isPatient && now()->lessThan($start->subMinutes(self::JOIN_FROM)) => 'early',
+            $url === null => $isPatient ? 'no_link' : 'no_link_staff',
+            default => null,
+        };
 
-        if (! $appointment) {
-            abort(403, 'You do not have access to this meeting room.');
+        if ($reason !== null) {
+            return Inertia::render('Telehealth/CallNotOpen', [
+                'reason' => $reason,
+                'when' => $start->format('l, j F Y, g:i A'),
+                'appointmentUrl' => route('appointments.show', $appointment->appointment_id),
+            ]);
         }
 
-        $jitsiDomain = config('services.jitsi.domain', 'meet.jit.si');
+        activity()->causedBy($user)->performedOn($appointment)->event(Activity::VIEWED)
+            ->log("Video call for appointment #{$appointment->appointment_id} opened");
 
-        return Inertia::render('Telehealth/MeetingRoom', [
-            'meetingId' => $meetingId,
-            'jitsiDomain' => $jitsiDomain,
-            'user' => $user,
-        ]);
+        return redirect()->away($url);
     }
 
     /**

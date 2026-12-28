@@ -20,6 +20,7 @@ import Tag from '@/Ui/Tag';
 import { cx } from '@/Ui/tones';
 import { BUTTON_BLOCK } from '@/Ui/Buttons';
 import Icon from '@/Ui/Icon';
+import CallPanel from './Partials/CallPanel';
 
 const formatTime = (value) => {
     if (!value) return '—';
@@ -27,7 +28,7 @@ const formatTime = (value) => {
     return str.length >= 5 ? str.slice(0, 5) : str;
 };
 
-export default function Show({ appointment, auth }) {
+export default function Show({ appointment, call, auth }) {
     const confirmAction = useConfirmAction();
     const facility = useFacility();
     const isPatient = auth.user.role === 'patient';
@@ -417,6 +418,8 @@ export default function Show({ appointment, auth }) {
                                 </div>
                             </div>
                         )}
+
+                        {call && <CallPanel appointmentId={appointment.appointment_id} call={call} />}
 
                         <dl className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
                             {[

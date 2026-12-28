@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { formatLabel } from '@/Utils/formatUtils';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, usePage } from '@inertiajs/react';
+import CallsAndCalendarForm from './Partials/CallsAndCalendarForm';
 import DeleteUserForm from './Partials/DeleteUserForm';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdatePersonalInformationForm from './Partials/UpdatePersonalInformationForm';
@@ -23,7 +24,7 @@ const BUTTON_DANGER_ACTIVE = cx(BUTTON_DANGER, 'ring-2 ring-red-700/40');
 
 const formatRole = (role) => formatLabel(role || 'user');
 
-export default function Edit({ mustVerifyEmail, status, staff }) {
+export default function Edit({ mustVerifyEmail, status, staff, calendar }) {
     const { auth } = usePage().props;
     const user = auth.user;
     const [activeTab, setActiveTab] = useState('personal');
@@ -31,6 +32,7 @@ export default function Edit({ mustVerifyEmail, status, staff }) {
     const tabs = [
         { id: 'personal', label: 'Personal', icon: 'user', show: true },
         { id: 'professional', label: 'Professional', icon: 'briefcase', show: !!staff },
+        { id: 'calendar', label: 'Calls and calendar', icon: 'video', show: !!calendar },
         { id: 'security', label: 'Security', icon: 'lock', show: true },
         { id: 'danger', label: 'Danger zone', icon: 'shield-alt', show: true, danger: true },
     ].filter((tab) => tab.show !== false);
@@ -153,6 +155,8 @@ export default function Edit({ mustVerifyEmail, status, staff }) {
                                 <UpdateProfessionalProfileForm />
                             </div>
                         )}
+
+                        {activeTab === 'calendar' && calendar && <CallsAndCalendarForm />}
 
                         {activeTab === 'security' && (
                             <div>
