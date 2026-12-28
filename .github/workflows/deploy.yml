@@ -96,6 +96,80 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm audit --package-lock-only
 
+  # Browser tests against a demo facility. Its own job, and not needed by deploy:
+  # a slow browser must not hold back an urgent fix.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+          MARIADB_DATABASE: tibu
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      APP_URL: http://127.0.0.1:8000
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: tibu
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      QUEUE_CONNECTION: sync
+      PHP_CLI_SERVER_WORKERS: "4"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, bcmath, pdo_mysql, curl, zip, gd, intl, fileinfo, dom, exif, iconv
+          coverage: none
+
+      - name: Composer install
+        run: composer install --no-interaction --no-progress
+
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+
+      - name: npm ci
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Make a demo facility
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan migrate --force
+          # Prints a password for the throwaway admin, which the next line replaces.
+          php artisan tibu:provision-facility "Demo Clinic" --seed > /dev/null
+          php artisan tenants:seed --class=DemoEnvironmentSeeder --force
+
+      - name: Browser tests
+        run: |
+          php artisan serve --port=8000 --no-reload > storage/logs/serve.log 2>&1 &
+          curl --silent --fail --retry 20 --retry-connrefused --retry-delay 1 --output /dev/null "$APP_URL/up"
+          npm run test:e2e
+
+      # The report holds only the demo facility's made-up people.
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: browser-report
+          path: |
+            playwright-report
+            storage/logs
+          retention-days: 7
+
   deploy:
     needs: test
     # Off until the repository variable DEPLOY_ENABLED is "true".

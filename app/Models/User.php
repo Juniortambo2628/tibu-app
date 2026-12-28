@@ -12,7 +12,6 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
-use Spatie\Permission\Models\Permission as SpatiePermission;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -150,20 +149,11 @@ class User extends Authenticatable implements MustVerifyEmail
             return;
         }
 
-        $spatieRole = SpatieRole::firstOrCreate([
-            'name' => $roleName,
-            'guard_name' => 'web',
-        ]);
-
-        $permissionNames = Permissions::roleMap()[$roleName] ?? [];
-        foreach ($permissionNames as $permissionName) {
-            SpatiePermission::firstOrCreate([
-                'name' => $permissionName,
-                'guard_name' => 'web',
-            ]);
+        // Default permissions are for a role that is new here. One already in
+        // use keeps its own: adding a person must not change everyone else's.
+        if (! SpatieRole::where('name', $roleName)->where('guard_name', 'web')->exists()) {
+            $this->roleRelation->syncSpatieRole();
         }
-
-        $spatieRole->syncPermissions($permissionNames);
 
         if (! $this->hasRole($roleName)) {
             $this->assignRole($roleName);

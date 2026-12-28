@@ -15,7 +15,7 @@ export default defineConfig({
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,
     workers: process.env.CI ? 1 : undefined,
-    reporter: 'html',
+    reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'html',
     timeout: process.env.CI ? 120000 : 30000,
     use: {
         baseURL,
@@ -30,10 +30,7 @@ export default defineConfig({
         },
         {
             name: 'chromium',
-            use: {
-                ...devices['Desktop Chrome'],
-                storageState: 'e2e/.auth/user.json',
-            },
+            use: devices['Desktop Chrome'],
             dependencies: ['setup'],
         },
     ],

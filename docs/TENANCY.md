@@ -275,9 +275,10 @@ Set `protected bool $tenancy = false;` for tests that must run centrally.
   redirect URIs. Before enabling Google sign-in for real facilities, move to a
   single central callback that routes back to the facility (e.g. via the OAuth
   `state`).
-- **Real-time.** Echo is initialised but nothing subscribes to a channel yet;
-  `/broadcasting/auth` is central. If private channels are introduced, mount
-  broadcasting auth under `/f/{tenant}` too.
+- **Real-time.** There are no live updates: the unused Echo and Reverb code was
+  removed. If they are added, mount broadcasting auth under `/f/{tenant}`, put
+  the facility in the channel name (user ids repeat between facilities) and
+  compare `user_id`.
 - **Cache scoping.** `CacheTenancyBootstrapper` is disabled (it needs a
   taggable store; production uses the file driver). Until a Redis store or a
   prefix-based bootstrapper is added, avoid caching tenant-specific data under

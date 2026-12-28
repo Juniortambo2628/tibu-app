@@ -1,29 +1,16 @@
 import { test as setup, expect } from '@playwright/test';
+import { STAFF, stateOf } from './clinic';
 
-const authFile = 'e2e/.auth/user.json';
-
-setup('authenticate as staff user', async ({ page }) => {
-    // These credentials must match a seeded staff user in the target environment.
-    const email = process.env.E2E_STAFF_EMAIL || 'admin@example.com';
-    const password = process.env.E2E_STAFF_PASSWORD || 'password';
-
-    // Override the per-test timeout so the Inertia/React hydration has time to mount.
-    setup.setTimeout(180000);
-
-    await page.goto('login/staff', { waitUntil: 'domcontentloaded' });
-
-    // Inertia renders <div id="app" data-page="..."></div> directly into <body>.
-    // Wait for that element (Inertia SSR response) and then for the hydrated form.
-    await page.waitForSelector('#app', { state: 'attached', timeout: 30000 });
-    await page.waitForSelector('input#email', { state: 'visible', timeout: 90000 });
-
-    await page.fill('input#email', email);
-    await page.fill('input#password', password);
-    await page.click('button[type="submit"]');
-
-    // After login the user is usually redirected to /dashboard.
-    await page.waitForURL(/\/dashboard/, { timeout: 30000 });
-    await expect(page.locator('body')).toContainText('Dashboard');
-
-    await page.context().storageState({ path: authFile });
-});
+for (const who of [...STAFF, 'patient']) {
+    setup(`${who} signs in`, async ({ page }) => {
+        await page.goto(who === 'patient' ? 'login/patient' : 'login/staff');
+        await page.locator('input#email').fill(`${who}@example.com`);
+        await page.locator('input#password').fill('password');
+        await page.locator('button[type="submit"]').click();
+        await page.waitForURL(/\/dashboard/);
+        await expect(page.getByRole('navigation').first()).toBeVisible();
+        // The cookie notice would sit on top of the pages' buttons.
+        await page.evaluate(() => localStorage.setItem('cookie-consent', 'necessary'));
+        await page.context().storageState({ path: stateOf(who) });
+    });
+}
