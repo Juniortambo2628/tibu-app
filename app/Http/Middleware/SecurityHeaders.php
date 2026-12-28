@@ -58,8 +58,6 @@ class SecurityHeaders
 
     private function policy(string $nonce, bool $secure): string
     {
-        $video = 'https://'.config('services.jitsi.domain', 'meet.jit.si');
-
         return implode('; ', [
             "default-src 'self'",
             "script-src 'self' 'nonce-{$nonce}'",
@@ -70,8 +68,8 @@ class SecurityHeaders
             "font-src 'self' data:",
             // wss: is the live-update server, which has its own host or port.
             "connect-src 'self' data: blob: wss:".($secure ? '' : ' ws:'),
-            // Lab attachments are shown from data:, video calls from Jitsi.
-            "frame-src 'self' data: blob: {$video}",
+            // Lab attachments are shown from data:.
+            "frame-src 'self' data: blob:",
             "worker-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",

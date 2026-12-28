@@ -45,6 +45,7 @@ const patient = {
 };
 
 const pages = {
+    'Telehealth/CallNotOpen': { reason: 'early', when: 'Tuesday, 29 December 2026, 9:00 AM', appointmentUrl: '/a' },
     'Admin/AuditLog/Index': {
         filters: { patient_id: 7 },
         patient: 'Jane Wanjiru',

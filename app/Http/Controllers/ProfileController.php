@@ -24,6 +24,7 @@ class ProfileController extends Controller
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => session('status'),
             'staff' => $request->user()->staff?->load('departmentRelation'),
+            'calendar' => DoctorCalendarController::props($request),
             'departments' => Department::active()->orderBy('department_name')->get(['department_id', 'department_name']),
         ]);
     }

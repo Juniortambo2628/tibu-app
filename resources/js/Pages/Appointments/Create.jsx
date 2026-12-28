@@ -201,9 +201,9 @@ export default function Create({
                             >
                                 <Icon name="video" className="mt-0.5 text-lg" />
                                 <div>
-                                    <strong className="block font-semibold">Telehealth / online consultation</strong>A
-                                    secure Jitsi meeting link is generated on confirmation and sent to the patient's
-                                    registered contact details.
+                                    <strong className="block font-semibold">Telehealth / online consultation</strong>{' '}
+                                    Once payment is confirmed, the patient is emailed a private link to join the call on
+                                    Google Meet.
                                 </div>
                             </div>
                         )}

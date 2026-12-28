@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Calendar\BusyTimes;
 use App\Traits\DescribesActivity;
 use App\Traits\HasStatusScope;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -76,6 +78,8 @@ class Appointment extends Model
         'telehealth_payment_expires_at',
         'telehealth_payment_approved_at',
         'telehealth_payment_token',
+        'meeting_id',
+        'meeting_url',
     ];
 
     protected $casts = [
@@ -174,6 +178,30 @@ class Appointment extends Model
             ->when($except, fn ($query) => $query->whereKeyNot($except))
             ->when($locking, fn ($query) => $query->lockForUpdate())
             ->exists();
+    }
+
+    /** When the visit starts. Dates and times are kept as the clinic says them. */
+    public function startsAt(): CarbonImmutable
+    {
+        return CarbonImmutable::parse(
+            Carbon::parse($this->appointment_date)->toDateString().' '.($this->appointment_time ?: '00:00'),
+            BusyTimes::TIMEZONE,
+        );
+    }
+
+    /** The Google Meet call: this visit's own link, or else the doctor's. */
+    public function callUrl(): ?string
+    {
+        return $this->meeting_url
+            ?: ($this->doctor_id ? DoctorCalendar::where('staff_id', $this->doctor_id)->value('meet_url') : null);
+    }
+
+    /** The patient, the doctor and whoever booked it. */
+    public function mayJoinCall(User $user): bool
+    {
+        return $this->created_by === $user->user_id
+            || $this->patient?->user_id === $user->user_id
+            || $this->doctor?->user_id === $user->user_id;
     }
 
     /** Only a booking that nothing else refers to; the rest is cancelled instead. */

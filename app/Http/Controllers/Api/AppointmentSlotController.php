@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\DoctorBlockOut;
+use App\Models\DoctorBusyTime;
 use App\Models\Staff;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -61,6 +62,12 @@ class AppointmentSlotController extends Controller
             ->map(fn ($time) => Carbon::parse($time)->format('H:i'))
             ->all();
 
+        // From the doctor's own calendar, when they have connected it.
+        $busy = DoctorBusyTime::where('staff_id', $doctorId)
+            ->where('starts_at', '<', Carbon::parse($date)->endOfDay())
+            ->where('ends_at', '>', Carbon::parse($date))
+            ->get();
+
         $slots = [];
         $cursor = Carbon::parse($date.' 08:00');
         $end = Carbon::parse($date.' 17:00');
@@ -79,6 +86,10 @@ class AppointmentSlotController extends Controller
                     break;
                 }
             }
+
+            $slotEnd = $slotTime->copy()->addMinutes(30);
+            $isBlocked = $isBlocked
+                || $busy->contains(fn ($time) => $time->starts_at < $slotEnd && $time->ends_at > $slotTime);
 
             if (! in_array($label, $booked, true) && ! $isBlocked) {
                 $slots[] = [
