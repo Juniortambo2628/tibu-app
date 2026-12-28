@@ -8,6 +8,7 @@ use App\Models\LabTestRequest;
 use App\Models\LabTestType;
 use App\Models\MedicalProcedure;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ConsultationInvoiceService
 {
@@ -69,17 +70,7 @@ class ConsultationInvoiceService
                 ]);
                 $added += $fee;
 
-                LabTestRequest::create([
-                    'request_number' => 'LAB-'.strtoupper(substr(uniqid(), -6)),
-                    'consultation_id' => $consultationId,
-                    'patient_id' => $data['patient_id'],
-                    'requested_by' => Auth::id(),
-                    'test_type_id' => $labTypeId,
-                    'status' => 'pending',
-                    'request_date' => now(),
-                    'notes' => 'Auto-requested via consultation',
-                    'priority' => $data['priority'] ?? 'routine',
-                ]);
+                self::requestLabTest($consultationId, $labTypeId, $data);
             }
         }
 
@@ -213,20 +204,35 @@ class ConsultationInvoiceService
             ]);
             $total += $fee;
 
-            LabTestRequest::create([
-                'request_number' => 'LAB-'.strtoupper(substr(uniqid(), -6)),
-                'consultation_id' => $consultationId,
-                'patient_id' => $data['patient_id'],
-                'requested_by' => Auth::id(),
-                'test_type_id' => $labTypeId,
-                'status' => 'pending',
-                'request_date' => now(),
-                'notes' => 'Auto-requested via consultation',
-                'priority' => $data['priority'] ?? 'routine',
-            ]);
+            self::requestLabTest($consultationId, $labTypeId, $data);
         }
 
         return $total;
+    }
+
+    private static function requestLabTest(int $consultationId, int $testTypeId, array $data): void
+    {
+        $request = LabTestRequest::create([
+            'request_number' => 'LAB-'.strtoupper(substr(uniqid(), -6)),
+            'consultation_id' => $consultationId,
+            'patient_id' => $data['patient_id'],
+            'requested_by' => Auth::id(),
+            'test_type_id' => $testTypeId,
+            'status' => 'pending',
+            'request_date' => now(),
+            'notes' => 'Auto-requested via consultation',
+            'priority' => $data['priority'] ?? 'routine',
+        ]);
+
+        // The lab hears of it once the consultation is saved.
+        DB::afterCommit(fn () => ActivityLogger::log(
+            'lab',
+            'New lab test requested: '.($request->testType->test_name ?? 'Test'),
+            ['request_id' => $request->request_id],
+            Auth::user(),
+            $request,
+            staff: StaffAlert::to('lab_technician')
+        ));
     }
 
     private static function addServiceItems(Invoice $invoice, array $services): float

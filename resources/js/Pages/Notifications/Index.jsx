@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import UnifiedToolbar from '@/Ui/UnifiedToolbar';
 import TableActions from '@/Ui/TableActions';
 import PaginationFooter from '@/Ui/PaginationFooter';
@@ -55,11 +55,20 @@ export default function Index({ notifications }) {
                                                 className={`mb-1 text-sm text-ink ${!n.read_at ? 'font-semibold' : 'font-medium'}`}
                                             >
                                                 {!n.read_at && <span className="sr-only">Unread: </span>}
-                                                {n.data.title || 'Notification'}
+                                                {n.data.url ? (
+                                                    <Link
+                                                        href={route('notifications.open', n.id)}
+                                                        className="hover:underline"
+                                                    >
+                                                        {n.data.title || n.data.message}
+                                                    </Link>
+                                                ) : (
+                                                    n.data.title || n.data.message || 'You have a new update.'
+                                                )}
                                             </h2>
-                                            <p className="mb-0 text-sm text-muted">
-                                                {n.data.message || 'You have a new update.'}
-                                            </p>
+                                            {n.data.title && n.data.message && (
+                                                <p className="mb-0 text-sm text-muted">{n.data.message}</p>
+                                            )}
                                             <time dateTime={n.created_at} className="mt-2 block text-xs text-muted">
                                                 {formatDateTime(n.created_at)}
                                             </time>

@@ -29,7 +29,7 @@ class AuditLogTest extends AccessTestCase
         'dashboard.role', 'blogs.public.show', 'telehealth.payment', 'telehealth.meeting', 'calendar.feed', 'tenant.files',
         'departments.show', 'departments.edit', 'lab-tests.show', 'lab-tests.edit', 'insurances.edit', 'blog.edit',
         'mail-templates.edit', 'admin.messages.show', 'setup.documents.show', 'api.departments.show',
-        'password.reset', 'verification.verify', 'invitation.show',
+        'password.reset', 'verification.verify', 'invitation.show', 'notifications.open',
     ];
 
     private User $admin;

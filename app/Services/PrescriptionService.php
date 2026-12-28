@@ -310,7 +310,8 @@ class PrescriptionService
             ['prescription_id' => $prescription->prescription_id],
             Auth::user(),
             $prescription,
-            [$prescription->patient->user_id, 1]
+            [$prescription->patient->user_id],
+            StaffAlert::to('pharmacist')
         );
     }
 

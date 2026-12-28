@@ -304,7 +304,7 @@ class ConsultationController extends Controller
             ['consultation_id' => $consultation->consultation_id, 'status' => $data['consultation_status']],
             Auth::user(),
             $consultation,
-            [$consultation->patient->user_id, 1]
+            [$consultation->patient->user_id]
         );
 
         if ($data['consultation_status'] === 'in_progress') {
@@ -475,7 +475,7 @@ class ConsultationController extends Controller
                 ['consultation_id' => $consultation->consultation_id, 'status' => $status],
                 Auth::user(),
                 $consultation,
-                [$patientUserId, 1]
+                [$patientUserId]
             );
 
             DB::commit();

@@ -18,6 +18,7 @@ use App\Models\User;
 use App\Rules\MeetLink;
 use App\Services\ActivityLogger;
 use App\Services\AppointmentQueryService;
+use App\Services\StaffAlert;
 use App\Services\TelehealthNotificationService;
 use App\Support\FacilityBranding;
 use App\Support\PatientId;
@@ -171,7 +172,7 @@ class AppointmentController extends Controller
             ['appointment_id' => $appointment->appointment_id],
             $user,
             $appointment,
-            [1]
+            staff: StaffAlert::urgent('receptionist', $doctor?->user_id)
         );
 
         return redirect()->route('guest-appointments.confirmation')
@@ -276,6 +277,15 @@ class AppointmentController extends Controller
             'telehealth_payment_submitted_at' => now(),
         ]);
 
+        ActivityLogger::log(
+            'appointments',
+            "M-Pesa code sent for appointment #{$appointment->appointment_id}. Check it and confirm the payment.",
+            ['appointment_id' => $appointment->appointment_id],
+            $appointment->patient?->user,
+            $appointment,
+            staff: StaffAlert::urgent('receptionist')
+        );
+
         return back()->with('success', 'Payment proof submitted. The clinic will confirm your appointment after review.');
     }
 
@@ -373,7 +383,7 @@ class AppointmentController extends Controller
             ['appointment_id' => $appointment->appointment_id],
             Auth::user(),
             $appointment,
-            [1] // Notify Admin (assuming ID 1 is admin)
+            staff: StaffAlert::to('receptionist', $appointment->doctor?->user_id)
         );
 
         return redirect()->route('appointments.index')
@@ -464,7 +474,7 @@ class AppointmentController extends Controller
             ['changes' => $validated],
             Auth::user(),
             $appointment,
-            [1]
+            staff: StaffAlert::to('receptionist', $appointment->doctor?->user_id)
         );
 
         return redirect()->back()->with('success', 'Appointment updated successfully.');
@@ -482,6 +492,15 @@ class AppointmentController extends Controller
         }
 
         $appointment->delete();
+
+        ActivityLogger::log(
+            'appointments',
+            "Appointment on {$appointment->appointment_date} at {$appointment->appointment_time} for ".($appointment->patient->user->full_name ?? 'Patient').' removed',
+            ['appointment_id' => $appointment->appointment_id],
+            Auth::user(),
+            null,
+            staff: StaffAlert::to([], $appointment->doctor?->user_id)
+        );
 
         return redirect()->route('appointments.index')
             ->with('success', 'Appointment deleted successfully.');
@@ -533,7 +552,7 @@ class AppointmentController extends Controller
             ['consultation_id' => $consultation->consultation_id, 'appointment_id' => $appointment->appointment_id],
             Auth::user(),
             $consultation,
-            [$appointment->doctor->user_id, 1]
+            [$appointment->doctor?->user_id]
         );
 
         return redirect()->route('consultations.edit', $consultation->consultation_id)
@@ -587,7 +606,7 @@ class AppointmentController extends Controller
             ['appointment_id' => $appointment->appointment_id, 'meeting_link' => $link],
             Auth::user(),
             $appointment,
-            [1]
+            staff: StaffAlert::to([], $appointment->doctor?->user_id)
         );
 
         return redirect()->back()->with('success', $appointment->callUrl()
@@ -614,9 +633,15 @@ class AppointmentController extends Controller
                 );
             },
             'cancel' => function (array $ids, int $count) {
-                $this->bulkUpdate(Appointment::class, 'appointment_id', ['status' => 'cancelled'], $ids);
+                $cancelled = $this->bulkProcessWithLog(
+                    Appointment::class, 'appointment_id', $ids,
+                    fn ($item) => $item->status !== 'cancelled',
+                    fn ($item) => ['status' => 'cancelled'],
+                    'appointments', 'Cancelled: appointment',
+                    staff: fn ($item) => StaffAlert::to([], $item->doctor?->user_id)
+                );
 
-                return redirect()->back()->with('success', "{$count} appointment(s) cancelled.");
+                return redirect()->back()->with('success', "{$cancelled} appointment(s) cancelled.");
             },
             'delete' => fn (array $ids) => $this->bulkRemove(
                 Appointment::class, $ids, fn (Appointment $item) => $item->mayBeRemoved(), 'appointment', self::KEPT

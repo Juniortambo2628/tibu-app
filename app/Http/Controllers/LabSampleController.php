@@ -9,6 +9,7 @@ use App\Models\LabSample;
 use App\Models\LabTestRequest;
 use App\Models\LabTestType;
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -79,7 +80,7 @@ class LabSampleController extends Controller
             ['sample_id' => $sample->id, 'lab_sample_code' => $sample->sample_id],
             Auth::user(),
             $sample,
-            [1]
+            staff: StaffAlert::to('lab_technician')
         );
 
         return redirect()->route('lab.samples.show', $sample->id)

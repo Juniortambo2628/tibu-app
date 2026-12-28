@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -83,6 +84,7 @@ trait HasBulkActions
      * @param  string|null  $module  ActivityLogger module
      * @param  string|null  $action  ActivityLogger description prefix
      * @param  callable|null  $notifyIds  Closure($item): array — returns user IDs to notify
+     * @param  StaffAlert|callable|null  $staff  Staff to tell, or Closure($item): StaffAlert
      * @return int Number of processed items
      */
     protected function bulkProcessWithLog(
@@ -93,7 +95,8 @@ trait HasBulkActions
         callable $updater,
         ?string $module = null,
         ?string $action = null,
-        ?callable $notifyIds = null
+        ?callable $notifyIds = null,
+        StaffAlert|callable|null $staff = null
     ): int {
         $items = $model::whereIn($primaryKey, $ids)->get();
         $count = 0;
@@ -116,7 +119,8 @@ trait HasBulkActions
                     $properties,
                     Auth::user(),
                     $item,
-                    $notifyIds ? $notifyIds($item) : []
+                    $notifyIds ? $notifyIds($item) : [],
+                    is_callable($staff) ? $staff($item) : $staff
                 );
             }
         }

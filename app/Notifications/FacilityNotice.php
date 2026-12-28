@@ -30,7 +30,7 @@ class FacilityNotice extends Notification
     {
         try {
             $tenant->run(function () use ($title, $message, $icon) {
-                User::query()->whereHas('roleRelation', fn ($q) => $q->where('role_name', 'admin'))
+                User::active()->whereHas('roleRelation', fn ($q) => $q->where('role_name', 'admin'))
                     ->get()->each->notify(new self($title, $message, $icon));
             });
         } catch (Throwable $e) {

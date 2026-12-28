@@ -10,6 +10,7 @@ use App\Models\LabTestType;
 use App\Models\Patient;
 use App\Models\User;
 use App\Services\ActivityLogger;
+use App\Services\StaffAlert;
 use App\Support\FacilityBranding;
 use App\Support\Permissions;
 use App\Traits\HasBulkActions;
@@ -337,11 +338,12 @@ class LabController extends Controller
 
         ActivityLogger::log(
             'lab',
-            'Lab request'.($status === 'verified' ? 'results verified' : ($status === 'pending_verification' ? 'awaiting verification' : "updated to {$status}")),
+            'Lab request '.($status === 'verified' ? 'results verified' : ($status === 'pending_verification' ? 'awaiting verification' : "updated to {$status}")),
             ['request_id' => $labRequest->request_id, 'status' => $status],
             Auth::user(),
             $labRequest,
-            [$labRequest->requested_by, $labRequest->patient->user_id, 1]
+            [$labRequest->requested_by, $labRequest->patient->user_id],
+            $status === 'cancelled' ? StaffAlert::to('lab_technician') : null
         );
 
         return redirect()->route('lab.index')->with('success', 'Lab request status updated to '.$status);
@@ -372,7 +374,7 @@ class LabController extends Controller
                     fn ($item) => ! in_array($item->status, ['completed', 'cancelled']),
                     fn ($item) => ['status' => 'completed', 'completed_at' => now(), 'assigned_to' => Auth::id()],
                     'lab', 'Lab request',
-                    fn ($item) => [$item->requested_by, $item->patient->user_id, 1]
+                    fn ($item) => [$item->requested_by, $item->patient->user_id]
                 );
 
                 return redirect()->back()->with('success', "{$updated} lab request(s) completed.");
@@ -383,7 +385,8 @@ class LabController extends Controller
                     fn ($item) => ! in_array($item->status, ['completed', 'cancelled']),
                     fn ($item) => ['status' => 'cancelled'],
                     'lab', 'Lab request',
-                    fn ($item) => [$item->requested_by, $item->patient->user_id, 1]
+                    fn ($item) => [$item->requested_by, $item->patient->user_id],
+                    StaffAlert::to('lab_technician')
                 );
 
                 return redirect()->back()->with('success', "{$updated} lab request(s) cancelled.");
