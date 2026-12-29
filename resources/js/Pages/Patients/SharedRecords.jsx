@@ -62,7 +62,7 @@ function FacilitySummary({ summary }) {
 
     return (
         <DashboardPanel title={summary.facility} icon="hospital" bodyClassName="grid gap-6 p-4">
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <div className="grid content-start gap-6">
                     <Section
                         title="Allergies"
@@ -222,7 +222,11 @@ export default function SharedRecords({ patient, grant, summaries, error, notice
                         <p className="mt-1 mb-4 text-sm text-muted">
                             Access is read-only, lasts {config.access_hours} hours, and every viewing is logged.
                         </p>
-                        <form onSubmit={requestCode} className="grid items-start gap-3 md:grid-cols-3" noValidate>
+                        <form
+                            onSubmit={requestCode}
+                            className="grid grid-cols-1 items-start gap-3 md:grid-cols-3"
+                            noValidate
+                        >
                             <FormField
                                 label="Reason for access"
                                 htmlFor="purpose"

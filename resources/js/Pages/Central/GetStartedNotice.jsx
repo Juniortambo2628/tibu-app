@@ -140,7 +140,7 @@ function Ready({ tenant, loginUrl }) {
             {/* A plain link: the facility's sign-in is a dashboard page (a full page load). */}
             <a
                 href={loginUrl}
-                className="okjt-pill okjt-pill-dark inline-flex items-center gap-2 rounded-full bg-fill px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-on-ink transition-colors hover:bg-fill-hover"
+                className="okjt-pill okjt-pill-dark inline-flex items-center gap-2 rounded-full bg-fill px-6 py-3 text-sm font-semibold text-on-ink transition-colors hover:bg-fill-hover"
             >
                 Sign in <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>

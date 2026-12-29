@@ -287,7 +287,7 @@ export default function Show({ appointment, call, auth }) {
 
             <StatCardGrid items={statItems} cols={4} />
 
-            <div className="grid gap-4 pb-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 pb-6 xl:grid-cols-3">
                 {/* Patient & provider */}
                 <div className="space-y-4">
                     <DashboardPanel title="Patient" icon="user-injured" bodyClassName="p-4">
@@ -351,9 +351,9 @@ export default function Show({ appointment, call, auth }) {
                 </div>
 
                 {/* The visit */}
-                <div className="space-y-4 lg:col-span-2">
+                <div className="space-y-4 xl:col-span-2">
                     <DashboardPanel title="Visit summary" icon="clipboard-list" bodyClassName="p-4">
-                        <div className="grid gap-4 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <section>
                                 <h3 className="mb-2 text-xs font-semibold text-muted">Reason for visit</h3>
                                 <p className="rounded-xl border-l-4 border-accent bg-accent/5 p-3 text-sm text-body">
@@ -421,7 +421,7 @@ export default function Show({ appointment, call, auth }) {
 
                         {call && <CallPanel appointmentId={appointment.appointment_id} call={call} />}
 
-                        <dl className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                        <dl className="mt-4 grid grid-cols-2 gap-3 2xl:grid-cols-4">
                             {[
                                 ['Booked on', formatDateTime(appointment.created_at)],
                                 ['Last updated', formatDateTime(appointment.updated_at)],

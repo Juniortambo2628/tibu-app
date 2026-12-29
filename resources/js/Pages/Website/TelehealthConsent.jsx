@@ -155,7 +155,7 @@ export default function TelehealthConsent({ user }) {
                 text="Talk to our clinicians by video, privately and securely. Booking takes five steps."
             />
 
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {STEPS.map((step, i) => (
                     <li key={step.title} className="grid">
                         <FeatureCard icon={step.icon} title={`${i + 1}. ${step.title}`}>
@@ -167,7 +167,7 @@ export default function TelehealthConsent({ user }) {
 
             <section
                 aria-labelledby="consent-heading"
-                className="mt-16 rounded-[2rem] border border-line bg-surface p-6 shadow-sm sm:p-10"
+                className="mt-16 rounded-[2rem] border border-line bg-surface p-6 sm:p-10"
             >
                 <h2 id="consent-heading" className="text-2xl font-semibold tracking-tight text-ink">
                     Telehealth consent form
@@ -177,7 +177,7 @@ export default function TelehealthConsent({ user }) {
                 </p>
 
                 <form onSubmit={submit} className="mt-8 space-y-8">
-                    <div className="grid gap-5 md:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                         <Field
                             id="patient_name"
                             label="Full name"
@@ -241,7 +241,7 @@ export default function TelehealthConsent({ user }) {
                         </ol>
                     </fieldset>
 
-                    <div className="grid items-end gap-6 md:grid-cols-2">
+                    <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-2">
                         <SignaturePad
                             id="patient_signature"
                             onChange={(value) => setData('patient_signature', value)}

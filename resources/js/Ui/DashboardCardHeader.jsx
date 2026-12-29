@@ -25,7 +25,10 @@ export default function DashboardCardHeader({ title, description, icon, variant,
             )}
         >
             <div className="min-w-0">
-                <h2 className="flex items-center gap-2 text-base font-semibold leading-snug text-ink">
+                <h2
+                    tabIndex={-1}
+                    className="flex items-center gap-2 text-base font-semibold leading-snug text-ink outline-none"
+                >
                     {icon && <Icon name={icon} className="text-accent" />}
                     <span className="min-w-0">{titleCase(title)}</span>
                 </h2>

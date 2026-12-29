@@ -1,16 +1,16 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
-import ContextSwitcher from '@/Components/ContextSwitcher';
+import axios from 'axios';
 import InboxMenu from '@/Shell/InboxMenu';
 import { titleCase } from '@/Utils/formatUtils';
 import UnifiedToolbar from '@/Ui/UnifiedToolbar';
-import PageHeader from '@/Ui/PageHeader';
-import { BUTTON_ACCENT_SM, BUTTON_SM } from '@/Ui/Buttons';
+import PageFrame from '@/Shell/PageFrame';
+import { BUTTON_SM } from '@/Ui/Buttons';
 import { facilityUrl } from '@/Utils/facilityUrl';
 import ConsultationDraftSwitcher from '@/Components/ConsultationDraftSwitcher';
 import { BodyPortal, definePersistentLayout } from '@/Layouts/persistent';
-import DashboardFrame from '@/Shell/DashboardFrame';
-import Icon from '@/Ui/Icon';
+import DashboardFrame, { pathOf } from '@/Shell/DashboardFrame';
+import Icon, { iconComponent } from '@/Ui/Icon';
 
 // Shared staff/patient portal permissions for sidebar
 const P = {
@@ -542,6 +542,17 @@ const NOTIFICATION_ICONS = {
     info: 'info-circle',
 };
 
+/** Patients by name, phone or ID, for the search window (Ctrl K). */
+async function findPatients(query, { signal } = {}) {
+    const { data } = await axios.get(route('patients.search-ajax'), { params: { q: query }, signal });
+    return data.map((patient) => ({
+        to: pathOf(route('patients.show', patient.id)),
+        title: patient.label,
+        icon: iconComponent('user'),
+        group: 'Patients',
+    }));
+}
+
 function AppShell({ children }) {
     const page = usePage();
     const { auth, facility } = page?.props ?? {};
@@ -586,69 +597,66 @@ function AppShell({ children }) {
     }));
 
     return (
-        <>
-            <DashboardFrame
-                logo={{ src: facility?.logo_url, alt: facility?.name ?? '' }}
-                title={facility?.name}
-                menuItems={menu}
-                account={{
-                    user: { name: displayName, email: user.email },
-                    roleText: titleCase(userRole.replace('_', ' ')),
-                    links: [
-                        { label: 'My profile', url: route('profile.edit'), icon: 'user' },
-                        { label: 'Sign-in security', url: route('security.edit'), icon: 'shield-halved' },
-                    ],
-                    logoutUrl: route('logout'),
-                }}
-                topbar={
-                    <>
-                        {auth.user.role !== 'patient' && permissions.includes('manage-appointments') && (
-                            <Link href={route('appointments.create')} className={BUTTON_ACCENT_SM}>
-                                <Icon name="calendar-plus" />
-                                <span className="hidden sm:inline">Book appointment</span>
-                            </Link>
-                        )}
-                        <InboxMenu
-                            id="messages"
-                            label="Messages"
-                            icon="comment-dots"
-                            empty="No messages yet"
-                            items={(auth.recent_messages ?? []).map((message) => ({
-                                id: message.message_id,
-                                title: message.sender_name,
-                                message: message.message_text,
-                                when: message.created_at_human,
-                                read_at: message.read_at,
-                                avatar: message.sender_avatar,
-                                icon: 'user',
-                            }))}
-                            viewAll={{ label: 'Open messages', href: route('messages.index') }}
-                        />
-                        <InboxMenu
-                            id="notifications"
-                            label="Notifications"
-                            icon="bell"
-                            empty="No notifications yet"
-                            items={(auth.notifications ?? []).map((notification) => ({
-                                id: notification.id,
-                                title: notification.data?.title || notification.message || 'New notification',
-                                message: notification.data?.title ? notification.message : null,
-                                when: notification.created_at_human,
-                                read_at: notification.read_at,
-                                link: route('notifications.open', notification.id),
-                                icon: NOTIFICATION_ICONS[notification.type] ?? 'bell',
-                            }))}
-                            markAllUrl={route('notifications.read-all')}
-                            markOneUrl={(id) => route('notifications.mark-read', id)}
-                            viewAll={{ label: 'All notifications', href: route('notifications.index') }}
-                        />
-                    </>
-                }
-            >
-                {children}
-            </DashboardFrame>
-            <ContextSwitcher />
-        </>
+        <DashboardFrame
+            logo={{ src: facility?.logo_url, alt: facility?.name ?? '' }}
+            title={facility?.name}
+            menuItems={menu}
+            account={{
+                user: { name: displayName, email: user.email },
+                roleText: titleCase(userRole.replace('_', ' ')),
+                links: [
+                    { label: 'My profile', url: route('profile.edit'), icon: 'user' },
+                    { label: 'Sign-in security', url: route('security.edit'), icon: 'shield-halved' },
+                ],
+                logoutUrl: route('logout'),
+            }}
+            quickLinks={
+                userRole !== 'patient' && permissions.includes('manage-appointments')
+                    ? [{ label: 'Book appointment', url: route('appointments.create'), icon: 'calendar-plus' }]
+                    : undefined
+            }
+            find={permissions.includes('manage-patients') ? findPatients : undefined}
+            topbar={
+                <>
+                    <InboxMenu
+                        id="messages"
+                        label="Messages"
+                        icon="comment-dots"
+                        empty="No messages yet"
+                        items={(auth.recent_messages ?? []).map((message) => ({
+                            id: message.message_id,
+                            title: message.sender_name,
+                            message: message.message_text,
+                            when: message.created_at_human,
+                            read_at: message.read_at,
+                            avatar: message.sender_avatar,
+                            icon: 'user',
+                        }))}
+                        viewAll={{ label: 'Open messages', href: route('messages.index') }}
+                    />
+                    <InboxMenu
+                        id="notifications"
+                        label="Notifications"
+                        icon="bell"
+                        empty="No notifications yet"
+                        items={(auth.notifications ?? []).map((notification) => ({
+                            id: notification.id,
+                            title: notification.data?.title || notification.message || 'New notification',
+                            message: notification.data?.title ? notification.message : null,
+                            when: notification.created_at_human,
+                            read_at: notification.read_at,
+                            link: route('notifications.open', notification.id),
+                            icon: NOTIFICATION_ICONS[notification.type] ?? 'bell',
+                        }))}
+                        markAllUrl={route('notifications.read-all')}
+                        markOneUrl={(id) => route('notifications.mark-read', id)}
+                        viewAll={{ label: 'All notifications', href: route('notifications.index') }}
+                    />
+                </>
+            }
+        >
+            {children}
+        </DashboardFrame>
     );
 }
 
@@ -659,6 +667,7 @@ const appShell = definePersistentLayout(AppShell);
  * Pages set `Page.layout = AuthenticatedLayout.persistent` so the shell stays mounted.
  *
  *   headerTitle, headerDescription, breadcrumbs   the page header
+ *   bare   the page draws its own cards (Shell/PageFrame)
  */
 export default function AuthenticatedLayout({
     children,
@@ -670,6 +679,7 @@ export default function AuthenticatedLayout({
     headerTitle,
     headerDescription,
     breadcrumbs,
+    bare = false,
 }) {
     const { facility } = usePage().props;
     const [autosaveStatus, setAutosaveStatus] = useState(null);
@@ -696,24 +706,27 @@ export default function AuthenticatedLayout({
         toolbarActions || toolbarBulkActions || autosaveStatus || propAutosaveStatus || drafts.length > 0;
 
     return appShell.wrap(
-        <div className="page-content">
-            {facility?.setup && !route().current('setup.index') && (
-                <div
-                    className="mb-4 flex items-center gap-3 rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-900"
-                    role="status"
-                >
-                    <Icon name="hourglass-half" />
-                    <span className="flex-1">
-                        Your facility is in setup mode. Clinical features open once it is verified.
-                    </span>
-                    <Link href={route('setup.index')} className={BUTTON_SM}>
-                        Setup checklist
-                    </Link>
-                </div>
-            )}
-            {headerTitle && (
-                <PageHeader title={headerTitle} description={headerDescription} breadcrumbs={breadcrumbs} />
-            )}
+        <PageFrame
+            bare={bare}
+            header={{ title: headerTitle, description: headerDescription, breadcrumbs }}
+            notice={
+                facility?.setup &&
+                !route().current('setup.index') && (
+                    <div
+                        className="mb-2 flex items-center gap-3 rounded-2xl bg-sky-50 px-4 py-2 text-sm text-sky-900"
+                        role="status"
+                    >
+                        <Icon name="hourglass-half" />
+                        <span className="flex-1">
+                            Your facility is in setup mode. Clinical features open once it is verified.
+                        </span>
+                        <Link href={route('setup.index')} className={BUTTON_SM}>
+                            Setup checklist
+                        </Link>
+                    </div>
+                )
+            }
+        >
             {children}
 
             <BodyPortal>
@@ -734,7 +747,7 @@ export default function AuthenticatedLayout({
                     />
                 )}
             </BodyPortal>
-        </div>,
+        </PageFrame>,
     );
 }
 

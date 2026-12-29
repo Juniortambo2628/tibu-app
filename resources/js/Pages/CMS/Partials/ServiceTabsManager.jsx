@@ -48,7 +48,10 @@ export default function ServiceTabsManager({ tabs: initialTabs }) {
     };
 
     return (
-        <section aria-labelledby="service-tabs" className="mb-8 rounded-2xl bg-surface p-6 shadow-sm sm:p-8">
+        <section
+            aria-labelledby="service-tabs"
+            className="mb-8 rounded-2xl bg-surface p-6 sm:p-8 border border-tone-100"
+        >
             <div className="mb-6 flex items-center justify-between border-b border-tone-100 pb-4">
                 <div className="flex items-center gap-4">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-accent">
@@ -68,7 +71,7 @@ export default function ServiceTabsManager({ tabs: initialTabs }) {
                     const open = activeIndex === index;
                     const id = `service-tab-${index}`;
                     return (
-                        <div className="overflow-hidden rounded-2xl border border-tone-200 shadow-sm" key={index}>
+                        <div className="overflow-hidden rounded-2xl border border-tone-200" key={index}>
                             <button
                                 type="button"
                                 aria-expanded={open}
@@ -90,7 +93,7 @@ export default function ServiceTabsManager({ tabs: initialTabs }) {
 
                             {open && (
                                 <div id={id} className="border-t border-tone-100 bg-surface p-6 sm:p-8">
-                                    <div className="grid gap-4 md:grid-cols-2">
+                                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                         <FormField label="Tab title" htmlFor={`${id}-title`} className="">
                                             <TextInput
                                                 id={`${id}-title`}

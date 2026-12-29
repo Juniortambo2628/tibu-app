@@ -300,7 +300,7 @@ export default function Show({ request, auth }) {
                 <StatCardGrid items={statItems} cols={4} />
 
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <DashboardPanel
                             title="Patient"
                             icon="user-injured"
@@ -311,7 +311,7 @@ export default function Show({ request, auth }) {
                             {patientUser ? (
                                 <>
                                     <div className="text-center mb-6">
-                                        <UserAvatar user={patientUser} size="xl" className="mb-4 shadow-sm" />
+                                        <UserAvatar user={patientUser} size="xl" className="mb-4" />
                                         <h5 className="font-semibold text-ink mb-1">
                                             {patientUser.first_name} {patientUser.last_name}
                                         </h5>
@@ -428,7 +428,7 @@ export default function Show({ request, auth }) {
                         )}
                     </div>
 
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <DashboardPanel
                             title="Investigation parameters"
                             icon="vials"
@@ -445,7 +445,7 @@ export default function Show({ request, auth }) {
                                     {request.test_type?.description || 'Standard diagnostic investigation protocol.'}
                                 </p>
                             </div>
-                            <StatCardGrid items={parameterStats} cols={3} className="mb-0" />
+                            <StatCardGrid items={parameterStats} cols={2} className="mb-0" />
                         </DashboardPanel>
 
                         <DashboardPanel
@@ -489,7 +489,7 @@ export default function Show({ request, auth }) {
                                                 Quantitative analysis
                                             </h6>
                                             {hasTemplate ? (
-                                                <div className="overflow-x-auto rounded-2xl border border-tone-100 overflow-hidden shadow-sm">
+                                                <div className="overflow-x-auto rounded-2xl border border-tone-100 overflow-hidden">
                                                     <table className="w-full text-sm align-middle mb-0">
                                                         <thead className="bg-tint">
                                                             <tr>
@@ -560,7 +560,7 @@ export default function Show({ request, auth }) {
                                                         <div key={idx} className="col-span-12 md:col-span-4">
                                                             <button
                                                                 type="button"
-                                                                className="h-full w-full cursor-pointer overflow-hidden rounded-xl bg-tint text-left shadow-sm"
+                                                                className="h-full w-full cursor-pointer overflow-hidden rounded-xl bg-tint text-left"
                                                                 onClick={() => setViewingAttachment(file)}
                                                             >
                                                                 <div className="relative h-40">

@@ -130,7 +130,10 @@ export default function Index({ entries, filters, patient }) {
         <AuthenticatedLayout headerTitle="Audit log" breadcrumbs={[{ label: 'Audit log', active: true }]}>
             <Head title="Audit log" />
 
-            <form onSubmit={apply} className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl bg-surface p-4 shadow-sm">
+            <form
+                onSubmit={apply}
+                className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl bg-surface p-4 border border-tone-100"
+            >
                 <FormField label="Action" htmlFor="audit_kind" className="w-44">
                     <FormSelect
                         id="audit_kind"

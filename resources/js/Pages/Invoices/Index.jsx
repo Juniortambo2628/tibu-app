@@ -180,6 +180,7 @@ export default function Index({ invoices, filters, auth, stats }) {
                     (auth.user.role === 'admin' || auth.user.role === 'receptionist') && {
                         label: 'New invoice',
                         icon: 'file-medical',
+                        color: 'success',
                         href: route('invoices.create'),
                     },
                     (auth.user.role === 'admin' || auth.user.role === 'receptionist') && {
@@ -201,7 +202,7 @@ export default function Index({ invoices, filters, auth, stats }) {
 
             <div className="px-0">
                 <DashboardSearch
-                    placeholder="Search by INV-XXXX or patient name..."
+                    placeholder="Search invoices"
                     value={search}
                     onChange={setSearch}
                     onSubmit={(val) => applyFilters(val, status, quickFilter)}

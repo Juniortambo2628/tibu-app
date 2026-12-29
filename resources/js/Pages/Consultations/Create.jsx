@@ -1,5 +1,4 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import FormSectionNav from '@/Ui/FormSectionNav';
 import { toast } from 'react-hot-toast';
 import { SegmentedControl } from '@okjt/ui';
 import Notice from '@/Ui/Notice';
@@ -359,10 +358,6 @@ export default function Create({
             )}
 
             <form onSubmit={(e) => submit(e, 'completed')} className="tibu-row gap-x-6 pb-12">
-                <FormSectionNav
-                    deps={[patientGender, isPartnerContext, skipRepro, auth?.user?.role]}
-                    className="col-span-12"
-                />
                 {/* 1. Patient Biodata & Vitals */}
                 <FormSection
                     title="Patient Biodata & Vitals"
@@ -536,7 +531,7 @@ export default function Create({
                             >
                                 <div className="tibu-row gap-6 overflow-visible">
                                     {/* Lab Tests Column */}
-                                    <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                    <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Laboratory Tests</h6>
                                         <DashboardSelect
                                             options={lab_test_types.map((l) => ({
@@ -582,7 +577,7 @@ export default function Create({
                                     </div>
 
                                     {/* Services/Procedures Column */}
-                                    <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                    <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Services & Procedures</h6>
                                         <FormSelect
                                             className="mb-6"
@@ -638,7 +633,7 @@ export default function Create({
                                     </div>
 
                                     {/* Medical Procedures Column (from MedicalProcedure model) */}
-                                    <div className="col-span-12 lg:col-span-4">
+                                    <div className="col-span-12 xl:col-span-4">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Surgeries</h6>
                                         <FormSelect
                                             className="mb-6"
@@ -724,10 +719,9 @@ export default function Create({
                 <ModalHeader
                     title="Send these to the lab?"
                     subtitle={`${data.requested_service_items.length} item(s) are selected under Services, procedures and diagnostics. Register them as lab requests so they appear on the laboratory dashboard?`}
-                    icon="microscope"
                     onClose={() => setShowLabConfirmModal(false)}
                 />
-                <ModalFooter className="mt-4">
+                <ModalFooter>
                     <FormActions
                         submitLabel="Send to lab and save"
                         cancelLabel="Keep as services only"

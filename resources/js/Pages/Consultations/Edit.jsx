@@ -1,5 +1,4 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import FormSectionNav from '@/Ui/FormSectionNav';
 import useUnsavedChanges from '@/Hooks/useUnsavedChanges';
 import { toast } from 'react-hot-toast';
 import { SegmentedControl } from '@okjt/ui';
@@ -317,7 +316,7 @@ export default function Edit({
                                 {results.attachments.map((file, idx) => (
                                     <div key={idx} className="col-span-12 md:col-span-4">
                                         <div
-                                            className="tibu-card border-0 shadow-sm rounded-xl overflow-hidden h-full"
+                                            className="tibu-card rounded-xl overflow-hidden h-full"
                                             style={{ cursor: 'pointer' }}
                                         >
                                             <div style={{ height: '160px' }} className="relative">
@@ -541,7 +540,6 @@ export default function Edit({
             />
 
             <form onSubmit={(e) => submit(e, 'completed')} className="tibu-row gap-x-6 pb-12">
-                <FormSectionNav deps={[patientGender, isPartnerContext, skipRepro]} className="col-span-12" />
                 {/* Same structure as Create.jsx */}
                 <FormSection title="Patient Biodata & Vitals" navLabel="Patient & Vitals" icon="user-injured">
                     <div className="tibu-row gap-4 mb-6">
@@ -652,7 +650,7 @@ export default function Edit({
                         bodyClassName="p-4 overflow-visible"
                     >
                         <div className="tibu-row gap-6 overflow-visible">
-                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100 overflow-visible">
+                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100 overflow-visible">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Laboratory Tests</h6>
 
                                 {existingLabs.length > 0 && (
@@ -766,7 +764,7 @@ export default function Edit({
                                 ))}
                             </div>
                             {/* Services & Procedures Column */}
-                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Services & Procedures</h6>
                                 <FormSelect
                                     className="mb-6"
@@ -873,7 +871,7 @@ export default function Edit({
                             </div>
 
                             {/* Prescriptions Column */}
-                            <div className="col-span-12 lg:col-span-4">
+                            <div className="col-span-12 xl:col-span-4">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Prescriptions</h6>
 
                                 {prescriptions.length > 0 && (
@@ -921,7 +919,7 @@ export default function Edit({
                                         onChange={(val) => val && setNewRx((prev) => ({ ...prev, medication_id: val }))}
                                     />
                                     {newRx.medication_id && (
-                                        <div className="tibu-card border-0 bg-tint rounded-xl p-4 mt-2">
+                                        <div className="tibu-card bg-tint rounded-xl p-4 mt-2">
                                             <div className="tibu-row gap-2 mb-2">
                                                 <div className="col-span-6">
                                                     <TextInput

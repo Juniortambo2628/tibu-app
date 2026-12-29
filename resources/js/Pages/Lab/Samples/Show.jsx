@@ -35,7 +35,7 @@ export default function Show({ sample }) {
             />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <DashboardPanel title="Sample details" icon="vial" bodyClassName="p-4">
                         <div className="flex justify-between items-start mb-6 flex-wrap gap-3">
                             <div>
@@ -89,7 +89,7 @@ export default function Show({ sample }) {
                     </DashboardPanel>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4">
+                <div className="col-span-12 xl:col-span-4">
                     <DashboardPanel title="Patient" icon="user-injured" bodyClassName="p-4">
                         {patient ? (
                             <>

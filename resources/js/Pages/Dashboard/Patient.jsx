@@ -76,7 +76,7 @@ export default function Patient({ auth, stats, recentActivity }) {
                 ]}
             />
 
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <DashboardPanel
                     title="Billing overview"
                     icon="file-invoice-dollar"
@@ -107,7 +107,7 @@ export default function Patient({ auth, stats, recentActivity }) {
                 <DashboardPanel
                     title="My appointments"
                     icon="calendar-check"
-                    className="lg:col-span-2"
+                    className="xl:col-span-2"
                     actions={
                         <Link href={route('appointments.index')} className={BUTTON_SM}>
                             View history

@@ -22,12 +22,7 @@ export default function ConfirmDialog({
 }) {
     return (
         <Modal show={show} onClose={onClose} maxWidth="md">
-            <ModalHeader
-                title={title}
-                subtitle={message}
-                icon={tone === 'danger' ? 'triangle-exclamation' : undefined}
-                onClose={onClose}
-            />
+            <ModalHeader title={title} subtitle={message} onClose={onClose} />
             <ModalFooter>
                 <FormActions
                     submitLabel={confirmLabel}

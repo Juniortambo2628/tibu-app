@@ -1,3 +1,8 @@
+import { useId, useLayoutEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AdminSummaryCards } from '@okjt/dashboard';
+import { usePageFrame } from '@/Shell/page';
+import { useInCard } from '@/Ui/DashboardPanel';
 import { ICON_TONES, cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
 
@@ -20,7 +25,7 @@ const COLUMNS = {
  */
 export function StatCard({ label, value, icon = 'chart-bar', color = 'primary', iconClassName, trend, sub }) {
     return (
-        <div className="flex h-full min-w-0 items-center gap-3 rounded-2xl bg-surface px-3.5 py-3 shadow-[0_4px_20px_color-mix(in_srgb,var(--color-accent)_8%,transparent)]">
+        <div className="flex h-full min-w-0 items-center gap-3 rounded-2xl bg-surface px-3.5 py-3 border border-tone-100">
             {icon && (
                 <span
                     className={cx(
@@ -48,27 +53,70 @@ export function StatCard({ label, value, icon = 'chart-bar', color = 'primary', 
     );
 }
 
+/** How many figures fit beside a page's title; the rest are cards on the page. */
+const IN_HEADER = 4;
+
+/** Whether these are the page's own figures: the first ones on it, outside any panel. */
+function useHeaderPlace() {
+    const id = useId();
+    const frame = usePageFrame();
+    const onPage = useInCard() === 'page';
+    const claims = frame?.claims;
+    const [mine, setMine] = useState(false);
+
+    useLayoutEffect(() => {
+        if (!claims || !onPage) return undefined;
+        const held = claims.current;
+        if (!held.figures) held.figures = id;
+        setMine(held.figures === id);
+        return () => {
+            if (held.figures === id) held.figures = null;
+        };
+    }, [claims, onPage, id]);
+
+    return mine ? frame.slots.figures : null;
+}
+
 /**
- * KPI cards in a responsive grid: the kit's AdminSummaryCards layout.
- *
- * Not AdminSummaryCards itself: it takes hex colours only (it appends an
- * alpha to them) and its icons as components; Tibu's are named colours and
- * Font Awesome names.
+ * A page's figures. The first on a page stand beside its title, as on every
+ * OKJT dashboard (the kit's AdminSummaryCards, `stats`); more than four, and
+ * any others on the page, are cards in a grid.
  *
  * @param {Array} items  props for each StatCard
  * @param {2|3|4|6} [cols=4]  how many share a wide row (6: three to a row)
  */
-// eslint-disable-next-line no-unused-vars
-export default function StatCardGrid({ items = [], cols = 4, gap, className = 'mb-4' }) {
+export default function StatCardGrid({ items = [], cols = 4, className = 'mb-4' }) {
+    const place = useHeaderPlace();
     if (!items.length) return null;
 
+    const cards = place ? items.slice(IN_HEADER) : items;
+
     return (
-        <div className={className}>
-            <div className={cx('grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4', COLUMNS[cols] ?? COLUMNS[4])}>
-                {items.map((item, index) => (
-                    <StatCard key={item.id ?? item.label ?? index} {...item} />
-                ))}
-            </div>
-        </div>
+        <>
+            {place &&
+                createPortal(
+                    <AdminSummaryCards
+                        variant="stats"
+                        cards={items.slice(0, IN_HEADER).map(({ label, value, trend, sub }) => ({
+                            label: [label, trend ?? sub].filter(Boolean).join(' · '),
+                            value,
+                        }))}
+                    />,
+                    place,
+                )}
+            {cards.length > 0 && (
+                <div
+                    className={cx(
+                        'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4',
+                        COLUMNS[cols] ?? COLUMNS[4],
+                        className,
+                    )}
+                >
+                    {cards.map((item, index) => (
+                        <StatCard key={item.id ?? item.label ?? index} {...item} />
+                    ))}
+                </div>
+            )}
+        </>
     );
 }

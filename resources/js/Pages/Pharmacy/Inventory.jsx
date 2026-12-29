@@ -153,7 +153,7 @@ export default function Inventory({ inventory, filters }) {
             <Head title="Pharmacy Inventory" />
 
             <DashboardSearch
-                placeholder="Search inventory (e.g. Paracetamol, Cough Syrup...)"
+                placeholder="Search stock"
                 value={search}
                 onChange={setSearch}
                 onSubmit={handleSearch}
@@ -177,12 +177,7 @@ export default function Inventory({ inventory, filters }) {
 
             <Modal show={showModal} onClose={closeModal} maxWidth="md">
                 <form onSubmit={submit}>
-                    <ModalHeader
-                        title="Update stock"
-                        subtitle={selectedMed?.medication_name}
-                        icon="boxes-stacked"
-                        onClose={closeModal}
-                    />
+                    <ModalHeader title="Update stock" subtitle={selectedMed?.medication_name} onClose={closeModal} />
                     <ModalBody>
                         <div className="mb-4">
                             <label className="mb-1.5 block text-sm font-medium text-ink">Action Type</label>

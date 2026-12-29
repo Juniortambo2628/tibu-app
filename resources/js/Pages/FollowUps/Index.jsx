@@ -165,7 +165,7 @@ export default function Index({ followUps, filters, stats, followUpTypes, auth }
             />
 
             <DashboardSearch
-                placeholder="Search by patient or reason..."
+                placeholder="Search follow-ups"
                 value={search}
                 onChange={setSearch}
                 onSubmit={(val) => applyFilters(val, status, type)}

@@ -35,11 +35,11 @@ export default function Admin({ stats, recentActivity }) {
 
             <StatCardGrid items={statItems} cols={3} />
 
-            <div className="grid gap-4 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
                 <DashboardPanel
                     title="Recent system activity"
                     icon="history"
-                    className="lg:col-span-7"
+                    className="xl:col-span-7"
                     bodyClassName="p-4"
                 >
                     {recentActivity?.length > 0 ? (
@@ -78,7 +78,7 @@ export default function Admin({ stats, recentActivity }) {
                     title="Facility performance"
                     description="Appointments each day, this week"
                     icon="chart-bar"
-                    className="lg:col-span-5"
+                    className="xl:col-span-5"
                     bodyClassName="p-4 pt-2"
                 >
                     <div className="flex h-52 items-end justify-between gap-2" role="list">

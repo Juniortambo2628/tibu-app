@@ -81,7 +81,7 @@ export function ReportDateFilter({
     };
 
     return (
-        <div className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl bg-surface p-4 shadow-sm">
+        <div className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl bg-surface p-4 border border-tone-100">
             <FormField label="From" htmlFor="report_from" className="w-40">
                 <TextInput id="report_from" type="date" value={from} onChange={(e) => onFromChange(e.target.value)} />
             </FormField>

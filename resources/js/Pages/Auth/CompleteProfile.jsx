@@ -52,11 +52,11 @@ export default function CompleteProfile({ google_user }) {
             <Head title="Complete your profile" />
 
             <form onSubmit={submit} className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {field('first_name', 'First name', { autoComplete: 'given-name' })}
                     {field('last_name', 'Last name', { autoComplete: 'family-name' })}
                 </div>
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel', placeholder: 'e.g. +254 700 000000' })}
                     <AuthSelect
                         id="gender"

@@ -11,9 +11,7 @@ afterEach(() => visit.mockReset());
 
 describe('UnifiedToolbar', () => {
     it("visits an action's page", async () => {
-        render(
-            <UnifiedToolbar actions={[{ label: 'New patient', icon: 'plus', href: '/f/demo/patients/create' }]} />,
-        );
+        render(<UnifiedToolbar actions={[{ label: 'New patient', icon: 'plus', href: '/f/demo/patients/create' }]} />);
 
         await userEvent.click(screen.getByRole('button', { name: 'New patient' }));
         expect(visit).toHaveBeenCalledWith('/f/demo/patients/create');
@@ -84,7 +82,8 @@ describe('UnifiedToolbar', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Archive' }));
         expect(archive).toHaveBeenCalled();
 
-        await userEvent.click(screen.getByRole('button', { name: /3 selected/ }));
+        expect(screen.getByText('3 selected')).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
         expect(cleared).toHaveBeenCalled();
         window.removeEventListener('toolbar-clear-selection', cleared);
     });

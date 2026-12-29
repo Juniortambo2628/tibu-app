@@ -70,7 +70,6 @@ export default function QuickPatientModal({ show, onClose, onSuccess }) {
                 <ModalHeader
                     title="Register a walk-in patient"
                     subtitle="The essentials now; the full record can be completed later."
-                    icon="user-plus"
                     onClose={onClose}
                 />
                 <ModalBody>
@@ -79,7 +78,7 @@ export default function QuickPatientModal({ show, onClose, onSuccess }) {
                             {errors.form[0]}
                         </Notice>
                     )}
-                    <div className="grid gap-4 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         {field(
                             'first_name',
                             'First name',
@@ -186,7 +185,7 @@ export default function QuickPatientModal({ show, onClose, onSuccess }) {
                         description="Who to call if something happens."
                         className="mt-4"
                     >
-                        <div className="grid gap-4 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             {field(
                                 'emergency_name',
                                 'Name',

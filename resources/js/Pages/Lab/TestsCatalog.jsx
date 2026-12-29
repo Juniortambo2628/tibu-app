@@ -112,7 +112,7 @@ export default function TestsCatalog({ tests, auth, filters, categories, stats }
                 enableSorting: true,
                 cell: ({ row }) => (
                     <div className="flex items-center">
-                        <div className="size-9 shrink-0 bg-accent/5 text-accent rounded-full flex items-center justify-center mr-4 border border-accent/20 shadow-sm">
+                        <div className="size-9 shrink-0 bg-accent/5 text-accent rounded-full flex items-center justify-center mr-4 border border-accent/20">
                             <Icon name="flask" className="text-xs" />
                         </div>
                         <div>
@@ -237,7 +237,7 @@ export default function TestsCatalog({ tests, auth, filters, categories, stats }
 
             <div className="px-0">
                 <DashboardSearch
-                    placeholder="Search test catalog by name or description..."
+                    placeholder="Search tests"
                     value={search}
                     onChange={setSearch}
                     onSubmit={handleSearch}
@@ -262,9 +262,9 @@ export default function TestsCatalog({ tests, auth, filters, categories, stats }
                         {tests.data.length > 0 ? (
                             <>
                                 {tests.data.map((test) => (
-                                    <div key={test.test_type_id} className="col-span-12 md:col-span-6 lg:col-span-4">
+                                    <div key={test.test_type_id} className="col-span-12 md:col-span-6 xl:col-span-4">
                                         <div
-                                            className={`tibu-card h-full shadow-sm border-0 rounded-2xl overflow-hidden bg-surface ${isSelected(test.test_type_id) ? 'ring-2 ring-accent/50' : ''}`}
+                                            className={`tibu-card h-full overflow-hidden ${isSelected(test.test_type_id) ? 'ring-2 ring-accent/50' : ''}`}
                                         >
                                             <div className="p-6 relative">
                                                 <div className="absolute top-0 right-0 m-6">

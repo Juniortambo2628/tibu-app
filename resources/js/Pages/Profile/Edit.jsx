@@ -78,7 +78,7 @@ export default function Edit({ mustVerifyEmail, status, staff, calendar }) {
                 <StatCardGrid items={statItems} cols={4} />
 
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <DashboardPanel
                             title="Your profile"
                             icon="user-circle"
@@ -142,7 +142,7 @@ export default function Edit({ mustVerifyEmail, status, staff, calendar }) {
                         )}
                     </div>
 
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         {activeTab === 'personal' && (
                             <div>
                                 <UpdateProfileImageForm className="mb-6" />
@@ -180,11 +180,6 @@ export default function Edit({ mustVerifyEmail, status, staff, calendar }) {
                         icon: 'home',
                         href: route('dashboard'),
                         color: 'gray',
-                    },
-                    {
-                        label: 'Back to top',
-                        icon: 'arrow-up',
-                        onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
                     },
                 ]}
             />

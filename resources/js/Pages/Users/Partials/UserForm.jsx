@@ -40,9 +40,9 @@ export default function UserForm({ user = null, roles, departments }) {
             <Head title={isEdit ? `Edit User: ${user.first_name}` : 'Create user'} />
 
             <div className="py-6 max-w-2xl mx-auto">
-                <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface overflow-hidden">
+                <div className="tibu-card overflow-hidden">
                     <div className="p-8">
-                        <form onSubmit={handleSubmit} className="grid gap-6 sm:grid-cols-2">
+                        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                             <FormField label="First name" htmlFor="first_name" className="" error={errors.first_name}>
                                 <TextInput
                                     id="first_name"

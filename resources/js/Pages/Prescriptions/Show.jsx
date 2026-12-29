@@ -98,8 +98,8 @@ export default function Show({ prescription, shortages = [], auth }) {
 
             <div className="px-0 py-0 pb-12">
                 <div className="tibu-row gap-x-6">
-                    <div className="col-span-12 lg:col-span-4">
-                        <div className="tibu-card shadow-sm border-0 mb-6 text-center p-12 rounded-2xl bg-surface">
+                    <div className="col-span-12 xl:col-span-4">
+                        <div className="tibu-card mb-6 text-center p-12">
                             <div className="mb-6">
                                 <span
                                     className={`inline-flex items-center rounded-full px-4 py-2 font-semibold text-xs ${prescription.status === 'dispensed' ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-ink'}`}
@@ -190,8 +190,8 @@ export default function Show({ prescription, shortages = [], auth }) {
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-8">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden bg-surface">
+                    <div className="col-span-12 xl:col-span-8">
+                        <div className="tibu-card overflow-hidden">
                             <div className="border-b border-tone-100 bg-surface py-6 px-6 border-b-0">
                                 <h6 className="mb-0 font-semibold text-accent text-xs">
                                     <Icon name="pills" className="mr-2" />

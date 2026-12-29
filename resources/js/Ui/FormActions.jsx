@@ -46,7 +46,7 @@ export default function FormActions({
         <div
             className={cx(
                 'flex w-full flex-wrap items-center gap-3',
-                bar && 'rounded-2xl border border-tone-100 bg-surface px-4 py-3 shadow-sm sm:px-5',
+                bar && 'rounded-2xl border border-tone-100 bg-surface px-4 py-3 sm:px-5',
                 divided && 'mt-6 border-t border-tone-100 pt-4',
                 className,
             )}

@@ -208,7 +208,6 @@ export default function Index({ procedures }) {
                     <ModalHeader
                         title={isEditing ? 'Edit procedure' : 'Add a procedure'}
                         subtitle="Procedures and their standard fees appear on consultations and invoices."
-                        icon="stethoscope"
                         onClose={closeModal}
                     />
                     <ModalBody>

@@ -106,11 +106,14 @@ export default function Index({ blockOuts, doctors = [] }) {
             <div className="py-6">
                 {/* Add Form */}
                 {showForm && (
-                    <section aria-labelledby="block-out-form" className="mb-6 rounded-2xl bg-surface p-6 shadow-sm">
+                    <section
+                        aria-labelledby="block-out-form"
+                        className="mb-6 rounded-2xl bg-surface p-6 border border-tone-100"
+                    >
                         <h3 id="block-out-form" className="mb-6 text-lg font-semibold text-ink">
                             Add a block-out date
                         </h3>
-                        <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                             <FormField
                                 label="Doctor"
                                 htmlFor="doctor_id"
@@ -186,7 +189,7 @@ export default function Index({ blockOuts, doctors = [] }) {
                                     placeholder="e.g. Leave, conference"
                                 />
                             </FormField>
-                            <div className="flex justify-end md:col-span-2 lg:col-span-3">
+                            <div className="flex justify-end md:col-span-2 xl:col-span-3">
                                 <button type="submit" disabled={processing} className={BUTTON_ACCENT}>
                                     {processing ? 'Saving…' : 'Save block-out'}
                                 </button>

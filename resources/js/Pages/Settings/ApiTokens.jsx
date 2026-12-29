@@ -88,8 +88,8 @@ export default function ApiTokens({ tokens, lifetimes, defaultLifetime }) {
             <Head title="API tokens" />
 
             <div className="py-0 tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-5">
-                    <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                <div className="col-span-12 xl:col-span-5">
+                    <div className="tibu-card">
                         <div className="p-6">
                             <h5 className="font-semibold mb-4">Create a token</h5>
                             <p className="text-muted text-sm">
@@ -139,8 +139,8 @@ export default function ApiTokens({ tokens, lifetimes, defaultLifetime }) {
                     </div>
                 </div>
 
-                <div className="col-span-12 lg:col-span-7">
-                    <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                <div className="col-span-12 xl:col-span-7">
+                    <div className="tibu-card">
                         <div className="p-6">
                             <h5 className="font-semibold mb-4">Active tokens</h5>
                             <DashboardTable

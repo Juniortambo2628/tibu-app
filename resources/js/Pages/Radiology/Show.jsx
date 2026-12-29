@@ -166,8 +166,8 @@ export default function Show({ request, auth }) {
             <div className="py-0">
                 <div className="tibu-row gap-6">
                     {/* Patient Information Panel */}
-                    <div className="col-span-12 lg:col-span-4 print:col-span-4">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden mb-6 bg-surface">
+                    <div className="col-span-12 xl:col-span-4 print:col-span-4">
+                        <div className="tibu-card overflow-hidden mb-6">
                             <DashboardCardHeader title="Patient Registry" />
                             <div className="p-6">
                                 <div className="flex items-center mb-6 p-4 bg-tint rounded-2xl border border-tone-100">
@@ -212,7 +212,7 @@ export default function Show({ request, auth }) {
                         </div>
 
                         {/* Order Metadata */}
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden bg-surface mb-6">
+                        <div className="tibu-card overflow-hidden mb-6">
                             <DashboardCardHeader title="Order Information" />
                             <div className="p-6">
                                 <div className="space-y-4">
@@ -265,9 +265,9 @@ export default function Show({ request, auth }) {
                     </div>
 
                     {/* Scan Request Indications & Findings Form */}
-                    <div className="col-span-12 lg:col-span-8 print:col-span-8">
+                    <div className="col-span-12 xl:col-span-8 print:col-span-8">
                         {/* Indicative Details */}
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden mb-6 bg-surface">
+                        <div className="tibu-card overflow-hidden mb-6">
                             <DashboardCardHeader title="Order Clinical Indication" />
                             <div className="p-6 pt-0">
                                 {isReceptionist ? (
@@ -320,7 +320,7 @@ export default function Show({ request, auth }) {
                         </div>
 
                         {/* Imaging Scan Results Section */}
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden bg-surface">
+                        <div className="tibu-card overflow-hidden">
                             <DashboardCardHeader title="Diagnostic Findings & Reporting" />
                             <div className="p-6 md:p-12">
                                 {isReceptionist ? (
@@ -414,7 +414,7 @@ export default function Show({ request, auth }) {
 
                                         {/* Print Signature Block / Stamp */}
                                         {['verified', 'completed'].includes(request.status) && (
-                                            <div className="flex items-center justify-between p-6 rounded-2xl mb-6 bg-emerald-50 border border-emerald-500 text-emerald-700 shadow-sm">
+                                            <div className="flex items-center justify-between p-6 rounded-2xl mb-6 bg-emerald-50 border border-emerald-500 text-emerald-700">
                                                 <div>
                                                     <div className="font-semibold flex items-center gap-2">
                                                         <Icon name="shield-halved" /> Verified Digital Clinical Record

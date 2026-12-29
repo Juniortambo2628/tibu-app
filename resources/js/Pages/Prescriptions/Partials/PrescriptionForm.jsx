@@ -93,8 +93,8 @@ export default function PrescriptionForm({
 
             <div className="px-0">
                 <form onSubmit={submit} className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-12">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden mb-6 bg-surface">
+                    <div className="col-span-12 xl:col-span-12">
+                        <div className="tibu-card overflow-hidden mb-6">
                             <div className="border-b border-tone-100 bg-surface py-6 px-6 border-b-0">
                                 <h6 className="mb-0 font-semibold text-accent text-xs">
                                     <Icon name="prescription-bottle-alt" className="mr-2" />

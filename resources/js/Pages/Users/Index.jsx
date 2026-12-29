@@ -203,7 +203,7 @@ export default function Index({ users, filters, roles, stats }) {
 
             <div className="py-0">
                 <DashboardSearch
-                    placeholder="Search by name, email, or username..."
+                    placeholder="Search staff"
                     value={search}
                     onChange={setSearch}
                     onSubmit={handleSearch}
@@ -253,8 +253,8 @@ export default function Index({ users, filters, roles, stats }) {
                         {users.data.length > 0 ? (
                             <>
                                 {users.data.map((user) => (
-                                    <div key={user.user_id} className="col-span-12 md:col-span-4 lg:col-span-3">
-                                        <div className="tibu-card shadow-sm border-0 rounded-2xl h-full text-center p-6 bg-surface">
+                                    <div key={user.user_id} className="col-span-12 md:col-span-4 xl:col-span-3">
+                                        <div className="tibu-card h-full text-center p-6">
                                             <div className="mx-auto mb-6">
                                                 <UserAvatar user={user} size="xl" showStatus={true} />
                                             </div>

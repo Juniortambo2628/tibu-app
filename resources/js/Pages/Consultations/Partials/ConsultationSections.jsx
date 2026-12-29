@@ -34,7 +34,7 @@ export function ClinicalHistorySections({
     return (
         <>
             {/* 2. Complaints & History of Present Illness */}
-            <div className="col-span-12 lg:col-span-6">
+            <div className="col-span-12 xl:col-span-6">
                 <FormSection title="Chief Complaints & HPI" navLabel="Complaints" className="h-full">
                     <FormField label="Chief Complaints" error={errors.chief_complaint} className="mb-4">
                         <TextArea
@@ -57,7 +57,7 @@ export function ClinicalHistorySections({
             </div>
 
             {/* 3. Medical & Surgical History */}
-            <div className="col-span-12 lg:col-span-6">
+            <div className="col-span-12 xl:col-span-6">
                 <FormSection title="Medical & Surgical History" navLabel="History" className="h-full">
                     {(patientClinical?.allergies || patientClinical?.chronic_diseases) && (
                         <Notice tone="warning" title="From the patient's profile" className="mb-4">
@@ -128,7 +128,7 @@ export function ClinicalHistorySections({
                         }
                     >
                         <div className="tibu-row gap-6 mb-6">
-                            <div className="col-span-12 lg:col-span-6 border-r border-tone-100">
+                            <div className="col-span-12 xl:col-span-6 border-r border-tone-100">
                                 <h6 className="text-muted text-sm font-semibold mb-4">Menstrual History</h6>
                                 <div className="tibu-row gap-4">
                                     <FormField label="LMP Date" className="col-span-12 md:col-span-6">
@@ -178,7 +178,7 @@ export function ClinicalHistorySections({
                                     </FormField>
                                 </div>
                             </div>
-                            <div className="col-span-12 lg:col-span-6">
+                            <div className="col-span-12 xl:col-span-6">
                                 <FormField label="Cervical Cancer Screening / Pap Smear" className="mb-4">
                                     <TextArea
                                         rows={2}
@@ -369,7 +369,7 @@ export function ClinicalHistorySections({
             {/* Male/Non-Female Context Trigger */}
             {patientGender !== 'female' && !isPartnerContext && (
                 <div className="col-span-12">
-                    <div className="tibu-card border-0 bg-tint p-6 rounded-2xl text-center shadow-sm">
+                    <div className="tibu-card bg-tint p-6 text-center">
                         <p className="text-muted mb-4 italic text-sm">
                             Reproductive & Obstetric sections are hidden for {patientGender} patients.
                         </p>

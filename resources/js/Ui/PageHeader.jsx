@@ -18,12 +18,11 @@ const pathOf = (url) => {
  *
  *   breadcrumbs  [{ label, url, active }]: the last one is the page itself
  *   description  a line under the title
- *   actions      buttons on the right
  *
  * `showBack` is accepted for older callers: the breadcrumbs are the way back.
  */
 // eslint-disable-next-line no-unused-vars
-export default function PageHeader({ title, description, breadcrumbs = [], showBack, home = null, actions = null }) {
+export default function PageHeader({ title, description, breadcrumbs = [], showBack, home = null }) {
     const homeCrumb = home ?? { label: 'Home', url: route('dashboard') };
     const crumbs = [homeCrumb, ...breadcrumbs].map((crumb) => ({
         label: crumb.label,
@@ -32,10 +31,5 @@ export default function PageHeader({ title, description, breadcrumbs = [], showB
     // The page itself is the last crumb: add it when the page didn't.
     if (!breadcrumbs.at(-1)?.active && breadcrumbs.at(-1)?.label !== title) crumbs.push({ label: title });
 
-    return (
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <AdminPageHero title={title} description={description} breadcrumb={crumbs} />
-            {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
-        </div>
-    );
+    return <AdminPageHero title={title} description={description} breadcrumb={crumbs} />;
 }

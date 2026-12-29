@@ -35,21 +35,11 @@ export default function View({ consultation, auth }) {
                         <table className="w-full text-sm align-middle">
                             <thead className="bg-tint">
                                 <tr>
-                                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase border-0">
-                                        Parameter
-                                    </th>
-                                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase border-0">
-                                        Result
-                                    </th>
-                                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase border-0">
-                                        Unit
-                                    </th>
-                                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase border-0">
-                                        Range
-                                    </th>
-                                    <th className="px-6 py-4 text-xs font-semibold text-muted uppercase border-0">
-                                        Status
-                                    </th>
+                                    <th className="px-6 py-4 text-xs font-semibold text-muted border-0">Parameter</th>
+                                    <th className="px-6 py-4 text-xs font-semibold text-muted border-0">Result</th>
+                                    <th className="px-6 py-4 text-xs font-semibold text-muted border-0">Unit</th>
+                                    <th className="px-6 py-4 text-xs font-semibold text-muted border-0">Range</th>
+                                    <th className="px-6 py-4 text-xs font-semibold text-muted border-0">Status</th>
                                 </tr>
                             </thead>
                             <tbody className="border-0">
@@ -108,7 +98,7 @@ export default function View({ consultation, auth }) {
                 icon: 'user-md',
                 content: (
                     <div>
-                        <div className="p-12 bg-accent/10 rounded-2xl border border-tone-100 border-accent/20 shadow-sm">
+                        <div className="p-12 bg-accent/10 rounded-2xl border border-tone-100 border-accent/20">
                             <h6 className="text-xs font-semibold text-accent mb-6">Certified Conclusion</h6>
                             <div
                                 className="text-accent-dark font-semibold leading-relaxed"
@@ -136,7 +126,7 @@ export default function View({ consultation, auth }) {
                                         href={tenantFileUrl(file.path)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="tibu-card h-full border-0 shadow-sm rounded-2xl bg-surface p-4"
+                                        className="tibu-card h-full p-4"
                                     >
                                         <div className="flex items-center gap-3">
                                             <div className="flex h-10 w-10 items-center justify-center bg-tint rounded-xl">
@@ -225,10 +215,10 @@ export default function View({ consultation, auth }) {
             <div>
                 <div className="tibu-row gap-6">
                     {/* Left Column: Patient & Basic Info */}
-                    <div className="col-span-12 lg:col-span-3">
-                        <div className="tibu-card border-0 shadow-sm rounded-2xl mb-6 text-center overflow-hidden bg-surface">
+                    <div className="col-span-12 xl:col-span-4 2xl:col-span-3">
+                        <div className="tibu-card mb-6 text-center overflow-hidden">
                             <div className="bg-accent px-4 py-8">
-                                <div className="flex h-16 w-16 items-center justify-center mx-auto mb-4 bg-surface text-accent font-semibold shadow-lg rounded-full text-3xl">
+                                <div className="flex h-16 w-16 items-center justify-center mx-auto mb-4 bg-surface text-accent font-semibold rounded-full text-3xl">
                                     {consultation.patient.user.first_name.charAt(0)}
                                 </div>
                                 <h5 className="mb-1 text-white font-semibold">
@@ -288,7 +278,11 @@ export default function View({ consultation, auth }) {
 
                         {/* Vital Signs Summary */}
                         {consultation.vital_signs && (
-                            <div className="tibu-card border-0 shadow-sm rounded-2xl mb-6 bg-surface">
+                            <div
+                                data-nav-section="Physical Vitals"
+                                data-nav-icon="heartbeat"
+                                className="tibu-card mb-6"
+                            >
                                 <DashboardCardHeader title="Physical Vitals" icon="heartbeat" />
                                 <div className="p-6 pt-0">
                                     <div className="tibu-row gap-4 text-center">
@@ -334,13 +328,17 @@ export default function View({ consultation, auth }) {
                     </div>
 
                     {/* Right Column: Detailed Records */}
-                    <div className="col-span-12 lg:col-span-9">
+                    <div className="col-span-12 xl:col-span-8 2xl:col-span-9">
                         {['doctor', 'admin', 'nurse', 'lab_technician', 'receptionist'].includes(auth.user.role) ? (
                             <div className="space-y-6">
                                 {['doctor', 'admin'].includes(auth.user.role) && (
                                     <>
                                         {/* 1. Complaints */}
-                                        <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface">
+                                        <div
+                                            data-nav-section="Initial Assessment"
+                                            data-nav-icon="clipboard-list"
+                                            className="tibu-card"
+                                        >
                                             <DashboardCardHeader
                                                 title="Initial Assessment"
                                                 actions={
@@ -383,7 +381,7 @@ export default function View({ consultation, auth }) {
                                         {/* 2. Histories Grid */}
                                         <div className="tibu-row gap-6">
                                             <div className="col-span-12 md:col-span-6">
-                                                <div className="tibu-card border-0 shadow-sm rounded-2xl h-full bg-surface">
+                                                <div className="tibu-card h-full">
                                                     <div className="p-12">
                                                         <h6 className="text-xs font-semibold text-accent mb-12 flex items-center">
                                                             <div className="flex h-8 w-8 items-center justify-center bg-accent/10 text-accent rounded-lg mr-4">
@@ -411,7 +409,7 @@ export default function View({ consultation, auth }) {
                                                 </div>
                                             </div>
                                             <div className="col-span-12 md:col-span-6">
-                                                <div className="tibu-card border-0 shadow-sm rounded-2xl h-full bg-surface">
+                                                <div className="tibu-card h-full">
                                                     <div className="p-12">
                                                         <h6 className="text-xs font-semibold text-accent mb-12 flex items-center">
                                                             <div className="flex h-8 w-8 items-center justify-center bg-accent/10 text-accent rounded-lg mr-4">
@@ -441,10 +439,14 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 3. Gynaecological & Obstetric */}
-                                        <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface overflow-hidden">
+                                        <div
+                                            data-nav-section="Reproductive Health Narrative"
+                                            data-nav-icon="venus"
+                                            className="tibu-card overflow-hidden"
+                                        >
                                             <DashboardCardHeader title="Reproductive Health Narrative" icon="venus" />
                                             <div className="p-12">
-                                                <div className="tibu-row gap-8">
+                                                <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
                                                     <div className="col-span-12 md:col-span-6 border-r border-tone-100">
                                                         <h6 className="text-xs font-semibold text-accent mb-6">
                                                             Gynaecological Profile
@@ -571,7 +573,11 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 4. Review of Systems */}
-                                        <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface mb-6">
+                                        <div
+                                            data-nav-section="Review of Systems"
+                                            data-nav-icon="list"
+                                            className="tibu-card mb-6"
+                                        >
                                             <DashboardCardHeader title="Review of Systems" />
                                             <div className="p-12 pt-0">
                                                 <p className="text-sm text-ink font-semibold">
@@ -581,10 +587,14 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 5. Examination */}
-                                        <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface">
+                                        <div
+                                            data-nav-section="Physical Examination Findings"
+                                            data-nav-icon="stethoscope"
+                                            className="tibu-card"
+                                        >
                                             <DashboardCardHeader title="Physical Examination Findings" />
                                             <div className="p-12 pt-0">
-                                                <div className="tibu-row gap-8">
+                                                <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
                                                     <div className="col-span-12 md:col-span-6">
                                                         <div className="text-xs text-muted font-semibold mb-4">
                                                             General Systems
@@ -608,7 +618,11 @@ export default function View({ consultation, auth }) {
                                 )}
 
                                 {/* 5. Diagnosis & Plan */}
-                                <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface border-l-4 border-emerald-500 overflow-hidden">
+                                <div
+                                    data-nav-section="Diagnosis & Management Protocol"
+                                    data-nav-icon="notes-medical"
+                                    className="tibu-card border-l-4 border-emerald-500 overflow-hidden"
+                                >
                                     <DashboardCardHeader
                                         title="Diagnosis & Management Protocol"
                                         variant="subtle-success"
@@ -623,7 +637,7 @@ export default function View({ consultation, auth }) {
                                             </div>
                                         )}
 
-                                        <div className="tibu-row gap-8">
+                                        <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
                                             <div className="col-span-12 md:col-span-6">
                                                 <h6 className="text-xs font-semibold text-muted mb-6 border-b border-tone-100 pb-2">
                                                     Treatment Strategy
@@ -697,12 +711,16 @@ export default function View({ consultation, auth }) {
                                 </div>
 
                                 {/* 6. Services & Diagnostics */}
-                                <div className="tibu-card border-0 shadow-sm rounded-2xl bg-surface mt-6">
+                                <div
+                                    data-nav-section="Investigation & Pharmacy Registry"
+                                    data-nav-icon="microscope"
+                                    className="tibu-card mt-6"
+                                >
                                     <DashboardCardHeader title="Investigation & Pharmacy Registry" icon="microscope" />
                                     <div className="p-12 pt-0">
-                                        <div className="tibu-row gap-8">
+                                        <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
                                             {/* Laboratory Tests */}
-                                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Laboratory Requests
                                                 </h6>
@@ -722,7 +740,7 @@ export default function View({ consultation, auth }) {
                                                                         ? setSelectedLabRequest(lab)
                                                                         : null
                                                                 }
-                                                                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold border border-tone-100 px-4 py-2 gap-2 truncate ${lab.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-100 cursor-pointer shadow-sm' : 'bg-amber-50 text-warning-emphasis border-amber-100 cursor-default'}`}
+                                                                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold border border-tone-100 px-4 py-2 gap-2 truncate ${lab.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-100 cursor-pointer' : 'bg-amber-50 text-warning-emphasis border-amber-100 cursor-default'}`}
                                                                 style={{ maxWidth: '100%' }}
                                                                 title={
                                                                     lab.status === 'completed'
@@ -754,7 +772,7 @@ export default function View({ consultation, auth }) {
                                             </div>
 
                                             {/* Services & Procedures */}
-                                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Billed Services
                                                 </h6>
@@ -787,7 +805,7 @@ export default function View({ consultation, auth }) {
                                             </div>
 
                                             {/* Prescriptions */}
-                                            <div className="col-span-12 lg:col-span-4">
+                                            <div className="col-span-12 xl:col-span-4">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Pharmacy Registry
                                                 </h6>
@@ -808,7 +826,7 @@ export default function View({ consultation, auth }) {
                                                             .map((item) => (
                                                                 <div
                                                                     key={item.item_id}
-                                                                    className="p-4 rounded-xl bg-surface border border-tone-100 shadow-sm flex justify-between items-center gap-2"
+                                                                    className="p-4 rounded-xl bg-surface border border-tone-100 flex justify-between items-center gap-2"
                                                                 >
                                                                     <div className="overflow-hidden">
                                                                         <div className="font-semibold text-ink text-sm truncate">
@@ -835,10 +853,10 @@ export default function View({ consultation, auth }) {
                                 </div>
                             </div>
                         ) : (
-                            <div className="tibu-card border-0 shadow-sm rounded-2xl mb-6 bg-surface border-l-4 border-sky-500 overflow-hidden">
+                            <div className="tibu-card mb-6 border-l-4 border-sky-500 overflow-hidden">
                                 <div className="p-12 text-center py-16">
                                     <div
-                                        className="bg-sky-50 text-sky-700 p-12 rounded-full inline-flex items-center justify-center mb-12 shadow-sm border border-tone-100 border-sky-100"
+                                        className="bg-sky-50 text-sky-700 p-12 rounded-full inline-flex items-center justify-center mb-12 border border-tone-100 border-sky-100"
                                         style={{ width: '120px', height: '120px' }}
                                     >
                                         <Icon name="user-shield" className="text-3xl" />
@@ -862,7 +880,6 @@ export default function View({ consultation, auth }) {
                 onClose={() => setSelectedLabRequest(null)}
                 title={selectedLabRequest?.test_type?.test_name || 'Laboratory Analysis'}
                 subtitle={`Certified on ${selectedLabRequest?.completed_at ? formatDateOnly(selectedLabRequest.completed_at) : 'Pending verification'}`}
-                icon="flask"
                 tabs={getLabResultTabs(selectedLabRequest)}
             />
 

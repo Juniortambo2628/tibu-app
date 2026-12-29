@@ -42,8 +42,8 @@ export default function Admin({ stats, settings }) {
                 <StatCardGrid items={statItems} cols={6} gap={4} className="mb-12" />
 
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
-                        <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                    <div className="col-span-12 xl:col-span-8">
+                        <div className="tibu-card">
                             <DashboardCardHeader
                                 title="Configuration keys"
                                 description="A read-only snapshot of stored settings. Edit the landing page content in the CMS."
@@ -89,8 +89,8 @@ export default function Admin({ stats, settings }) {
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4">
-                        <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                    <div className="col-span-12 xl:col-span-4">
+                        <div className="tibu-card">
                             <div className="p-6">
                                 <h5 className="font-semibold mb-4">Quick links</h5>
                                 <div className="grid gap-2">

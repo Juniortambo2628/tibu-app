@@ -23,7 +23,7 @@ export default function Create() {
             <Head title="Emergency Triage" />
 
             <div className="tibu-row gap-x-6 justify-center pb-12">
-                <div className="col-span-12 lg:col-span-8 xl:col-span-6">
+                <div className="col-span-12 xl:col-span-8 xl:col-span-6">
                     <DashboardPanel
                         title="Emergency Triage"
                         icon="notes-medical"

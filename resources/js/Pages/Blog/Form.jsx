@@ -39,8 +39,8 @@ export default function Form({ blog = null }) {
         >
             <Head title={isEditing ? 'Edit post' : 'New post'} />
 
-            <div className="rounded-2xl bg-surface p-6 shadow-sm sm:p-8">
-                <form onSubmit={handleSubmit} className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-surface p-6 sm:p-8 border border-tone-100">
+                <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <FormField
                         label="Post title"
                         htmlFor="title"

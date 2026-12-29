@@ -102,7 +102,7 @@ function Index({ facilityName, inSetup, inReview = false, steps, changesNote = n
                 </Notice>
             )}
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <DashboardPanel
                         title={`${facilityName}: ${done} of ${countable} done`}
                         icon="list-check"
@@ -140,7 +140,7 @@ function Index({ facilityName, inSetup, inReview = false, steps, changesNote = n
                     </DashboardPanel>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4">
+                <div className="col-span-12 xl:col-span-4">
                     <DashboardPanel
                         title="Verification"
                         icon="shield-halved"

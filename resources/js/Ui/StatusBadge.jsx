@@ -1,98 +1,93 @@
+import { Badge } from '@okjt/ui';
 import { formatLabel } from '@/Utils/formatUtils';
-import { CHIP } from '@/Ui/Tag';
-import { CHIP_TONES, cx } from '@/Ui/tones';
-import Icon from '@/Ui/Icon';
+import { cx } from '@/Ui/tones';
 
-/** Each workflow status: [tone, icon (Ui/Icon), label]. */
+/** Each workflow status: [the kit badge's tone, label]. */
 const STATUSES = {
     // Appointments & Consultations
-    completed: ['success', 'check-circle', 'Completed'],
-    confirmed: ['info', 'calendar-check', 'Confirmed'],
-    arrived: ['success', 'door-open', 'Arrived'],
-    vitals_recorded: ['success', 'heartbeat', 'Vitals Recorded'],
-    scheduled: ['brand', 'calendar-alt', 'Scheduled'],
-    in_progress: ['brand', 'hourglass-half', 'In Progress'],
-    pending: ['warning', 'clock', 'Pending'],
+    completed: ['ok', 'Completed'],
+    confirmed: ['info', 'Confirmed'],
+    arrived: ['ok', 'Arrived'],
+    vitals_recorded: ['ok', 'Vitals Recorded'],
+    scheduled: ['info', 'Scheduled'],
+    in_progress: ['info', 'In Progress'],
+    pending: ['wait', 'Pending'],
     // Verification documents (Onboarding v2).
-    uploaded: ['info', 'cloud-arrow-up', 'Uploaded'],
-    extracted: ['info', 'magnifying-glass', 'Read'],
-    accepted: ['success', 'check-circle', 'Accepted'],
-    rejected: ['danger', 'circle-xmark', 'Rejected'],
-    setup: ['info', 'hourglass-half', 'Setup'],
-    in_review: ['warning', 'user-check', 'In review'],
-    cancelled: ['danger', 'times-circle', 'Cancelled'],
-    no_show: ['neutral', 'user-slash', 'No Show'],
+    uploaded: ['info', 'Uploaded'],
+    extracted: ['info', 'Read'],
+    accepted: ['ok', 'Accepted'],
+    rejected: ['risk', 'Rejected'],
+    setup: ['info', 'Setup'],
+    in_review: ['wait', 'In review'],
+    cancelled: ['risk', 'Cancelled'],
+    no_show: ['neutral', 'No Show'],
 
     // Billing
-    paid: ['success', 'money-bill-wave', 'Paid'],
-    unpaid: ['danger', 'exclamation-circle', 'Unpaid'],
-    overdue: ['solid-danger', 'history', 'Overdue'],
-    partially_paid: ['info', 'file-invoice-dollar', 'Partial'],
-    failed: ['danger', 'times-circle', 'Failed'],
-    refunded: ['neutral', 'undo', 'Refunded'],
+    paid: ['ok', 'Paid'],
+    unpaid: ['risk', 'Unpaid'],
+    overdue: ['risk', 'Overdue'],
+    partially_paid: ['info', 'Partial'],
+    failed: ['risk', 'Failed'],
+    refunded: ['neutral', 'Refunded'],
 
     // Labs & priorities
-    processing: ['info', 'flask', 'Processing'],
-    awaiting_sample: ['warning', 'vial', 'Awaiting Sample'],
-    dispensed: ['success', 'prescription-bottle', 'Dispensed'],
-    pending_verification: ['info', 'history', 'Pending Verification'],
-    verified: ['success', 'check-double', 'Verified'],
+    processing: ['info', 'Processing'],
+    awaiting_sample: ['wait', 'Awaiting Sample'],
+    dispensed: ['ok', 'Dispensed'],
+    pending_verification: ['info', 'Pending Verification'],
+    verified: ['ok', 'Verified'],
 
     // Priority levels
-    urgent: ['danger', 'bolt', 'Urgent'],
-    emergency: ['solid-danger', 'bolt', 'Emergency'],
-    stat: ['solid-ink', 'bolt', 'Stat'],
-    high: ['warning', 'bolt', 'High'],
-    routine: ['info', 'bolt', 'Routine'],
-    normal: ['info', 'bolt', 'Normal'],
+    urgent: ['risk', 'Urgent'],
+    emergency: ['risk', 'Emergency'],
+    stat: ['risk', 'Stat'],
+    high: ['wait', 'High'],
+    routine: ['info', 'Routine'],
+    normal: ['info', 'Normal'],
 
     // Generic
-    active: ['success', 'toggle-on', 'Active'],
-    inactive: ['neutral', 'toggle-off', 'Inactive'],
-    in_stock: ['success', 'box', 'In Stock'],
-    low_stock: ['danger', 'exclamation-triangle', 'Low Stock'],
-    out_of_stock: ['danger', 'ban', 'Out of Stock'],
+    active: ['ok', 'Active'],
+    inactive: ['neutral', 'Inactive'],
+    in_stock: ['ok', 'In Stock'],
+    low_stock: ['risk', 'Low Stock'],
+    out_of_stock: ['risk', 'Out of Stock'],
 
     // Contact Messages
-    replied: ['success', 'reply', 'Replied'],
-    read: ['neutral', 'envelope-open', 'Read'],
+    replied: ['ok', 'Replied'],
+    read: ['neutral', 'Read'],
 
     // Purchase orders & blog
-    ordered: ['info', 'truck', 'Ordered'],
-    received: ['success', 'box-open', 'Received'],
-    draft: ['neutral', 'clock', 'Draft'],
-    published: ['success', 'check-circle', 'Published'],
+    ordered: ['info', 'Ordered'],
+    received: ['ok', 'Received'],
+    draft: ['neutral', 'Draft'],
+    published: ['ok', 'Published'],
 
     // Control plane: facilities, onboarding requests, subscriptions, facility invoices
-    suspended: ['warning', 'pause-circle', 'Suspended'],
-    approved: ['success', 'check-circle', 'Approved'],
-    declined: ['danger', 'times-circle', 'Declined'],
-    expired: ['neutral', 'hourglass-end', 'Expired'],
-    paused: ['warning', 'pause-circle', 'Paused'],
-    open: ['info', 'file-invoice', 'Open'],
-    void: ['neutral', 'ban', 'Void'],
-    retired: ['neutral', 'archive', 'Retired'],
+    suspended: ['wait', 'Suspended'],
+    approved: ['ok', 'Approved'],
+    declined: ['risk', 'Declined'],
+    expired: ['neutral', 'Expired'],
+    paused: ['wait', 'Paused'],
+    open: ['info', 'Open'],
+    void: ['neutral', 'Void'],
+    retired: ['neutral', 'Retired'],
 };
 
 /**
  * A workflow status (an appointment's, an invoice's, a lab request's) as the
- * kit's chip, with its icon and label. Unknown statuses show their own name.
+ * kit's badge: an outlined pill, the tone in a small line beside the label.
+ * Unknown statuses show their own name.
  *
  *   <StatusBadge status={invoice.status} />
  */
 export default function StatusBadge({ status, className = '' }) {
     if (!status) return null;
 
-    const [tone, icon, label] = STATUSES[String(status).toLowerCase()] ?? [
-        'neutral',
-        'info-circle',
-        formatLabel(status),
-    ];
+    const [tone, label] = STATUSES[String(status).toLowerCase()] ?? ['neutral', formatLabel(status)];
 
     return (
-        <span className={cx(CHIP, CHIP_TONES[tone], className)}>
-            <Icon name={icon} className="text-[0.85em]" />
-            <span>{label}</span>
-        </span>
+        <Badge tone={tone} className={cx('w-fit', className)}>
+            {label}
+        </Badge>
     );
 }

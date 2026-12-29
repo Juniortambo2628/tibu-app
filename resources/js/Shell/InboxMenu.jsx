@@ -37,9 +37,10 @@ export default function InboxMenu({ id, label, icon, empty, items = [], markAllU
                         aria-label={unreadCount > 0 ? `${label}, ${unreadCount} unread` : label}
                         aria-haspopup="true"
                         aria-expanded={open}
-                        className="relative grid h-9 w-9 place-items-center rounded-xl text-soft transition-colors hover:bg-contrast/5"
+                        className="relative flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-2 text-soft transition-colors hover:bg-contrast/5"
                     >
                         <Icon name={icon} />
+                        <span className="hidden text-sm font-medium 2xl:inline">{label}</span>
                         {unreadCount > 0 && (
                             <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[0.65rem] font-semibold text-white">
                                 {unreadCount > 9 ? '9+' : unreadCount}

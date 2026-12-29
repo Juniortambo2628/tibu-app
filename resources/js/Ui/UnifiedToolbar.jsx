@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { router } from '@inertiajs/react';
 import { AdminFloatingToolbar } from '@okjt/dashboard';
+import { usePageFrame } from '@/Shell/page';
 import Icon, { iconComponent } from '@/Ui/Icon';
 
 /** Tibu's action colours as the kit's button variants: the main action is the accent one. */
@@ -70,14 +72,13 @@ function kitFilterGroup(group) {
     };
 }
 
-/** A chip in the toolbar (a selection count, the draft status). */
-function Chip({ children, onClick, title, tone = 'bg-accent/10 text-accent-dark' }) {
+/** A chip in the toolbar (the draft status). */
+function Chip({ children, onClick, tone = 'bg-accent/10 text-accent-dark' }) {
     const Tag = onClick ? 'button' : 'span';
     return (
         <Tag
             type={onClick ? 'button' : undefined}
             onClick={onClick}
-            title={title}
             className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${tone} ${onClick ? 'hover:brightness-95' : ''}`}
         >
             {children}
@@ -95,11 +96,14 @@ function Chip({ children, onClick, title, tone = 'bg-accent/10 text-accent-dark'
  *   filterGroups     [{ id, label, options: [{ label, value }], value, onChange,
  *                    emptyLabel?, allowEmpty? }]: the kit's filter panel
  *   viewMode, onViewModeChange   'list' | 'grid'
- *   bulkActions, selectionCount  while rows are selected, the toolbar shows
- *                    the count (its × clears the selection: the
+ *   bulkActions, selectionCount  while rows are selected, the kit's selection
+ *                    bar: the count, the bulk actions and × (which sends the
  *                    'toolbar-clear-selection' event useSelectionState
- *                    listens for) and the bulk actions in place of the page's
+ *                    listens for) in place of the page's actions
  *   autosaveStatus, drafts       a consultation's draft state
+ *   standIn          the frame's own, for a page with a search and no toolbar
+ *
+ * The page's search (DashboardSearch) comes first on it.
  */
 export default function UnifiedToolbar({
     actions,
@@ -110,31 +114,37 @@ export default function UnifiedToolbar({
     selectionCount = 0,
     autosaveStatus,
     drafts = [],
+    standIn = false,
     children,
 }) {
+    const frame = usePageFrame();
+    const addToolbar = standIn ? null : frame?.addToolbar;
+    useEffect(() => addToolbar?.(), [addToolbar]);
+
     const selecting = selectionCount > 0 && bulkActions?.some(Boolean);
-    const shown = (selecting ? bulkActions : Array.isArray(actions) ? actions : []).filter(Boolean);
-    const variants = actionVariants(shown);
+    const kitActions = (list) => {
+        const shown = (Array.isArray(list) ? list : []).filter(Boolean);
+        const variants = actionVariants(shown);
+        return shown.map((action, index) => kitAction(action, index, variants[index]));
+    };
+    const selection = selecting
+        ? {
+              label: `${selectionCount} selected`,
+              actions: kitActions(bulkActions),
+              onClear: () => window.dispatchEvent(new CustomEvent('toolbar-clear-selection')),
+          }
+        : null;
 
     const groups = (filterGroups ?? []).filter(Boolean).map(kitFilterGroup);
     const view =
         typeof onViewModeChange === 'function'
             ? { value: viewMode || 'list', options: ['list', 'grid'], onChange: onViewModeChange }
             : null;
-    const filters = !selecting && (groups.length || view) ? { groups, view } : null;
+    const filters = groups.length || view ? { groups, view } : null;
 
     const saving = autosaveStatus?.toLowerCase().includes('saving');
-    const tools = (selecting || autosaveStatus || drafts.length > 0 || children) && (
+    const tools = (autosaveStatus || drafts.length > 0 || children) && (
         <>
-            {selecting && (
-                <Chip
-                    onClick={() => window.dispatchEvent(new CustomEvent('toolbar-clear-selection'))}
-                    title="Clear the selection"
-                >
-                    {selectionCount} selected
-                    <Icon name="times" />
-                </Chip>
-            )}
             {autosaveStatus && (
                 <Chip tone={saving ? 'bg-sky-50 text-sky-800' : 'bg-emerald-50 text-emerald-800'}>
                     <Icon name={saving ? 'sync' : 'check-circle'} className={saving ? 'animate-spin' : ''} />
@@ -153,10 +163,11 @@ export default function UnifiedToolbar({
 
     return (
         <AdminFloatingToolbar
-            actions={shown.map((action, index) => kitAction(action, index, variants[index]))}
+            actions={kitActions(actions)}
+            selection={selection}
             filters={filters}
+            search={frame?.search ?? null}
             z="z-[1050]"
-            wrapperClassName=""
         >
             {tools || null}
         </AdminFloatingToolbar>

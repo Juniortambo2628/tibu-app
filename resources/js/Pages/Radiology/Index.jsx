@@ -215,7 +215,7 @@ export default function RadiologyRequestsIndex({ requests, filters, auth }) {
 
             <div className="px-0">
                 <DashboardSearch
-                    placeholder="Search by patient name or request ID..."
+                    placeholder="Search by patient or ID"
                     value={search}
                     onChange={setSearch}
                     onSubmit={(val) => applyFilters(val, status, quickFilter)}

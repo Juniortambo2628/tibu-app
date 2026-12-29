@@ -107,7 +107,7 @@ function FacilityStep({ form, options, typeMatched, typeUnmatched }) {
                 error={errors.level_suffix}
             />
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field
                     id="county"
                     as="select"
@@ -175,7 +175,7 @@ function YouStep({ form, options }) {
                 />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field
                     id="contact_name"
                     label="Your name"
@@ -326,7 +326,7 @@ function StepForm({ step, steps, index, answers, options, typeMatched, typeUnmat
                 {prev && (
                     <Link
                         href={route('get-started.step', prev)}
-                        className="okjt-pill inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-body transition-colors hover:border-accent hover:text-ink"
+                        className="okjt-pill inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-body transition-colors hover:border-accent hover:text-ink"
                     >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
                     </Link>
@@ -355,7 +355,7 @@ export default function GetStarted(props) {
                 </p>
             </header>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-12">
+            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <section
                     aria-labelledby="wizard-title"
                     className="okjt-card rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:col-span-8"

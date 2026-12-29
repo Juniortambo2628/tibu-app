@@ -219,7 +219,7 @@ export default function Index({ type, prescriptions, vitals, invoices, filters, 
                     value={search}
                     onChange={setSearch}
                     onSubmit={() => applyFilters(type, search)}
-                    placeholder={`Search voided ${type}…`}
+                    placeholder={`Search voided ${type}`}
                 />
             </div>
 

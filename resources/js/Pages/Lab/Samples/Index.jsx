@@ -148,7 +148,7 @@ export default function Index({ samples, filters, sampleStatuses, stats }) {
             />
 
             <DashboardSearch
-                placeholder="Search by sample ID or patient name..."
+                placeholder="Search samples"
                 value={search}
                 onChange={setSearch}
                 onSubmit={(val) => applyFilters(val, status)}

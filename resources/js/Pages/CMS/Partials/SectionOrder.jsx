@@ -23,7 +23,7 @@ function SortableItem({ id, label }) {
             style={style}
             {...attributes}
             {...listeners}
-            className="mb-2 flex cursor-grab items-center rounded-full border border-tone-100 bg-surface px-6 py-4 transition-shadow hover:shadow-md active:cursor-grabbing"
+            className="mb-2 flex cursor-grab items-center rounded-full border border-tone-100 bg-surface px-6 py-4 active:cursor-grabbing"
         >
             <Icon name="grip-vertical" className="mr-4 text-faint" />
             <span className="font-semibold text-body first-letter:uppercase">{label.replace(/_/g, ' ')}</span>
@@ -56,7 +56,7 @@ export default function SectionOrder({ value, onChange }) {
     }
 
     return (
-        <section aria-labelledby="section-order" className="rounded-2xl bg-tint p-6 shadow-sm">
+        <section aria-labelledby="section-order" className="rounded-2xl bg-tint p-6">
             <h2 id="section-order" className="mb-6 flex items-center text-base font-semibold text-muted">
                 <Icon name="sort-numeric-down" className="mr-2" /> Landing page layout
             </h2>

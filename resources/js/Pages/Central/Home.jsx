@@ -116,7 +116,7 @@ export default function Home({ tiers, interop }) {
                 text="Patient records, appointments, lab, pharmacy, billing and telehealth, run by each hospital, clinic and health centre on its own secure system."
                 tall
                 after={
-                    <div className="grid gap-4 lg:grid-cols-12">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                         <ImageCard
                             image="doctor"
                             position="50% 25%"
@@ -144,7 +144,7 @@ export default function Home({ tiers, interop }) {
                     title="Built for how facilities really work"
                     text="From a single clinic to a county referral hospital, every facility gets the whole system, its own data, and a verified place on the network."
                 />
-                <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <FeatureCard icon={Layers3} title="One record per patient">
                         Reception, consultation, lab, pharmacy and billing all work from the same patient record.
                     </FeatureCard>
@@ -173,7 +173,7 @@ export default function Home({ tiers, interop }) {
                         Get started
                     </PillLink>
                 </div>
-                <div className="mt-14 grid gap-4 lg:grid-cols-12">
+                <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-12">
                     <ImageCard
                         image="care"
                         position="50% 60%"
@@ -189,7 +189,7 @@ export default function Home({ tiers, interop }) {
                         className="min-h-[24rem] lg:col-span-5"
                     />
                 </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <Tile icon={FlaskConical} title="Laboratory">
                         Request tests, record results and send them back to the clinician.
                     </Tile>
@@ -219,7 +219,7 @@ export default function Home({ tiers, interop }) {
                     title="Made for every level of care"
                     text="Whatever your size, you get the full system, set up around how your facility works."
                 />
-                <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {Object.entries(tiers).map(([tier, name]) => {
                         const [icon, text] = TIER_CARDS[tier] ?? [Hospital, ''];
                         return (
@@ -246,7 +246,7 @@ export default function Home({ tiers, interop }) {
             </Section>
 
             <Section id="privacy">
-                <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
                     <div className="lg:sticky lg:top-28 lg:col-span-5">
                         <SectionHeading
                             align="left"
@@ -269,7 +269,7 @@ export default function Home({ tiers, interop }) {
                             </span>
                         </div>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                         <FeatureCard icon={Database} title="Its own database">
                             Each facility's records live in a database of their own, never mixed with another's.
                         </FeatureCard>

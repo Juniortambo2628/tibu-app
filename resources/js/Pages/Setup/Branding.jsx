@@ -83,7 +83,7 @@ function Branding({ values, logoUrl, hasLogo, faviconUrl, contrast }) {
             <Head title="Branding" />
 
             <form onSubmit={submit} className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-7 flex flex-col gap-4">
+                <div className="col-span-12 xl:col-span-7 flex flex-col gap-4">
                     <DashboardPanel title="Name and logo" icon="image" headerVariant="section" bodyClassName="p-4">
                         <div className="tibu-row gap-4">
                             {field('clinic_name', 'Facility name', {
@@ -208,7 +208,7 @@ function Branding({ values, logoUrl, hasLogo, faviconUrl, contrast }) {
                     </div>
                 </div>
 
-                <div className="col-span-12 lg:col-span-5">
+                <div className="col-span-12 xl:col-span-5">
                     <DashboardPanel title="Preview" icon="eye" headerVariant="section" bodyClassName="p-4">
                         <div className="border border-tone-100 rounded-2xl overflow-hidden">
                             <div className="flex items-center gap-2 px-4 py-2 bg-tint border-b border-tone-100">

@@ -127,7 +127,7 @@ export default function Index({ results, filters, stats }) {
             />
 
             <DashboardSearch
-                placeholder="Search by patient name..."
+                placeholder="Search by patient"
                 value={search}
                 onChange={setSearch}
                 onSubmit={applyFilters}

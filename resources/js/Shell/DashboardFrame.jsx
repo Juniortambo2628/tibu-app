@@ -3,7 +3,8 @@ import { router, usePage } from '@inertiajs/react';
 import { AccountMenu, AuthProvider, DashboardProvider, DashboardShell } from '@okjt/dashboard';
 import { InertiaRouter } from '@okjt/inertia';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster, toast } from 'react-hot-toast';
+import { MessageHost } from '@okjt/ui';
+import { toast } from 'react-hot-toast';
 import CookieBanner from '@/Components/CookieBanner';
 import { iconComponent } from '@/Ui/Icon';
 import { inboxGet, inboxPost } from '@/Shell/inbox';
@@ -21,6 +22,13 @@ const SIDEBAR_BACKGROUND = [
     'radial-gradient(120% 45% at 100% 100%, rgb(0 0 0 / 0.3) 0%, transparent 75%)',
     'radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.6px) 0 0 / 16px 16px',
     'linear-gradient(170deg, var(--color-accent) 0%, var(--color-accent-strong) 55%, var(--color-accent-dark) 100%)',
+].join(', ');
+
+/** Behind the page: paper with a soft glow of the accent, which the cards let through. */
+const PAGE_BACKGROUND = [
+    'radial-gradient(60rem 36rem at 100% 0%, color-mix(in srgb, var(--color-accent) 9%, transparent) 0%, transparent 70%)',
+    'radial-gradient(52rem 34rem at 25% 100%, color-mix(in srgb, var(--color-accent-soft) 8%, transparent) 0%, transparent 70%)',
+    'linear-gradient(180deg, var(--color-paper) 0%, var(--color-tint) 100%)',
 ].join(', ');
 
 /** The menu's sections: the heading over the ungrouped items, then each `group` in order. */
@@ -41,7 +49,7 @@ function menuSections(title, items) {
 const None = () => null;
 
 /** The path of a menu URL (Ziggy gives full URLs; the kit's links take paths). */
-const pathOf = (url) => {
+export const pathOf = (url) => {
     try {
         return new URL(url, window.location.origin).pathname;
     } catch {
@@ -58,8 +66,7 @@ function FlashToasts() {
         if (flash?.info) toast(flash.info);
     }, [flash]);
     return (
-        <Toaster
-            position="top-right"
+        <MessageHost
             toastOptions={{
                 style: {
                     borderRadius: '1rem',
@@ -86,6 +93,9 @@ function FlashToasts() {
  *   account    the kit's account menu, last in the top bar:
  *              { user: { name, email }, roleText, links: [{ label, url, icon }], logoutUrl }
  *
+ *   quickLinks [{ label, url, icon }]: the page people start from, in the top bar
+ *   find       (query, { signal }) => records for the search window, beside the pages
+ *
  * Counts on menu items (unread messages, waiting requests) reach the kit's
  * menu as its "new" badges.
  */
@@ -95,6 +105,8 @@ export default function DashboardFrame({
     menuItems = [],
     topbar,
     account,
+    quickLinks,
+    find,
     cookieBanner = true,
     children,
 }) {
@@ -132,21 +144,32 @@ export default function DashboardFrame({
         [account?.links],
     );
 
+    const quick = JSON.stringify(quickLinks ?? []);
+    const topLinks = useMemo(
+        () => JSON.parse(quick).map((link) => ({ ...link, path: pathOf(link.url), icon: iconComponent(link.icon) })),
+        [quick],
+    );
+
     // The top bar's own parts, as components that keep their identity from
     // page to page (a new one would be a remount: an open menu would close).
     // They read the latest props; the header redraws them when those change.
     const latest = useRef();
-    latest.current = { topbar, account, accountLinks };
+    latest.current = { topbar, account, accountLinks, topLinks };
     const headerActions = useMemo(
         () => [
             function TibuTopbar() {
                 return <div className="flex items-center gap-2">{latest.current.topbar}</div>;
             },
             function TibuAccount() {
-                const { account: acct, accountLinks: links } = latest.current;
+                const { account: acct, accountLinks: links, topLinks: compact } = latest.current;
                 return acct ? (
                     <div>
-                        <AccountMenu links={links} roleText={acct.roleText} fallbackName="Account" />
+                        <AccountMenu
+                            compactLinks={compact}
+                            links={links}
+                            roleText={acct.roleText}
+                            fallbackName="Account"
+                        />
                     </div>
                 ) : null;
             },
@@ -164,7 +187,13 @@ export default function DashboardFrame({
                 get: async (path) => inboxGet(path) ?? { data: [] },
                 post: async (path) => (await inboxPost(path)) ?? { data: { presence: [], badges: badges.current } },
             },
+            componentDefaults: { FloatingToolbar: { mainLabel: true } },
             shell: {
+                background: PAGE_BACKGROUND,
+                headerBackground: 'color-mix(in srgb, var(--color-paper) 70%, transparent)',
+                search: { find, placeholder: find ? 'Search pages and patients' : 'Search pages' },
+                quickLinks: topLinks,
+                accountLinks,
                 logo: { src: logo?.src, alt: logo?.alt ?? '', to: items[0]?.path ?? '/' },
                 nav: menuSections(title, items),
                 sidebarBackground: SIDEBAR_BACKGROUND,
@@ -182,10 +211,10 @@ export default function DashboardFrame({
                 headerActions,
                 ShareModal: None,
                 HistoryDrawer: None,
-                mainClass: 'px-3 pb-10 pt-2 sm:px-5',
+                mainClass: 'px-4 pt-3 sm:px-6',
             },
         }),
-        [items, logo?.src, logo?.alt, title, topbar, account, accountLinks],
+        [items, logo?.src, logo?.alt, title, topbar, account, accountLinks, topLinks, find],
     );
 
     return (

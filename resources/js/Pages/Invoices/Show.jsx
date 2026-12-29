@@ -110,13 +110,13 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
 
             <div className="px-0 py-0" id="invoice-content">
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
-                        <div className="tibu-card shadow-sm border-0 mb-12 rounded-2xl overflow-hidden bg-surface">
+                    <div className="col-span-12 xl:col-span-8">
+                        <div className="tibu-card mb-12 overflow-hidden">
                             <div className="p-12">
                                 <div className="tibu-row gap-x-6 mb-12 items-center">
                                     <div className="col-span-12 sm:col-span-6">
                                         <div className="flex items-center gap-3 mb-6">
-                                            <div className="bg-surface rounded-xl p-2 shadow-sm border border-tone-100">
+                                            <div className="bg-surface rounded-xl p-2 border border-tone-100">
                                                 <FacilityLogo style={{ height: '70px' }} />
                                             </div>
                                             <div>
@@ -188,7 +188,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                     </div>
                                     {invoice.consultation && (
                                         <div className="col-span-12 sm:col-span-6">
-                                            <div className="p-6 rounded-2xl bg-surface border border-tone-100 border-l-4 border-accent h-full shadow-sm">
+                                            <div className="p-6 rounded-2xl bg-surface border border-tone-100 border-l-4 border-accent h-full">
                                                 <h6 className="mb-6 text-muted text-xs font-semibold">
                                                     Service Reference:
                                                 </h6>
@@ -211,19 +211,19 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                     <table className="w-full text-sm align-middle mb-0">
                                         <thead className="bg-accent text-white border-0">
                                             <tr>
-                                                <th className="px-6 py-4 text-white text-xs font-semibold uppercase border-0">
+                                                <th className="px-6 py-4 text-white text-xs font-semibold border-0">
                                                     #
                                                 </th>
-                                                <th className="px-6 py-4 text-white text-xs font-semibold uppercase border-0">
+                                                <th className="px-6 py-4 text-white text-xs font-semibold border-0">
                                                     Description
                                                 </th>
-                                                <th className="px-6 py-4 text-white text-xs font-semibold uppercase border-0 text-right">
+                                                <th className="px-6 py-4 text-white text-xs font-semibold border-0 text-right">
                                                     Unit Price
                                                 </th>
-                                                <th className="px-6 py-4 text-white text-xs font-semibold uppercase border-0 text-center">
+                                                <th className="px-6 py-4 text-white text-xs font-semibold border-0 text-center">
                                                     Qty
                                                 </th>
-                                                <th className="px-6 py-4 text-white text-xs font-semibold uppercase border-0 text-right">
+                                                <th className="px-6 py-4 text-white text-xs font-semibold border-0 text-right">
                                                     Total
                                                 </th>
                                             </tr>
@@ -256,7 +256,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                 </div>
 
                                 <div className="tibu-row gap-x-6 mt-6">
-                                    <div className="col-span-12 sm:col-span-6 sm:col-start-7 lg:col-span-5 lg:col-start-8">
+                                    <div className="col-span-12 sm:col-span-6 sm:col-start-7 xl:col-span-5 xl:col-start-8">
                                         <div className="p-6 rounded-2xl bg-tint border border-tone-100">
                                             <div className="space-y-3">
                                                 <div className="flex justify-between items-center">
@@ -316,8 +316,8 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4 print:hidden">
-                        <div className="tibu-card shadow-sm border-0 mb-6 bg-accent text-white rounded-2xl overflow-hidden relative">
+                    <div className="col-span-12 xl:col-span-4 print:hidden">
+                        <div className="tibu-card border-0 mb-6 bg-accent text-white overflow-hidden relative">
                             <div className="p-12 relative z-10">
                                 <h6 className="mb-6 font-semibold border-b border-white/25 pb-4 text-xs">
                                     Payment Summary
@@ -339,7 +339,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-semibold">Current status</span>
-                                        <StatusBadge status={invoice.status} />
+                                        <StatusBadge status={invoice.status} className="bg-surface!" />
                                     </div>
                                     <div className="pt-6 border-t border-white/10 text-center">
                                         <div className="text-3xl font-semibold">{money(finalTotal)}</div>
@@ -359,7 +359,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                         </div>
 
                         {payments.length > 0 && (
-                            <div className="tibu-card shadow-sm border-0 mb-6 rounded-2xl bg-surface">
+                            <div className="tibu-card mb-6">
                                 <div className="border-b border-tone-100 bg-surface py-4 border-b-0 pt-6 px-6">
                                     <h6 className="mb-0 font-semibold text-muted text-xs">Payment History</h6>
                                 </div>
@@ -389,7 +389,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                             </div>
                         )}
 
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface">
+                        <div className="tibu-card">
                             <div className="border-b border-tone-100 bg-surface py-4 border-b-0 pt-6 px-6">
                                 <h6 className="mb-0 font-semibold text-muted text-xs">Remarks</h6>
                             </div>
@@ -458,11 +458,10 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                     <ModalHeader
                         title="Record payment"
                         subtitle={`Invoice ${invoice.invoice_number} · balance due ${money(balanceDue)}`}
-                        icon="money-bill-wave"
                         onClose={closePayment}
                     />
                     <ModalBody>
-                        <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <FormField
                                 className=""
                                 label="Amount (KES)"
