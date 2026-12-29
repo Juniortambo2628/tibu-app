@@ -32,7 +32,7 @@ class SecurityHeaders
         }
         if ($this->needsPolicy($response)) {
             $name = config('security.csp_report_only') ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
-            $headers[$name] = $this->policy($nonce, $request->isSecure());
+            $headers[$name] = $this->policy($nonce);
         }
 
         foreach ($headers as $name => $value) {
@@ -56,7 +56,7 @@ class SecurityHeaders
             && str_starts_with((string) $response->headers->get('Content-Type', 'text/html'), 'text/html');
     }
 
-    private function policy(string $nonce, bool $secure): string
+    private function policy(string $nonce): string
     {
         return implode('; ', [
             "default-src 'self'",
@@ -66,8 +66,7 @@ class SecurityHeaders
             "img-src 'self' data: blob: https:",
             "media-src 'self' data: blob:",
             "font-src 'self' data:",
-            // wss: is the live-update server, which has its own host or port.
-            "connect-src 'self' data: blob: wss:".($secure ? '' : ' ws:'),
+            "connect-src 'self' data: blob:",
             // Lab attachments are shown from data:.
             "frame-src 'self' data: blob:",
             "worker-src 'self' blob:",

@@ -73,9 +73,15 @@ php artisan test        # PHPUnit (MySQL, see phpunit.xml)
 npx playwright test     # E2E
 ```
 
-E2E runs against one provisioned facility at `APP_URL/f/$E2E_FACILITY/`
-(default `demo-clinic`). Set `E2E_STAFF_EMAIL` / `E2E_STAFF_PASSWORD` to that
-facility's admin login (provisioning prints a generated password).
+E2E runs against a demo facility at `APP_URL/f/$E2E_FACILITY/` (default
+`demo-clinic`), filled with made-up people whose password is `password`. Never
+seed a real facility this way:
+
+```bash
+php artisan tenants:seed --class=DemoEnvironmentSeeder --tenants=demo-clinic
+```
+
+GitHub runs the same tests on every pull request (the `browser` job).
 
 ## Deployment
 

@@ -380,12 +380,6 @@ class ConsultationController extends Controller
 
         return Inertia::render('Consultations/Edit', [
             'consultation' => ConsultationResource::make($consultation),
-            'patients' => Patient::with('user')->get()->map(function ($p) {
-                return [
-                    'value' => $p->patient_id,
-                    'label' => $p->user->first_name.' '.$p->user->last_name,
-                ];
-            }),
             'doctors' => Staff::whereHas('user.roleRelation', function ($query) {
                 $query->where('role_name', 'doctor');
             })->with('user')->get()->map(function ($s) {
