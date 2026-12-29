@@ -287,7 +287,7 @@ export default function Show({ appointment, call, auth }) {
 
             <StatCardGrid items={statItems} cols={4} />
 
-            <div className="grid grid-cols-1 gap-4 pb-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 pb-6 xl:grid-cols-3">
                 {/* Patient & provider */}
                 <div className="space-y-4">
                     <DashboardPanel title="Patient" icon="user-injured" bodyClassName="p-4">
@@ -351,7 +351,7 @@ export default function Show({ appointment, call, auth }) {
                 </div>
 
                 {/* The visit */}
-                <div className="space-y-4 lg:col-span-2">
+                <div className="space-y-4 xl:col-span-2">
                     <DashboardPanel title="Visit summary" icon="clipboard-list" bodyClassName="p-4">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <section>

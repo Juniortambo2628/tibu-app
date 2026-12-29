@@ -74,7 +74,7 @@ is a part of the card and a section (`navLabel` shortens its name); a page that 
 card, its `PaginationFooter` always in view; `DashboardSearch` appears on the toolbar. A card a page draws
 itself becomes a section with `data-nav-section` and `data-nav-icon`. `bare` on `AuthenticatedLayout` is for a page that
 draws its own card (messages). With the Sections list beside it the card is narrower than the window: split
-columns at `2xl:` rather than `lg:` when they would be tight.
+columns at `xl:` or `2xl:`, never `lg:`.
 
 The top bar's search window (Ctrl K) is the kit's `shell.search`: the pages in the person's menu, and patients
 for staff who may see them.

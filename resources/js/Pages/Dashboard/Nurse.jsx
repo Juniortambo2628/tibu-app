@@ -160,11 +160,11 @@ export default function Nurse({ auth, stats }) {
 
             <StatCardGrid items={statItems} cols={2} />
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <DashboardPanel
                     title="Daily triage queue"
                     icon="clock"
-                    className="lg:col-span-2"
+                    className="xl:col-span-2"
                     actions={
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
                             <span

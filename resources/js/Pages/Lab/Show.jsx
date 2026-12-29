@@ -300,7 +300,7 @@ export default function Show({ request, auth }) {
                 <StatCardGrid items={statItems} cols={4} />
 
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <DashboardPanel
                             title="Patient"
                             icon="user-injured"
@@ -428,7 +428,7 @@ export default function Show({ request, auth }) {
                         )}
                     </div>
 
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <DashboardPanel
                             title="Investigation parameters"
                             icon="vials"

@@ -69,7 +69,7 @@ export default function Create({ invoice, pendingInvoices, paymentMethods, prese
 
             <form onSubmit={submit}>
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <FormSection title="Payment Details" icon="money-bill-wave">
                             <div className="tibu-row gap-4">
                                 <FormField label="Invoice *" className="col-span-12" error={errors.invoice_id}>
@@ -161,7 +161,7 @@ export default function Create({ invoice, pendingInvoices, paymentMethods, prese
                         </FormSection>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         {selectedInvoice && (
                             <div className="tibu-card mb-6">
                                 <div className="p-6">

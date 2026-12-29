@@ -148,7 +148,7 @@ export default function PageFrame({ header, notice, actions, bare = false, child
                     </div>
                 }
                 summary={
-                    <div className="flex flex-wrap items-end gap-4 lg:justify-end">
+                    <div className="flex flex-wrap items-end gap-4 xl:justify-end">
                         <div ref={setFigures} className="empty:hidden" />
                         {actions}
                     </div>

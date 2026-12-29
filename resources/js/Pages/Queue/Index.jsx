@@ -60,7 +60,7 @@ export default function QueueIndex({ queue }) {
                     </p>
 
                     <form onSubmit={submit} className="tibu-row gap-2 items-end mb-6">
-                        <div className="col-span-12 md:col-span-8 lg:col-span-6">
+                        <div className="col-span-12 md:col-span-8 xl:col-span-6">
                             <label className="mb-1.5 block text-sm font-medium text-ink">
                                 Add walk-in or unscheduled patient
                             </label>

@@ -119,7 +119,7 @@ export default function Index({ blogs }) {
                         emptyMessage="No blog posts found."
                     />
                 ) : (
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {blogs.length > 0 ? (
                             blogs.map((post) => (
                                 <article
@@ -169,7 +169,7 @@ export default function Index({ blogs }) {
                                 icon="blog"
                                 title="No blog posts yet"
                                 message="Start writing!"
-                                className="md:col-span-2 lg:col-span-3"
+                                className="md:col-span-2 xl:col-span-3"
                             />
                         )}
                     </div>

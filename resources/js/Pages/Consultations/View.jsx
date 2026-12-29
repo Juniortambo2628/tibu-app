@@ -215,7 +215,7 @@ export default function View({ consultation, auth }) {
             <div>
                 <div className="tibu-row gap-6">
                     {/* Left Column: Patient & Basic Info */}
-                    <div className="col-span-12 lg:col-span-4 2xl:col-span-3">
+                    <div className="col-span-12 xl:col-span-4 2xl:col-span-3">
                         <div className="tibu-card mb-6 text-center overflow-hidden">
                             <div className="bg-accent px-4 py-8">
                                 <div className="flex h-16 w-16 items-center justify-center mx-auto mb-4 bg-surface text-accent font-semibold rounded-full text-3xl">
@@ -328,7 +328,7 @@ export default function View({ consultation, auth }) {
                     </div>
 
                     {/* Right Column: Detailed Records */}
-                    <div className="col-span-12 lg:col-span-8 2xl:col-span-9">
+                    <div className="col-span-12 xl:col-span-8 2xl:col-span-9">
                         {['doctor', 'admin', 'nurse', 'lab_technician', 'receptionist'].includes(auth.user.role) ? (
                             <div className="space-y-6">
                                 {['doctor', 'admin'].includes(auth.user.role) && (
@@ -720,7 +720,7 @@ export default function View({ consultation, auth }) {
                                     <div className="p-12 pt-0">
                                         <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
                                             {/* Laboratory Tests */}
-                                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Laboratory Requests
                                                 </h6>
@@ -772,7 +772,7 @@ export default function View({ consultation, auth }) {
                                             </div>
 
                                             {/* Services & Procedures */}
-                                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Billed Services
                                                 </h6>
@@ -805,7 +805,7 @@ export default function View({ consultation, auth }) {
                                             </div>
 
                                             {/* Prescriptions */}
-                                            <div className="col-span-12 lg:col-span-4">
+                                            <div className="col-span-12 xl:col-span-4">
                                                 <h6 className="text-xs font-semibold text-muted mb-6">
                                                     Pharmacy Registry
                                                 </h6>

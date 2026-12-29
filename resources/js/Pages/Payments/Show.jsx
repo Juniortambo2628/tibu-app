@@ -31,7 +31,7 @@ export default function Show({ payment, clinic_settings = {} }) {
             <Head title={`Payment PAY-${payment.payment_id}`} />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <div className="tibu-card overflow-hidden">
                         <div className="p-12">
                             <div className="flex justify-between items-start mb-12">
@@ -103,7 +103,7 @@ export default function Show({ payment, clinic_settings = {} }) {
                     </div>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4 print:hidden">
+                <div className="col-span-12 xl:col-span-4 print:hidden">
                     <div className="tibu-card">
                         <div className="p-6">
                             <h6 className="font-semibold text-muted text-xs mb-4">Linked Invoice</h6>

@@ -156,7 +156,7 @@ export default function Index({
                 {/* Charts Row */}
                 <div className="tibu-row gap-6 mb-6">
                     {/* Revenue Trend */}
-                    <div className="col-span-12 lg:col-span-6">
+                    <div className="col-span-12 xl:col-span-6">
                         <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Revenue Trend</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Last 6 months</div>
@@ -179,7 +179,7 @@ export default function Index({
                     </div>
 
                     {/* Patient Registrations */}
-                    <div className="col-span-12 lg:col-span-6">
+                    <div className="col-span-12 xl:col-span-6">
                         <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Patient Registrations</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Last 6 months</div>
@@ -203,7 +203,7 @@ export default function Index({
                 {/* Appointments Breakdown & Top Diagnoses */}
                 <div className="tibu-row gap-6 mb-6">
                     {/* Appointment Status Breakdown */}
-                    <div className="col-span-12 lg:col-span-5">
+                    <div className="col-span-12 xl:col-span-5">
                         <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Appointment Status</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Current period breakdown</div>
@@ -238,7 +238,7 @@ export default function Index({
                     </div>
 
                     {/* Top Diagnoses */}
-                    <div className="col-span-12 lg:col-span-7">
+                    <div className="col-span-12 xl:col-span-7">
                         <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Top Diagnoses</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Most common clinical findings</div>

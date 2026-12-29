@@ -110,7 +110,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
 
             <div className="px-0 py-0" id="invoice-content">
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <div className="tibu-card mb-12 overflow-hidden">
                             <div className="p-12">
                                 <div className="tibu-row gap-x-6 mb-12 items-center">
@@ -256,7 +256,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                 </div>
 
                                 <div className="tibu-row gap-x-6 mt-6">
-                                    <div className="col-span-12 sm:col-span-6 sm:col-start-7 lg:col-span-5 lg:col-start-8">
+                                    <div className="col-span-12 sm:col-span-6 sm:col-start-7 xl:col-span-5 xl:col-start-8">
                                         <div className="p-6 rounded-2xl bg-tint border border-tone-100">
                                             <div className="space-y-3">
                                                 <div className="flex justify-between items-center">
@@ -316,7 +316,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4 print:hidden">
+                    <div className="col-span-12 xl:col-span-4 print:hidden">
                         <div className="tibu-card border-0 mb-6 bg-accent text-white overflow-hidden relative">
                             <div className="p-12 relative z-10">
                                 <h6 className="mb-6 font-semibold border-b border-white/25 pb-4 text-xs">

@@ -483,7 +483,7 @@ export default function Index({ consultations, drafts = [], filters, auth, stats
                 />
             ) : consultations.data.length > 0 ? (
                 <>
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                         {consultations.data.map((cons) => (
                             <article
                                 key={cons.consultation_id}

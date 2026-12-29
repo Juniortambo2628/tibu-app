@@ -29,7 +29,7 @@ export default function Show({ department }) {
             <Head title={department.department_name} />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <div className="tibu-card">
                         <div className="p-12">
                             <div className="flex justify-between items-start mb-6">

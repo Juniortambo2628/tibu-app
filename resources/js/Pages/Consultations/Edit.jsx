@@ -650,7 +650,7 @@ export default function Edit({
                         bodyClassName="p-4 overflow-visible"
                     >
                         <div className="tibu-row gap-6 overflow-visible">
-                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100 overflow-visible">
+                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100 overflow-visible">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Laboratory Tests</h6>
 
                                 {existingLabs.length > 0 && (
@@ -764,7 +764,7 @@ export default function Edit({
                                 ))}
                             </div>
                             {/* Services & Procedures Column */}
-                            <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                            <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Services & Procedures</h6>
                                 <FormSelect
                                     className="mb-6"
@@ -871,7 +871,7 @@ export default function Edit({
                             </div>
 
                             {/* Prescriptions Column */}
-                            <div className="col-span-12 lg:col-span-4">
+                            <div className="col-span-12 xl:col-span-4">
                                 <h6 className="font-semibold mb-4 text-muted text-sm">Prescriptions</h6>
 
                                 {prescriptions.length > 0 && (

@@ -98,7 +98,7 @@ export default function Show({ prescription, shortages = [], auth }) {
 
             <div className="px-0 py-0 pb-12">
                 <div className="tibu-row gap-x-6">
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <div className="tibu-card mb-6 text-center p-12">
                             <div className="mb-6">
                                 <span
@@ -190,7 +190,7 @@ export default function Show({ prescription, shortages = [], auth }) {
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <div className="tibu-card overflow-hidden">
                             <div className="border-b border-tone-100 bg-surface py-6 px-6 border-b-0">
                                 <h6 className="mb-0 font-semibold text-accent text-xs">

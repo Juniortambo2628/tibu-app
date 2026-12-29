@@ -253,7 +253,7 @@ export default function Index({ users, filters, roles, stats }) {
                         {users.data.length > 0 ? (
                             <>
                                 {users.data.map((user) => (
-                                    <div key={user.user_id} className="col-span-12 md:col-span-4 lg:col-span-3">
+                                    <div key={user.user_id} className="col-span-12 md:col-span-4 xl:col-span-3">
                                         <div className="tibu-card h-full text-center p-6">
                                             <div className="mx-auto mb-6">
                                                 <UserAvatar user={user} size="xl" showStatus={true} />

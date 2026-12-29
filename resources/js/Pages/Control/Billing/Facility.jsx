@@ -201,7 +201,7 @@ export default function Facility({
         [],
     );
 
-    const field = (name, label, input, cols = 'col-span-12 sm:col-span-6 lg:col-span-3') => (
+    const field = (name, label, input, cols = 'col-span-12 sm:col-span-6 xl:col-span-3') => (
         <FormField label={label} htmlFor={name} error={price.errors[name]} className={cols}>
             {input}
         </FormField>

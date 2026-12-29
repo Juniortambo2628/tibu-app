@@ -42,7 +42,7 @@ export default function Admin({ stats, settings }) {
                 <StatCardGrid items={statItems} cols={6} gap={4} className="mb-12" />
 
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <div className="tibu-card">
                             <DashboardCardHeader
                                 title="Configuration keys"
@@ -89,7 +89,7 @@ export default function Admin({ stats, settings }) {
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <div className="tibu-card">
                             <div className="p-6">
                                 <h5 className="font-semibold mb-4">Quick links</h5>

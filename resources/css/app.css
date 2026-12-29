@@ -139,6 +139,15 @@
     background: none;
 }
 
+/* Below a wide window the figures go under the title: beside it they would run into it. */
+@media (width < 80rem) {
+    .admin-page-layout div:has(> div + .shrink-0 [data-summary='stats']) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+}
+
 /* No toolbar on the page: no room kept for one. */
 @variant fit {
     .admin-page-layout[style*='--okjt-chrome-h'] {

@@ -202,7 +202,7 @@ function Security({ enabled, enabledAt, codesLeft, recoveryCodes, setup, passkey
             <Head title="Sign-in security" />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     {recoveryCodes && <RecoveryCodes codes={recoveryCodes} />}
 
                     <DashboardPanel
@@ -311,7 +311,7 @@ function Security({ enabled, enabledAt, codesLeft, recoveryCodes, setup, passkey
                     </DashboardPanel>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4">
+                <div className="col-span-12 xl:col-span-4">
                     <Passkeys passkeys={passkeys} />
                 </div>
             </div>

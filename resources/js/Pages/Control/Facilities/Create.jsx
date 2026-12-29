@@ -24,7 +24,7 @@ export default function Create({ tiers }) {
             ]}
         >
             <div className="tibu-row gap-x-6 justify-center">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <FormSection
                         title="New facility"
                         description="Creates the facility's own database, sets up the clinical system and baseline data, and generates an admin password (shown to you once)."

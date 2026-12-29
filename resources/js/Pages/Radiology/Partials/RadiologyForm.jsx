@@ -87,7 +87,7 @@ export default function RadiologyForm({
             />
 
             <div className="tibu-row gap-x-6 justify-center">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <div className="tibu-card overflow-hidden">
                         <div className="p-6 md:p-12">
                             <form onSubmit={submit}>

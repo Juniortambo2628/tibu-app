@@ -262,7 +262,7 @@ export default function TestsCatalog({ tests, auth, filters, categories, stats }
                         {tests.data.length > 0 ? (
                             <>
                                 {tests.data.map((test) => (
-                                    <div key={test.test_type_id} className="col-span-12 md:col-span-6 lg:col-span-4">
+                                    <div key={test.test_type_id} className="col-span-12 md:col-span-6 xl:col-span-4">
                                         <div
                                             className={`tibu-card h-full overflow-hidden ${isSelected(test.test_type_id) ? 'ring-2 ring-accent/50' : ''}`}
                                         >

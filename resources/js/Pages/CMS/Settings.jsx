@@ -120,7 +120,7 @@ export default function Settings({ settings, serviceTabs }) {
                                         {groupTitle(group)}
                                     </h2>
                                 </div>
-                                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                                <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
                                     {items.map((item, itemIdx) => {
                                         // landing_page_order has its own tool above.
                                         if (item.key === 'landing_page_order') return null;

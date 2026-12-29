@@ -218,11 +218,11 @@ export default function Doctor({ auth, stats }) {
 
             <StatCardGrid items={statItems} cols={3} />
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <DashboardPanel
                     title="Patient schedule tracker"
                     icon="calendar-alt"
-                    className="lg:col-span-2"
+                    className="xl:col-span-2"
                     actions={
                         <SegmentedControl
                             aria-label="Which patients"

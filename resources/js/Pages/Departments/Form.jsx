@@ -161,7 +161,7 @@ export default function Form({ department, departmentTypes, staffUsers = [] }) {
                                         const isAssignedElsewhere =
                                             u.department_id && u.department_id !== department?.department_id;
                                         return (
-                                            <div key={u.user_id} className="col-span-12 md:col-span-6 lg:col-span-4">
+                                            <div key={u.user_id} className="col-span-12 md:col-span-6 xl:col-span-4">
                                                 <div
                                                     className={`tibu-card p-4 rounded-xl h-full ${isChecked ? 'border-accent bg-tint' : ''}`}
                                                 >

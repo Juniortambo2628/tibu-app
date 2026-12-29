@@ -61,7 +61,7 @@ export default function Show({ request: r, tiers, kmhflUrl, documents = [], audi
             )}
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-7">
+                <div className="col-span-12 xl:col-span-7">
                     <DashboardPanel
                         title="Request"
                         icon="clipboard-list"
@@ -143,7 +143,7 @@ export default function Show({ request: r, tiers, kmhflUrl, documents = [], audi
                 </div>
 
                 {r.tenant_setup && (
-                    <div className="col-span-12 lg:col-span-5 flex flex-col gap-4">
+                    <div className="col-span-12 xl:col-span-5 flex flex-col gap-4">
                         <FormSection title="Verification" icon="shield-halved" bodyClassName="p-4" className="mb-0">
                             {r.in_review ? (
                                 <Notice tone="info" icon="user-check" className="mb-4">
@@ -199,13 +199,13 @@ export default function Show({ request: r, tiers, kmhflUrl, documents = [], audi
                     </div>
                 )}
                 {r.verified && (
-                    <div className="col-span-12 lg:col-span-5">
+                    <div className="col-span-12 xl:col-span-5">
                         <Notice tone="success">Verified on {r.verified}.</Notice>
                     </div>
                 )}
 
                 {r.pending && (
-                    <div className="col-span-12 lg:col-span-5 flex flex-col gap-4">
+                    <div className="col-span-12 xl:col-span-5 flex flex-col gap-4">
                         <FormSection
                             title="Approve and provision"
                             icon="check-circle"

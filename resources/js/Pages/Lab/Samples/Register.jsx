@@ -93,7 +93,7 @@ export default function Register({
                 }}
             >
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <FormSection title="Sample Details" icon="vial">
                             <div className="tibu-row gap-4">
                                 <FormField
@@ -181,7 +181,7 @@ export default function Register({
                         </FormSection>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <FormSection title="Patient" icon="user">
                             {data.patient_id ? (
                                 <p className="mb-0 text-muted text-sm">

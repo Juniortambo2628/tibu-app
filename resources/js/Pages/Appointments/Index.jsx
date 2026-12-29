@@ -450,7 +450,7 @@ export default function Index({ appointments, filters, auth, stats }) {
                 />
             ) : appointments.data.length > 0 ? (
                 <>
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                         {appointments.data.map((apt) => {
                             const age = calculateAge(apt.patient?.date_of_birth || apt.patient?.user?.date_of_birth);
                             return (

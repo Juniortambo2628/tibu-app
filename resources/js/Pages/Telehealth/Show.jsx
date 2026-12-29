@@ -112,7 +112,7 @@ export default function Show({ consent, auth }) {
 
             <div className="py-6">
                 <div className="tibu-row gap-x-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <div className="tibu-card p-6 lg:p-12 mb-6">
                             <div className="flex items-center justify-between mb-6 border-b border-tone-100 pb-4">
                                 <div>
@@ -171,7 +171,7 @@ export default function Show({ consent, auth }) {
                         </div>
                     </div>
 
-                    <div className="col-span-12 lg:col-span-4">
+                    <div className="col-span-12 xl:col-span-4">
                         <div className="tibu-card p-6">
                             <h5 className="font-semibold mb-4">Staff / Doctor Verification</h5>
 

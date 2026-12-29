@@ -34,7 +34,7 @@ export default function Show({ followUp, auth }) {
             <Head title={`Follow-up #${followUp.follow_up_id}`} />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8">
+                <div className="col-span-12 xl:col-span-8">
                     <div className="tibu-card">
                         <div className="p-12">
                             <div className="flex justify-between items-start mb-6">
@@ -77,7 +77,7 @@ export default function Show({ followUp, auth }) {
                     </div>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4">
+                <div className="col-span-12 xl:col-span-4">
                     {followUp.consultation_id && (
                         <div className="tibu-card mb-6">
                             <div className="p-6">

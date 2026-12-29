@@ -74,7 +74,7 @@ export default function Create({
                 }}
             >
                 <div className="tibu-row gap-6">
-                    <div className="col-span-12 lg:col-span-8">
+                    <div className="col-span-12 xl:col-span-8">
                         <FormSection title="Follow-up Details" icon="calendar-check">
                             <div className="tibu-row gap-4">
                                 <FormField
@@ -101,7 +101,7 @@ export default function Create({
                     </div>
 
                     {selectedConsultation && (
-                        <div className="col-span-12 lg:col-span-4">
+                        <div className="col-span-12 xl:col-span-4">
                             <div className="tibu-card">
                                 <div className="p-6">
                                     <h6 className="font-semibold text-muted text-xs mb-4">Consultation</h6>

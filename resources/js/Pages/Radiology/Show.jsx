@@ -166,7 +166,7 @@ export default function Show({ request, auth }) {
             <div className="py-0">
                 <div className="tibu-row gap-6">
                     {/* Patient Information Panel */}
-                    <div className="col-span-12 lg:col-span-4 print:col-span-4">
+                    <div className="col-span-12 xl:col-span-4 print:col-span-4">
                         <div className="tibu-card overflow-hidden mb-6">
                             <DashboardCardHeader title="Patient Registry" />
                             <div className="p-6">
@@ -265,7 +265,7 @@ export default function Show({ request, auth }) {
                     </div>
 
                     {/* Scan Request Indications & Findings Form */}
-                    <div className="col-span-12 lg:col-span-8 print:col-span-8">
+                    <div className="col-span-12 xl:col-span-8 print:col-span-8">
                         {/* Indicative Details */}
                         <div className="tibu-card overflow-hidden mb-6">
                             <DashboardCardHeader title="Order Clinical Indication" />

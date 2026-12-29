@@ -531,7 +531,7 @@ export default function Create({
                             >
                                 <div className="tibu-row gap-6 overflow-visible">
                                     {/* Lab Tests Column */}
-                                    <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                    <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Laboratory Tests</h6>
                                         <DashboardSelect
                                             options={lab_test_types.map((l) => ({
@@ -577,7 +577,7 @@ export default function Create({
                                     </div>
 
                                     {/* Services/Procedures Column */}
-                                    <div className="col-span-12 lg:col-span-4 border-r border-tone-100">
+                                    <div className="col-span-12 xl:col-span-4 border-r border-tone-100">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Services & Procedures</h6>
                                         <FormSelect
                                             className="mb-6"
@@ -633,7 +633,7 @@ export default function Create({
                                     </div>
 
                                     {/* Medical Procedures Column (from MedicalProcedure model) */}
-                                    <div className="col-span-12 lg:col-span-4">
+                                    <div className="col-span-12 xl:col-span-4">
                                         <h6 className="font-semibold mb-4 text-muted text-sm">Surgeries</h6>
                                         <FormSelect
                                             className="mb-6"

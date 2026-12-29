@@ -76,7 +76,7 @@ export default function Record({ preselected_patient_id, preselected_patient_lab
             <Head title="Capture Vital Signs" />
 
             <div className="tibu-row gap-x-6 justify-center pb-12">
-                <div className="col-span-12 lg:col-span-10 xl:col-span-9">
+                <div className="col-span-12 xl:col-span-10 xl:col-span-9">
                     <form onSubmit={handleSubmit} className="pb-12">
                         {/* 1. Patient Selection Section */}
                         <FormSection title="Patient Identification" icon="id-card">

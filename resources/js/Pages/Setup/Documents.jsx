@@ -211,7 +211,7 @@ function Documents({ slots, legalForm, legalForms, askLegalForm, progress, accep
             <Head title="Documents" />
 
             <div className="tibu-row gap-6">
-                <div className="col-span-12 lg:col-span-8 flex flex-col gap-4">
+                <div className="col-span-12 xl:col-span-8 flex flex-col gap-4">
                     {askLegalForm && (
                         <DashboardPanel
                             title="How is your facility registered?"
@@ -275,7 +275,7 @@ function Documents({ slots, legalForm, legalForms, askLegalForm, progress, accep
                     })}
                 </div>
 
-                <div className="col-span-12 lg:col-span-4 flex flex-col gap-4">
+                <div className="col-span-12 xl:col-span-4 flex flex-col gap-4">
                     <ReviewPanel review={review} />
                     <DashboardPanel title="Progress" icon="list-check" headerVariant="section" bodyClassName="p-4">
                         <div className="text-2xl font-semibold">
