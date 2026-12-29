@@ -218,7 +218,7 @@ export default function LabRequestsIndex({ requests, filters, stats = {}, auth }
                 {showStats && <StatCardGrid items={statItems} />}
 
                 <DashboardSearch
-                    placeholder="Search by patient name or request ID..."
+                    placeholder="Search lab requests"
                     value={search}
                     onChange={setSearch}
                     onSubmit={(val) => applyFilters(val, status, quickFilter)}

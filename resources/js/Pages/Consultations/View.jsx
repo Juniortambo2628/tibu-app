@@ -215,7 +215,7 @@ export default function View({ consultation, auth }) {
             <div>
                 <div className="tibu-row gap-6">
                     {/* Left Column: Patient & Basic Info */}
-                    <div className="col-span-12 lg:col-span-3">
+                    <div className="col-span-12 lg:col-span-4 2xl:col-span-3">
                         <div className="tibu-card mb-6 text-center overflow-hidden">
                             <div className="bg-accent px-4 py-8">
                                 <div className="flex h-16 w-16 items-center justify-center mx-auto mb-4 bg-surface text-accent font-semibold rounded-full text-3xl">
@@ -278,7 +278,11 @@ export default function View({ consultation, auth }) {
 
                         {/* Vital Signs Summary */}
                         {consultation.vital_signs && (
-                            <div className="tibu-card mb-6">
+                            <div
+                                data-nav-section="Physical Vitals"
+                                data-nav-icon="heartbeat"
+                                className="tibu-card mb-6"
+                            >
                                 <DashboardCardHeader title="Physical Vitals" icon="heartbeat" />
                                 <div className="p-6 pt-0">
                                     <div className="tibu-row gap-4 text-center">
@@ -324,13 +328,17 @@ export default function View({ consultation, auth }) {
                     </div>
 
                     {/* Right Column: Detailed Records */}
-                    <div className="col-span-12 lg:col-span-9">
+                    <div className="col-span-12 lg:col-span-8 2xl:col-span-9">
                         {['doctor', 'admin', 'nurse', 'lab_technician', 'receptionist'].includes(auth.user.role) ? (
                             <div className="space-y-6">
                                 {['doctor', 'admin'].includes(auth.user.role) && (
                                     <>
                                         {/* 1. Complaints */}
-                                        <div className="tibu-card">
+                                        <div
+                                            data-nav-section="Initial Assessment"
+                                            data-nav-icon="clipboard-list"
+                                            className="tibu-card"
+                                        >
                                             <DashboardCardHeader
                                                 title="Initial Assessment"
                                                 actions={
@@ -431,7 +439,11 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 3. Gynaecological & Obstetric */}
-                                        <div className="tibu-card overflow-hidden">
+                                        <div
+                                            data-nav-section="Reproductive Health Narrative"
+                                            data-nav-icon="venus"
+                                            className="tibu-card overflow-hidden"
+                                        >
                                             <DashboardCardHeader title="Reproductive Health Narrative" icon="venus" />
                                             <div className="p-12">
                                                 <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
@@ -561,7 +573,11 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 4. Review of Systems */}
-                                        <div className="tibu-card mb-6">
+                                        <div
+                                            data-nav-section="Review of Systems"
+                                            data-nav-icon="list"
+                                            className="tibu-card mb-6"
+                                        >
                                             <DashboardCardHeader title="Review of Systems" />
                                             <div className="p-12 pt-0">
                                                 <p className="text-sm text-ink font-semibold">
@@ -571,7 +587,11 @@ export default function View({ consultation, auth }) {
                                         </div>
 
                                         {/* 5. Examination */}
-                                        <div className="tibu-card">
+                                        <div
+                                            data-nav-section="Physical Examination Findings"
+                                            data-nav-icon="stethoscope"
+                                            className="tibu-card"
+                                        >
                                             <DashboardCardHeader title="Physical Examination Findings" />
                                             <div className="p-12 pt-0">
                                                 <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">
@@ -598,7 +618,11 @@ export default function View({ consultation, auth }) {
                                 )}
 
                                 {/* 5. Diagnosis & Plan */}
-                                <div className="tibu-card border-l-4 border-emerald-500 overflow-hidden">
+                                <div
+                                    data-nav-section="Diagnosis & Management Protocol"
+                                    data-nav-icon="notes-medical"
+                                    className="tibu-card border-l-4 border-emerald-500 overflow-hidden"
+                                >
                                     <DashboardCardHeader
                                         title="Diagnosis & Management Protocol"
                                         variant="subtle-success"
@@ -687,7 +711,11 @@ export default function View({ consultation, auth }) {
                                 </div>
 
                                 {/* 6. Services & Diagnostics */}
-                                <div className="tibu-card mt-6">
+                                <div
+                                    data-nav-section="Investigation & Pharmacy Registry"
+                                    data-nav-icon="microscope"
+                                    className="tibu-card mt-6"
+                                >
                                     <DashboardCardHeader title="Investigation & Pharmacy Registry" icon="microscope" />
                                     <div className="p-12 pt-0">
                                         <div className="tibu-row gap-x-4 gap-y-8 md:gap-x-8">

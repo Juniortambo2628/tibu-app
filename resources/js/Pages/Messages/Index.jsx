@@ -162,7 +162,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
         : [];
 
     return (
-        <AuthenticatedLayout headerTitle="Direct messages" breadcrumbs={[{ label: 'Messages', active: true }]}>
+        <AuthenticatedLayout bare headerTitle="Direct messages" breadcrumbs={[{ label: 'Messages', active: true }]}>
             <Head title="Messages" />
 
             <UnifiedToolbar
@@ -186,10 +186,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
             />
 
             <div className="py-0">
-                <div
-                    className="bg-surface rounded-2xl overflow-hidden flex border border-tone-100"
-                    style={{ height: 'calc(100vh - 250px)' }}
-                >
+                <div className="tibu-card flex h-[calc(100dvh-17.5rem)] min-h-96 overflow-hidden">
                     {/* Contacts List */}
                     <div className="w-1/3 border-r border-tone-100 flex flex-col">
                         <div className="p-6 border-b border-tone-100 space-y-2">

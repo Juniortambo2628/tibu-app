@@ -195,7 +195,7 @@ export default function Index({ prescriptions, filters, auth, stats }) {
 
             <div className="px-0 py-0">
                 <DashboardSearch
-                    placeholder="Search by patient name or RX number..."
+                    placeholder="Search prescriptions"
                     value={search}
                     onChange={setSearch}
                     onSubmit={applyFilters}

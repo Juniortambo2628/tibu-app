@@ -462,7 +462,7 @@ export default function Index({ consultations, drafts = [], filters, auth, stats
             )}
 
             <DashboardSearch
-                placeholder="Search by diagnosis, complaint or patient name…"
+                placeholder="Search consultations"
                 value={search}
                 onChange={setSearch}
                 onSubmit={handleSearch}

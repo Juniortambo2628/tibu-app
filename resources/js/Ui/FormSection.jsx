@@ -3,7 +3,7 @@ import { cx } from '@/Ui/tones';
 
 /**
  * A section of a full-page form: a DashboardPanel with padding. `navLabel`
- * lists it in the form's FormSectionNav.
+ * is its name in the page's list of sections, when shorter than the title.
  */
 export default function FormSection({
     title,
@@ -27,7 +27,7 @@ export default function FormSection({
             className={cx('mb-6', className)}
             bodyClassName={cx('p-4 sm:p-5', bodyClassName)}
             overflowHidden={overflowHidden}
-            data-nav-section={navLabel || undefined}
+            navLabel={navLabel}
         >
             {children}
         </DashboardPanel>

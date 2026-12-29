@@ -136,7 +136,9 @@ export default function Index({ patients, filters, stats }) {
                 cell: ({ row }) => (
                     <div className="flex flex-wrap items-center gap-2">
                         <GenderTag gender={row.original.gender} />
-                        <Tag tone="neutral">{calculateAge(row.original.date_of_birth)}Y</Tag>
+                        {row.original.date_of_birth && (
+                            <Tag tone="neutral">{calculateAge(row.original.date_of_birth)}Y</Tag>
+                        )}
                     </div>
                 ),
             },
@@ -327,12 +329,7 @@ export default function Index({ patients, filters, stats }) {
                 selectionCount={selectedIds.length}
             />
 
-            <DashboardSearch
-                placeholder="Search by ID, name, phone or email…"
-                value={search}
-                onChange={setSearch}
-                onSubmit={applySearch}
-            />
+            <DashboardSearch placeholder="Search patients" value={search} onChange={setSearch} onSubmit={applySearch} />
 
             {viewMode === 'list' ? (
                 <RegistryTablePanel

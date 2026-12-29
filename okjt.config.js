@@ -23,6 +23,8 @@ export default {
         // Tibu is light by design: browsers that darken pages on their own
         // (Safari's Adaptive Dark Mode, Chrome's Auto Dark Mode) leave it as it is.
         colorScheme: 'only light',
+        // Buttons, the toolbar and badges in the kit's two round designs.
+        controls: 'pill',
         colors: {
             ink: '#1C1B1B',
             inkDeep: '#121111',

@@ -1,5 +1,4 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import FormSectionNav from '@/Ui/FormSectionNav';
 import useUnsavedChanges from '@/Hooks/useUnsavedChanges';
 import { toast } from 'react-hot-toast';
 import { SegmentedControl } from '@okjt/ui';
@@ -541,7 +540,6 @@ export default function Edit({
             />
 
             <form onSubmit={(e) => submit(e, 'completed')} className="tibu-row gap-x-6 pb-12">
-                <FormSectionNav deps={[patientGender, isPartnerContext, skipRepro]} className="col-span-12" />
                 {/* Same structure as Create.jsx */}
                 <FormSection title="Patient Biodata & Vitals" navLabel="Patient & Vitals" icon="user-injured">
                     <div className="tibu-row gap-4 mb-6">

@@ -339,7 +339,7 @@ export default function Show({ invoice, auth, clinic_settings = {}, paymentMetho
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs font-semibold">Current status</span>
-                                        <StatusBadge status={invoice.status} />
+                                        <StatusBadge status={invoice.status} className="bg-surface!" />
                                     </div>
                                     <div className="pt-6 border-t border-white/10 text-center">
                                         <div className="text-3xl font-semibold">{money(finalTotal)}</div>

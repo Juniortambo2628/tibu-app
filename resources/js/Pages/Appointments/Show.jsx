@@ -421,7 +421,7 @@ export default function Show({ appointment, call, auth }) {
 
                         {call && <CallPanel appointmentId={appointment.appointment_id} call={call} />}
 
-                        <dl className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                        <dl className="mt-4 grid grid-cols-2 gap-3 2xl:grid-cols-4">
                             {[
                                 ['Booked on', formatDateTime(appointment.created_at)],
                                 ['Last updated', formatDateTime(appointment.updated_at)],

@@ -203,7 +203,7 @@ export default function Index({ users, filters, roles, stats }) {
 
             <div className="py-0">
                 <DashboardSearch
-                    placeholder="Search by name, email, or username..."
+                    placeholder="Search staff"
                     value={search}
                     onChange={setSearch}
                     onSubmit={handleSearch}

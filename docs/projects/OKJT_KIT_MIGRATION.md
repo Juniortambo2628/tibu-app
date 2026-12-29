@@ -353,3 +353,10 @@ Things Tibu works around today that belong in the kit:
   its pages from `AuthLayout` and its fields instead. Also a select and a
   checkbox in the `AuthField` look (Tibu's `AuthSelect`, `AuthCheck`).
 - Add Tibu to the kit's list of consumers and its consumers' CI.
+
+## The kit's page layout (dashboard 0.36, ui and site 0.17)
+
+The pages moved onto the kit's compact `AdminPageLayout`, centrally: see "The page" in `docs/FRONTEND.md`.
+`FormSectionNav` gave way to the kit's side panel, the "jump to" button to the kit's search window, the
+search card to the toolbar's search field, and `StatusBadge`'s chips to the kit's `Badge`. The theme sets
+`controls: 'pill'`.

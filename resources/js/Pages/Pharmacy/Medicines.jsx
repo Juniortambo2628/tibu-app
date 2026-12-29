@@ -115,7 +115,7 @@ export default function Medicines({ medicines, filters }) {
             />
 
             <DashboardSearch
-                placeholder="Search medication catalog..."
+                placeholder="Search medicines"
                 value={search}
                 onChange={setSearch}
                 onSubmit={handleSearch}

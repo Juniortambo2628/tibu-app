@@ -71,7 +71,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                 <form onSubmit={submit}>
                     <div className="tibu-row gap-6">
                         {/* 1. Invoice Details */}
-                        <div className="col-span-12 lg:col-span-8">
+                        <div className="col-span-12 2xl:col-span-8">
                             <FormSection title="Invoice Items" icon="file-invoice-dollar">
                                 <div className="overflow-x-auto mb-6">
                                     <table className="w-full text-sm">
@@ -177,7 +177,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                         </div>
 
                         {/* 2. Sidebar: Patient & Summary */}
-                        <div className="col-span-12 lg:col-span-4">
+                        <div className="order-first col-span-12 2xl:order-none 2xl:col-span-4">
                             <div className="tibu-card mb-6">
                                 <div className="bg-surface px-6 pt-6">
                                     <h6 className="mb-0 font-semibold text-accent text-xs">

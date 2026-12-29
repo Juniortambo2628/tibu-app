@@ -153,7 +153,7 @@ export default function Inventory({ inventory, filters }) {
             <Head title="Pharmacy Inventory" />
 
             <DashboardSearch
-                placeholder="Search inventory (e.g. Paracetamol, Cough Syrup...)"
+                placeholder="Search stock"
                 value={search}
                 onChange={setSearch}
                 onSubmit={handleSearch}

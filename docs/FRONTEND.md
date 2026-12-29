@@ -57,33 +57,54 @@ Inertia visits, with a `basename` so a facility's "/" is `/f/{facility}`.
   or a stylesheet defines it, so a misspelt utility fails the tests. Build a
   class from whole names (`cx(…)`, constants), never from fragments.
 
+### The page
+
+Every dashboard page is laid out by `Shell/PageFrame.jsx` (both layouts use it), on the kit's compact
+`AdminPageLayout`, so Tibu looks like the other OKJT dashboards and gets the kit's changes to them:
+
+- the title and breadcrumbs, with the page's figures beside them;
+- **one card** that fits the window: only its inside scrolls (on small screens the page scrolls);
+- for a page of two or more panels, the kit's **Sections** list on the right (chips on a phone). It
+  scrolls to a panel; every panel stays on the page, so a form keeps its fields and their validation;
+- the floating toolbar, with the page's search first.
+
+Pages don't ask for any of this: they write the pieces below, which find the frame (`Shell/page.js`).
+The first `StatCardGrid` gives its first four figures to the header; a `DashboardPanel` straight on the page
+is a part of the card and a section (`navLabel` shortens its name); a page that is one panel fills the
+card, its `PaginationFooter` always in view; `DashboardSearch` appears on the toolbar. A card a page draws
+itself becomes a section with `data-nav-section` and `data-nav-icon`. `bare` on `AuthenticatedLayout` is for a page that
+draws its own card (messages). With the Sections list beside it the card is narrower than the window: split
+columns at `2xl:` rather than `lg:` when they would be tight.
+
+The top bar's search window (Ctrl K) is the kit's `shell.search`: the pages in the person's menu, and patients
+for staff who may see them.
+
 ### Shared pieces
 
 Built on the kit, in `resources/js/Ui/` (import from `@/Ui/…`):
 
 | Need | Use |
 |---|---|
-| Page title, breadcrumbs | `PageHeader` (the kit's `AdminPageHero`; `description` under the title, `actions` on the right); `AuthenticatedLayout` draws it from `headerTitle` / `headerDescription` |
+| Page title, breadcrumbs | `PageHeader` (the kit's `AdminPageHero`; `description` under the title); the page frame draws it from `headerTitle` / `headerDescription` |
 | Page actions, filters, list/grid, bulk actions | `UnifiedToolbar` (the kit's `AdminFloatingToolbar`: `actions`, `filterGroups`, `viewMode`, `bulkActions` with `selectionCount`; one action is the accent: a coloured one, or else the last without a `color`) |
 | Shortcuts on a dashboard | `QuickActionCard` |
-| Stat tiles | `StatCardGrid` (the kit's summary cards) |
+| Figures | `StatCardGrid` (the kit's `AdminSummaryCards` beside the title; the rest as tiles) |
 | Titled card / panel | `DashboardPanel` (`FormSection` for form groups); both take `description` |
 | List of records | `DashboardTable` / `RegistryTablePanel` (the kit's table look; server sorting and paging, `PaginationFooter` is the kit's `AdminPagination`) |
 | Row menu | `TableActions` (the kit's `ContextMenu`) |
 | Nothing to show | `EmptyState` (also `DashboardTable`'s `emptyMessage` / `emptyIcon` / `emptyAction`) |
 | Table cell text | `TableCells` (`TableCellPrimary`, `TableCellSub`, `TableCellStack`, `RefBadge` …), `PatientTableCell` (name and ID) |
-| Workflow status | `StatusBadge` (`PriorityBadge` for a priority) |
+| Workflow status | `StatusBadge` (the kit's `Badge`; `PriorityBadge` for a priority) |
 | Any other small label | `Tag` (`tone`: brand, success, warning, danger, info, neutral, purple) |
 | Label / value details | `FactList` (`variant="compact"` for side panels) |
 | Form controls | `FormField` (`label`, `hint`, `error`), `TextInput` and `FormSelect` (the kit's `AdminInput` / `AdminSelect`), `TextArea` (the kit's `AdminTextarea`), `DashboardSelect` (searchable or async; `onAddNew` adds a last option; `invalid` marks it in error; `aria-label` names it, as a `<label htmlFor>` cannot reach a combobox) |
 | A message on the page (saved, failed, read this first) | `Notice` (`tone`: info, success, warning, danger; `title`) |
 | A record's short facts, two to a row | `MetaGrid` (`items`: [label, value] pairs; falsy entries are skipped) |
 | A titled block of free text from a record (notes, an allergy) | `Note` (`title`; `alert` draws it in red) |
-| Search above a list | `DashboardSearch` (`value`, `onChange`, `onSubmit`) |
+| A list's search | `DashboardSearch` (`placeholder`, `value`, `onChange`, `onSubmit`, run when the typing pauses); it draws on the toolbar |
 | A person's picture or initials | `UserAvatar` (`size` xs to 2xl, `showStatus`) |
 | Actions at the foot of a grid card | `GridCardActions` |
 | A checkbox or an on/off switch | `Checkbox` (`label`, `asSwitch`) |
-| Jump links over a long form | `FormSectionNav` (lists each `FormSection` with a `navLabel`) |
 | A bordered group of fields inside a form or dialog | `FieldGroup` (`title`, `description`) |
 | Form buttons | `FormActions` (`submitLabel`, `cancelHref` or `onCancel`, extra buttons as children; `bar` at the end of a page, `divided` at the end of a card); single buttons from `Ui/Buttons` (`PrimaryButton`, `SecondaryButton`, `DangerButton`: the kit's `buttonClass`) |
 | Dialog | `Modal` built from `ModalHeader` (title, subtitle, close), `ModalBody`, `ModalFooter` + `FormActions`; `InfoModal` for a tabbed record view (the kit's look; both keep focus inside) |

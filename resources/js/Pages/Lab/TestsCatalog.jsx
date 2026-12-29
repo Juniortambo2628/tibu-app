@@ -237,7 +237,7 @@ export default function TestsCatalog({ tests, auth, filters, categories, stats }
 
             <div className="px-0">
                 <DashboardSearch
-                    placeholder="Search test catalog by name or description..."
+                    placeholder="Search tests"
                     value={search}
                     onChange={setSearch}
                     onSubmit={handleSearch}

@@ -1,5 +1,4 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import FormSectionNav from '@/Ui/FormSectionNav';
 import { toast } from 'react-hot-toast';
 import { SegmentedControl } from '@okjt/ui';
 import Notice from '@/Ui/Notice';
@@ -359,10 +358,6 @@ export default function Create({
             )}
 
             <form onSubmit={(e) => submit(e, 'completed')} className="tibu-row gap-x-6 pb-12">
-                <FormSectionNav
-                    deps={[patientGender, isPartnerContext, skipRepro, auth?.user?.role]}
-                    className="col-span-12"
-                />
                 {/* 1. Patient Biodata & Vitals */}
                 <FormSection
                     title="Patient Biodata & Vitals"

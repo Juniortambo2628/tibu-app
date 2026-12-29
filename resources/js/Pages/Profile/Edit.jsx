@@ -181,11 +181,6 @@ export default function Edit({ mustVerifyEmail, status, staff, calendar }) {
                         href: route('dashboard'),
                         color: 'gray',
                     },
-                    {
-                        label: 'Back to top',
-                        icon: 'arrow-up',
-                        onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
-                    },
                 ]}
             />
         </AuthenticatedLayout>

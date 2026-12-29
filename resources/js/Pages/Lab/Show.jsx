@@ -445,7 +445,7 @@ export default function Show({ request, auth }) {
                                     {request.test_type?.description || 'Standard diagnostic investigation protocol.'}
                                 </p>
                             </div>
-                            <StatCardGrid items={parameterStats} cols={3} className="mb-0" />
+                            <StatCardGrid items={parameterStats} cols={2} className="mb-0" />
                         </DashboardPanel>
 
                         <DashboardPanel

@@ -10,6 +10,7 @@
 @import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import './okjt-theme.css';
+@import '@okjt/dashboard/fit.css';
 @import '@fontsource-variable/source-sans-3';
 
 /* Class names Tailwind should generate: the kit's, and all of Tibu's code. */
@@ -46,14 +47,27 @@
         grid-column: 1 / -1;
     }
 
-    /* Each page fades in; the shell around it stays put. */
-    .page-content {
-        animation: tibu-page-in 0.5s ease-out;
+    /*
+     * A page's one card (Shell/PageFrame). On a large screen it fits the
+     * window and only its inside scrolls. A page that is one panel fills it
+     * edge to edge (data-solo); otherwise its panels are parts of the card,
+     * on one margin.
+     */
+    .tibu-page {
+        @apply flex min-w-0 flex-col overflow-hidden rounded-2xl border border-tone-100 fit:min-h-0 fit:flex-1;
+        background: color-mix(in srgb, var(--color-surface) 85%, transparent);
     }
-    @media (prefers-reduced-motion: reduce) {
-        .page-content {
-            animation: none;
-        }
+    .tibu-page-body {
+        @apply relative p-4 outline-none sm:p-5 fit:min-h-0 fit:flex-1 fit:overflow-y-auto fit:overscroll-contain;
+    }
+    .tibu-page-body:focus-visible {
+        @apply ring-2 ring-accent/40 ring-inset;
+    }
+    .tibu-page[data-solo] .tibu-page-body {
+        @apply p-0;
+    }
+    .tibu-part {
+        @apply scroll-mt-20 fit:scroll-mt-0;
     }
 }
 
@@ -96,6 +110,47 @@
     }
 }
 
+/* The kit's filled controls are Tibu's accent, and the toolbar is white. */
+:root {
+    --okjt-control-fill: var(--color-action);
+    --okjt-control-on-fill: var(--color-on-accent);
+    --okjt-badge-wait: #b45309;
+    --okjt-toolbar-bg: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    --okjt-toolbar-border: var(--color-tone-200);
+}
+
+/* The parts of a page's card share its margin: no side padding of their own (over the pages' utilities). */
+.tibu-page:not([data-solo]) .tibu-part {
+    & > .tibu-part-head {
+        padding: 0 0 0.75rem;
+        background: none;
+    }
+    & > .tibu-part-body {
+        padding-inline: 0;
+    }
+}
+.tibu-page[data-solo] .tibu-part {
+    margin: 0;
+}
+/* A page that is one card the page draws itself: the page's card is that card. */
+.tibu-page[data-solo] .tibu-card:not(.tibu-card .tibu-card, .tibu-part .tibu-card) {
+    margin-block: 0;
+    border-color: transparent;
+    background: none;
+}
+
+/* No toolbar on the page: no room kept for one. */
+@variant fit {
+    .admin-page-layout[style*='--okjt-chrome-h'] {
+        padding-bottom: 0;
+    }
+}
+
+/* Kit buttons space their icon themselves. */
+.okjt-btn > svg {
+    margin-inline: 0;
+}
+
 /* Printed documents (Layouts/PrintLayout.jsx) are A4. */
 @media print {
     @page {
@@ -108,17 +163,6 @@
     from {
         opacity: 0;
         transform: translateY(100%);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes tibu-page-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
     }
     to {
         opacity: 1;

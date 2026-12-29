@@ -1,5 +1,5 @@
 import { Head, usePage } from '@inertiajs/react';
-import PageHeader from '@/Ui/PageHeader';
+import PageFrame from '@/Shell/PageFrame';
 import { BUTTON_SM } from '@/Ui/Buttons';
 import DashboardFrame from '@/Shell/DashboardFrame';
 import { useBrand } from '@/Utils/useFacility';
@@ -73,17 +73,10 @@ const controlShell = definePersistentLayout(ControlShell);
  */
 export default function ControlLayout({ title, breadcrumbs = [], actions, children }) {
     return controlShell.wrap(
-        <div className="page-content">
+        <PageFrame header={{ title, breadcrumbs, home: controlHome() }} actions={actions}>
             <Head title={title} />
-            <PageHeader
-                title={title}
-                breadcrumbs={breadcrumbs}
-                home={controlHome()}
-                showBack={false}
-                actions={actions}
-            />
             {children}
-        </div>,
+        </PageFrame>,
     );
 }
 

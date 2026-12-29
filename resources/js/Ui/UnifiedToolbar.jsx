@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { router } from '@inertiajs/react';
 import { AdminFloatingToolbar } from '@okjt/dashboard';
+import { usePageFrame } from '@/Shell/page';
 import Icon, { iconComponent } from '@/Ui/Icon';
 
 /** Tibu's action colours as the kit's button variants: the main action is the accent one. */
@@ -99,6 +101,9 @@ function Chip({ children, onClick, tone = 'bg-accent/10 text-accent-dark' }) {
  *                    'toolbar-clear-selection' event useSelectionState
  *                    listens for) in place of the page's actions
  *   autosaveStatus, drafts       a consultation's draft state
+ *   standIn          the frame's own, for a page with a search and no toolbar
+ *
+ * The page's search (DashboardSearch) comes first on it.
  */
 export default function UnifiedToolbar({
     actions,
@@ -109,8 +114,13 @@ export default function UnifiedToolbar({
     selectionCount = 0,
     autosaveStatus,
     drafts = [],
+    standIn = false,
     children,
 }) {
+    const frame = usePageFrame();
+    const addToolbar = standIn ? null : frame?.addToolbar;
+    useEffect(() => addToolbar?.(), [addToolbar]);
+
     const selecting = selectionCount > 0 && bulkActions?.some(Boolean);
     const kitActions = (list) => {
         const shown = (Array.isArray(list) ? list : []).filter(Boolean);
@@ -156,8 +166,8 @@ export default function UnifiedToolbar({
             actions={kitActions(actions)}
             selection={selection}
             filters={filters}
+            search={frame?.search ?? null}
             z="z-[1050]"
-            wrapperClassName=""
         >
             {tools || null}
         </AdminFloatingToolbar>

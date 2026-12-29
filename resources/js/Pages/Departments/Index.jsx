@@ -8,8 +8,6 @@ import TableActions from '@/Ui/TableActions';
 import StatusBadge from '@/Ui/StatusBadge';
 import { TableCellPrimary, TableCellStack } from '@/Ui/TableCells';
 import StatCardGrid from '@/Ui/StatCardGrid';
-import { BUTTON } from '@/Ui/Buttons';
-import { cx } from '@/Ui/tones';
 
 export default function Index({ departments, filters, stats, departmentTypes }) {
     const [search, setSearch] = useState(filters.search || '');
@@ -71,7 +69,8 @@ export default function Index({ departments, filters, stats, departmentTypes }) 
                     <button
                         type="button"
                         onClick={() => toggleActive(info.row.original.department_id)}
-                        className={cx(BUTTON, 'no-underline')}
+                        aria-label={info.getValue() ? 'Active: make inactive' : 'Inactive: make active'}
+                        className="rounded-full transition hover:brightness-95"
                     >
                         <StatusBadge status={info.getValue() ? 'active' : 'inactive'} />
                     </button>
@@ -170,7 +169,7 @@ export default function Index({ departments, filters, stats, departmentTypes }) 
             />
 
             <DashboardSearch
-                placeholder="Search departments..."
+                placeholder="Search departments"
                 value={search}
                 onChange={setSearch}
                 onSubmit={(val) => applyFilters(val, type, status)}

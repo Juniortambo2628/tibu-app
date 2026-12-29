@@ -183,7 +183,7 @@ export default function Index({ payments, filters, stats, paymentMethods, auth }
             />
 
             <DashboardSearch
-                placeholder="Search by invoice #, patient, or reference..."
+                placeholder="Search payments"
                 value={search}
                 onChange={setSearch}
                 onSubmit={(val) => applyFilters(val, status, method)}

@@ -429,7 +429,7 @@ export default function Index({ appointments, filters, auth, stats }) {
             />
 
             <DashboardSearch
-                placeholder="Search ledger by name, doctor, or visit reason..."
+                placeholder="Search appointments"
                 value={search}
                 onChange={setSearch}
                 onSubmit={applyFilters}
