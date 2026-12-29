@@ -35,7 +35,7 @@ export default function Admin({ stats, recentActivity }) {
 
             <StatCardGrid items={statItems} cols={3} />
 
-            <div className="grid gap-4 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <DashboardPanel
                     title="Recent system activity"
                     icon="history"

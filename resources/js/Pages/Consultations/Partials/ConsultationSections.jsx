@@ -369,7 +369,7 @@ export function ClinicalHistorySections({
             {/* Male/Non-Female Context Trigger */}
             {patientGender !== 'female' && !isPartnerContext && (
                 <div className="col-span-12">
-                    <div className="tibu-card border-0 bg-tint p-6 rounded-2xl text-center shadow-sm">
+                    <div className="tibu-card bg-tint p-6 text-center">
                         <p className="text-muted mb-4 italic text-sm">
                             Reproductive & Obstetric sections are hidden for {patientGender} patients.
                         </p>

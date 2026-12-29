@@ -7,7 +7,7 @@ import { formatDateLong } from '@/Utils/dateUtils';
 import { formatKes, useFacility } from '@/Utils/useFacility';
 
 const PILL =
-    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] transition-colors';
+    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors';
 
 /** After booking from a facility's website without an account: what happens next. */
 export default function AppointmentRequested({ appointment }) {
@@ -36,7 +36,7 @@ export default function AppointmentRequested({ appointment }) {
 
     return (
         <Container className="pb-20 pt-10 sm:pt-16">
-            <div className="mx-auto max-w-2xl rounded-[2rem] border border-line bg-surface p-6 shadow-sm sm:p-10">
+            <div className="mx-auto max-w-2xl rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-tint text-accent">
                     <CalendarCheck className="h-8 w-8" aria-hidden="true" />
                 </div>
@@ -46,7 +46,7 @@ export default function AppointmentRequested({ appointment }) {
                     <strong>{appointment.patient_email}</strong> to confirm your appointment.
                 </p>
 
-                <dl className="mt-8 grid gap-x-6 gap-y-4 rounded-2xl bg-tint p-6 sm:grid-cols-2">
+                <dl className="mt-8 grid grid-cols-1 gap-x-6 gap-y-4 rounded-2xl bg-tint p-6 sm:grid-cols-2">
                     {facts.map(([label, value, wide]) => (
                         <div key={label} className={wide ? 'sm:col-span-2' : undefined}>
                             <dt className="text-xs font-semibold text-muted">{label}</dt>

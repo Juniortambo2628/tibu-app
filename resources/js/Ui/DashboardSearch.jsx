@@ -36,7 +36,7 @@ export default function DashboardSearch({
             role="search"
             onSubmit={handleSubmit}
             className={cx(
-                'mb-4 flex items-center gap-2 rounded-2xl bg-surface p-1.5 shadow-[0_4px_20px_color-mix(in_srgb,var(--color-accent)_8%,transparent)]',
+                'mb-4 flex items-center gap-2 rounded-2xl bg-surface p-1.5 border border-tone-100',
                 className,
             )}
         >

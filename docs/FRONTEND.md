@@ -86,7 +86,7 @@ Built on the kit, in `resources/js/Ui/` (import from `@/Ui/…`):
 | Jump links over a long form | `FormSectionNav` (lists each `FormSection` with a `navLabel`) |
 | A bordered group of fields inside a form or dialog | `FieldGroup` (`title`, `description`) |
 | Form buttons | `FormActions` (`submitLabel`, `cancelHref` or `onCancel`, extra buttons as children; `bar` at the end of a page, `divided` at the end of a card); single buttons from `Ui/Buttons` (`PrimaryButton`, `SecondaryButton`, `DangerButton`: the kit's `buttonClass`) |
-| Dialog | `Modal` built from `ModalHeader` (title, subtitle, icon, close), `ModalBody`, `ModalFooter` + `FormActions`; `InfoModal` for a tabbed record view (the kit's look; headlessui keeps focus inside) |
+| Dialog | `Modal` built from `ModalHeader` (title, subtitle, close), `ModalBody`, `ModalFooter` + `FormActions`; `InfoModal` for a tabbed record view (the kit's look; both keep focus inside) |
 | Void with a reason | `VoidDialog` |
 **Create and Edit share one form.** Put the form in the module's `Partials/`
 (`Partials/PatientForm.jsx`, `Partials/UserForm.jsx`, …), taking the record or

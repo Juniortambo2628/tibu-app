@@ -60,7 +60,7 @@ export default function Create({
 
             <form onSubmit={submit} className="mx-auto max-w-3xl">
                 <FormSection title="Visit" icon="calendar-plus">
-                    <div className="grid gap-4 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <FormField label="Patient" required error={errors.patient_id} className="">
                             <DashboardSelect
                                 asyncUrl={facilityUrl('/patients/search')}

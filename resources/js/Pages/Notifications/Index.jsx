@@ -40,7 +40,7 @@ export default function Index({ notifications }) {
 
             <div className="py-0">
                 {notifications.data.length > 0 ? (
-                    <ul className="divide-y divide-tone-100 overflow-hidden rounded-2xl bg-surface shadow-sm">
+                    <ul className="divide-y divide-tone-100 overflow-hidden rounded-2xl bg-surface border border-tone-100">
                         {notifications.data.map((n) => (
                             <li key={n.id} className={`p-4 sm:px-6 ${!n.read_at ? 'bg-accent/5' : ''}`}>
                                 <div className="flex items-start justify-between gap-3">

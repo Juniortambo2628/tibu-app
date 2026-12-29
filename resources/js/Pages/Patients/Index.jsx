@@ -194,7 +194,7 @@ export default function Index({ patients, filters, stats }) {
                       icon: 'id-card',
                       content: (
                           <div className="space-y-6">
-                              <div className="grid gap-6 md:grid-cols-2">
+                              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                   <section>
                                       <h4 className={EYEBROW}>Demographics</h4>
                                       <FactList
@@ -349,13 +349,13 @@ export default function Index({ patients, filters, stats }) {
                 />
             ) : patients.data.length > 0 ? (
                 <>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {patients.data.map((p) => (
                             <article
                                 key={p.patient_id}
                                 className={cx(
                                     CARD,
-                                    'flex flex-col p-4 transition-shadow hover:shadow-md',
+                                    'flex flex-col p-4 transition-colors hover:border-tone-300',
                                     isSelected(p.patient_id) && 'ring-2 ring-accent/40',
                                 )}
                             >
@@ -439,7 +439,6 @@ export default function Index({ patients, filters, stats }) {
                 title={quickView ? fullName(quickView) : ''}
                 subtitle="Patient overview"
                 tabs={quickViewTabs(quickView)}
-                icon="user-nurse"
             />
         </AuthenticatedLayout>
     );

@@ -38,6 +38,16 @@ plan for moving all of it, and where it stands. Conventions are in
    are now `--tibu-*`. Bootstrap fields and buttons still on the pages took
    the kit's size and corners, so the two kinds match side by side.
 
+6. **Kit 0.55** (ui 0.16, dashboard 0.35, site 0.16). Cards have a hairline
+   and no shadow, labels are not in capitals, and every dialog has the kit's
+   shared look (`DIALOG`): `Ui/Modal.jsx` keeps headlessui, because most
+   dialogs are a form around both the fields and the buttons, and
+   `Ui/InfoModal.jsx` is the kit's own `Modal` with tabs. Selected rows use the
+   toolbar's own selection bar, messages come from `MessageHost`, and every
+   grid starts at one column, so no page is wider than a phone. After changing
+   `okjt.config.js`, run `npm run theme`; `npm run theme:check` checks the
+   file and its contrast.
+
 ## Still to do
 
 Each phase leaves Tibu working and shippable. Move a whole module at a time,
@@ -322,9 +332,6 @@ Things Tibu works around today that belong in the kit:
 - **Active-item rules** (`match`) on nav items: the control plane's billing
   page for one facility lives under `/control/facilities/{id}/billing` and now
   highlights Facilities rather than Billing.
-- **A focus trap in the kit's dialogs** (`Modal`, `Overlay`,
-  `TwoPaneDialog`): they close on Escape but let Tab leave them. Tibu's
-  `Ui/Modal.jsx` is headlessui's Dialog in the kit's look for this.
 - **`AdminSummaryCards` with any CSS colour**: it appends an alpha to a hex
   colour (`${color}15`); `color-mix()` would take tokens. And a `trend` in the
   plain variant. Tibu draws its own (`Ui/StatCardGrid.jsx`).
@@ -334,11 +341,8 @@ Things Tibu works around today that belong in the kit:
   Laravel's paginator) and without its own search box: Tibu's lists do all
   three on the server (`Ui/DashboardTable.jsx` draws the kit's table look).
 - **`EmptyState` taking an action node** (a link), not only `{ label, onClick }`.
-- **`TwoPaneDialog` as tabs**: it numbers its sections as steps;
-  `Ui/InfoModal.jsx` lays out the same panes as tabs.
-- **`AdminFloatingToolbar` with a selection mode** (a count, clear, the
-  bulk actions in place of the page's) and **link actions** (`href`):
-  `Ui/UnifiedToolbar.jsx` swaps its actions and visits links itself.
+- **Link actions (`href`) in `AdminFloatingToolbar`**: `Ui/UnifiedToolbar.jsx`
+  visits them itself.
 - **`NotificationsBell` fed with items** (not only polled through `api`), with
   its own title, icon and a "view all" link: `Shell/InboxMenu.jsx` draws the
   bell's panel for this and answers its `api` from the page props.

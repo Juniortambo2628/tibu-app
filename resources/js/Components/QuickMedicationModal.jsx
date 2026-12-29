@@ -56,7 +56,6 @@ export default function QuickMedicationModal({ isOpen, onClose, onSuccess, initi
                 <ModalHeader
                     title="Add a medicine"
                     subtitle="It's added to the pharmacy catalogue and selected here."
-                    icon="pills"
                     onClose={onClose}
                 />
                 <ModalBody>

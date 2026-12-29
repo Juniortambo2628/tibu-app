@@ -69,7 +69,7 @@ function RecoveryCodes({ codes }) {
                 Each one signs you in once if you lose your phone. Keep them somewhere safe, away from your phone. You
                 won&apos;t see them again.
             </p>
-            <ul className="mb-4 grid gap-1 font-mono sm:grid-cols-2">
+            <ul className="mb-4 grid grid-cols-1 gap-1 font-mono sm:grid-cols-2">
                 {codes.map((code) => (
                     <li key={code}>{code}</li>
                 ))}

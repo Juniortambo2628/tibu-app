@@ -38,7 +38,7 @@ export default function PrintCards({ patients }) {
                                 <div className="mb-1 truncate text-base font-extrabold text-ink">
                                     {patient.user?.first_name} {patient.user?.last_name}
                                 </div>
-                                <div className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">
+                                <div className="mb-2 text-[10px] font-bold text-muted">
                                     {(patient.gender || 'U').charAt(0)} / {patient.blood_group || 'N/A'}
                                 </div>
                                 <div className="flex flex-col gap-1 font-mono text-[11px] font-bold text-body">
@@ -53,7 +53,7 @@ export default function PrintCards({ patients }) {
                                 </div>
                             </div>
 
-                            <div className="border-t border-tone-200 bg-tint py-1 text-center text-[9px] font-bold uppercase tracking-widest text-muted">
+                            <div className="border-t border-tone-200 bg-tint py-1 text-center text-[9px] font-bold text-muted">
                                 Patient identification card
                             </div>
                         </div>
@@ -86,9 +86,7 @@ export default function PrintCards({ patients }) {
                                 </div>
 
                                 <div className="mt-auto border-t border-tone-200 pt-1 text-center">
-                                    <div className="text-[7px] font-bold uppercase tracking-widest text-accent">
-                                        If found, please return to:
-                                    </div>
+                                    <div className="text-[7px] font-bold text-accent">If found, please return to:</div>
                                     <div className="text-[8px] font-bold text-ink">
                                         <FacilityName />
                                     </div>
@@ -113,4 +111,4 @@ export default function PrintCards({ patients }) {
 const CARD =
     'relative flex h-[2.25in] w-[3.75in] flex-col overflow-hidden rounded-2xl border-2 border-tone-200 bg-white shadow-sm print:shadow-none';
 
-const SMALL_LABEL = 'text-[8px] font-bold uppercase tracking-widest text-faint';
+const SMALL_LABEL = 'text-[8px] font-bold text-faint';

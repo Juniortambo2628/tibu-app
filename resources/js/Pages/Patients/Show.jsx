@@ -322,7 +322,7 @@ export default function Show({ patient, clinical_summary, auth }) {
 
             <StatCardGrid items={statItems} cols={4} />
 
-            <div className="grid items-start gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
                 <div className="grid gap-4">
                     <DashboardPanel title="Patient profile" icon="user-injured" bodyClassName="p-4">
                         <div className="mb-4 flex flex-col items-center text-center">
@@ -419,7 +419,7 @@ export default function Show({ patient, clinical_summary, auth }) {
 
                 <div className="grid gap-4 lg:col-span-2">
                     <DashboardPanel title="Demographics and biometrics" icon="id-card" bodyClassName="p-4">
-                        <div className="grid gap-6 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <section>
                                 <h3 className={EYEBROW}>Physical profile</h3>
                                 <MetaGrid
@@ -478,7 +478,7 @@ export default function Show({ patient, clinical_summary, auth }) {
                                 )
                             }
                         >
-                            <div className="grid gap-3 md:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                                 {clinicalFields.map((field) => (
                                     <Note key={field.title} title={field.title}>
                                         {typeof field.value === 'object'

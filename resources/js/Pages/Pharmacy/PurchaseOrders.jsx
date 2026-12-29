@@ -145,7 +145,7 @@ export default function PurchaseOrders({ orders, lowStockMedications }) {
             <div className="py-0">
                 <div className="tibu-row gap-6 mb-6">
                     <div className="col-span-12 md:col-span-12">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6">
+                        <div className="tibu-card p-6">
                             <h6 className="font-semibold mb-4 text-muted">Low Stock Alerts (&lt;= 20 units)</h6>
                             {lowStockMedications && lowStockMedications.length > 0 ? (
                                 <div className="flex flex-wrap gap-2">
@@ -201,7 +201,6 @@ export default function PurchaseOrders({ orders, lowStockMedications }) {
                     <ModalHeader
                         title="New purchase order"
                         subtitle="The estimate starts at 80% of the selling price; change it to the supplier's quote."
-                        icon="truck"
                         onClose={closeModal}
                     />
                     <ModalBody>

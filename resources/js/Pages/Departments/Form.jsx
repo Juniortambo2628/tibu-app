@@ -163,7 +163,7 @@ export default function Form({ department, departmentTypes, staffUsers = [] }) {
                                         return (
                                             <div key={u.user_id} className="col-span-12 md:col-span-6 lg:col-span-4">
                                                 <div
-                                                    className={`tibu-card p-4 border border-tone-100 rounded-xl bg-surface h-full ${isChecked ? 'border-accent shadow-sm bg-tint' : ''}`}
+                                                    className={`tibu-card p-4 rounded-xl h-full ${isChecked ? 'border-accent bg-tint' : ''}`}
                                                 >
                                                     <div className="flex items-start gap-2">
                                                         <input

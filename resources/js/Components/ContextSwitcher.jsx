@@ -60,7 +60,8 @@ const ContextSwitcher = () => {
     ];
 
     return (
-        <div className="fixed bottom-6 right-6 z-[1060]" ref={widgetRef}>
+        // On a phone it sits above the page toolbar, which is as wide as the screen.
+        <div className="fixed right-4 bottom-28 z-[1060] sm:right-6 sm:bottom-6" ref={widgetRef}>
             {isOpen && (
                 <div
                     id="context-switcher"

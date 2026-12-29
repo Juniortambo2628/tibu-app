@@ -163,7 +163,7 @@ export default function Create({ invoice, pendingInvoices, paymentMethods, prese
 
                     <div className="col-span-12 lg:col-span-4">
                         {selectedInvoice && (
-                            <div className="tibu-card border-0 shadow-sm rounded-2xl mb-6">
+                            <div className="tibu-card mb-6">
                                 <div className="p-6">
                                     <h6 className="font-semibold text-muted text-xs mb-4">Invoice Summary</h6>
                                     <div className="text-sm text-muted mb-1">Reference</div>

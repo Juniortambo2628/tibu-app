@@ -74,7 +74,7 @@ export default function Show({ request }) {
         >
             <Head title={`Lab Result - ${request.request_number || request.request_id}`} />
 
-            <div className="tibu-card mb-6 rounded-2xl border-0 shadow-sm">
+            <div className="tibu-card mb-6">
                 <div className="p-6 sm:p-8">
                     <div className="flex justify-between items-start mb-6 flex-wrap gap-3">
                         <div>
@@ -95,7 +95,7 @@ export default function Show({ request }) {
                             {renderQuantitative()}
                             {freeText && <Note title="Results">{freeText}</Note>}
                             {(results.observations || interpretation) && (
-                                <div className="grid gap-4 md:grid-cols-2">
+                                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     {results.observations && <Note title="Observations">{results.observations}</Note>}
                                     {interpretation && (
                                         <Note title="Conclusion" className="bg-emerald-50 text-emerald-900">

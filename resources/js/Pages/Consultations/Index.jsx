@@ -483,13 +483,13 @@ export default function Index({ consultations, drafts = [], filters, auth, stats
                 />
             ) : consultations.data.length > 0 ? (
                 <>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {consultations.data.map((cons) => (
                             <article
                                 key={cons.consultation_id}
                                 className={cx(
                                     CARD,
-                                    'flex flex-col p-4 transition-shadow hover:shadow-md',
+                                    'flex flex-col p-4 transition-colors hover:border-tone-300',
                                     isSelected(cons.consultation_id) && 'ring-2 ring-accent/40',
                                 )}
                             >

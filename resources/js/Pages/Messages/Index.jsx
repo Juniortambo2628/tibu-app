@@ -187,7 +187,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
 
             <div className="py-0">
                 <div
-                    className="bg-surface rounded-2xl shadow-sm overflow-hidden flex"
+                    className="bg-surface rounded-2xl overflow-hidden flex border border-tone-100"
                     style={{ height: 'calc(100vh - 250px)' }}
                 >
                     {/* Contacts List */}
@@ -269,7 +269,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
                         {selectedUser ? (
                             <>
                                 {/* Header */}
-                                <div className="p-6 bg-surface border-b border-tone-100 flex items-center gap-3 shadow-sm z-10 justify-between">
+                                <div className="p-6 bg-surface border-b border-tone-100 flex items-center gap-3 z-10 justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="h-10 w-10 shrink-0">
                                             <UserAvatar user={selectedUser} size="sm" />
@@ -314,7 +314,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
                                             return (
                                                 <div
                                                     key={m.id}
-                                                    className={`max-w-[75%] rounded-2xl p-6 shadow-sm relative group ${
+                                                    className={`max-w-[75%] rounded-2xl p-6 relative group ${
                                                         isOwn
                                                             ? 'ml-auto rounded-tr-none bg-accent text-white'
                                                             : 'bg-surface text-ink rounded-tl-none border border-tone-100'
@@ -370,7 +370,7 @@ export default function Index({ messages, users, filters = {}, auth }) {
                                 </div>
 
                                 {/* Input */}
-                                <div className="p-6 bg-surface border-t border-tone-100 shadow-[0_-4px_10px_rgba(0,0,0,0.02)]">
+                                <div className="p-6 bg-surface border-t border-tone-100">
                                     {/* Selected References Tags */}
                                     {selectedEntities.length > 0 && (
                                         <div className="flex flex-wrap gap-2 mb-4">

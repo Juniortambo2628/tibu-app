@@ -317,7 +317,7 @@ export default function Edit({
                                 {results.attachments.map((file, idx) => (
                                     <div key={idx} className="col-span-12 md:col-span-4">
                                         <div
-                                            className="tibu-card border-0 shadow-sm rounded-xl overflow-hidden h-full"
+                                            className="tibu-card rounded-xl overflow-hidden h-full"
                                             style={{ cursor: 'pointer' }}
                                         >
                                             <div style={{ height: '160px' }} className="relative">
@@ -921,7 +921,7 @@ export default function Edit({
                                         onChange={(val) => val && setNewRx((prev) => ({ ...prev, medication_id: val }))}
                                     />
                                     {newRx.medication_id && (
-                                        <div className="tibu-card border-0 bg-tint rounded-xl p-4 mt-2">
+                                        <div className="tibu-card bg-tint rounded-xl p-4 mt-2">
                                             <div className="tibu-row gap-2 mb-2">
                                                 <div className="col-span-6">
                                                     <TextInput

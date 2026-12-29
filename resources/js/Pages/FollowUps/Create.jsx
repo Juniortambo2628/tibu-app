@@ -102,7 +102,7 @@ export default function Create({
 
                     {selectedConsultation && (
                         <div className="col-span-12 lg:col-span-4">
-                            <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                            <div className="tibu-card">
                                 <div className="p-6">
                                     <h6 className="font-semibold text-muted text-xs mb-4">Consultation</h6>
                                     <div className="font-semibold mb-1">

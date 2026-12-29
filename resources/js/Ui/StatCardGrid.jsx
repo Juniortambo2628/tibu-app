@@ -20,7 +20,7 @@ const COLUMNS = {
  */
 export function StatCard({ label, value, icon = 'chart-bar', color = 'primary', iconClassName, trend, sub }) {
     return (
-        <div className="flex h-full min-w-0 items-center gap-3 rounded-2xl bg-surface px-3.5 py-3 shadow-[0_4px_20px_color-mix(in_srgb,var(--color-accent)_8%,transparent)]">
+        <div className="flex h-full min-w-0 items-center gap-3 rounded-2xl bg-surface px-3.5 py-3 border border-tone-100">
             {icon && (
                 <span
                     className={cx(

@@ -55,7 +55,7 @@ export default function PrintLayout({
                     </div>
                 </div>
                 <div className="text-right">
-                    <div className="text-lg font-bold uppercase tracking-[0.06em]">{title}</div>
+                    <div className="text-lg font-bold">{title}</div>
                     {reference && <div className={MUTED}>{reference}</div>}
                     {date && <div className={MUTED}>{date}</div>}
                     {meta}
@@ -79,7 +79,7 @@ export default function PrintLayout({
 export const MUTED = 'text-[0.85em] text-muted';
 
 /** A label's look (also for headings inside a document). */
-export const PRINT_LABEL = 'text-[0.75em] font-bold uppercase tracking-[0.04em] text-muted';
+export const PRINT_LABEL = 'text-[0.75em] font-bold text-muted';
 
 /** An A4 sheet; a document's plain tables are drawn bordered. */
 const SHEET = [
@@ -87,7 +87,7 @@ const SHEET = [
     'print:max-w-none print:p-0',
     '[&_table]:mb-5 [&_table]:w-full [&_table]:border-collapse',
     '[&_:is(th,td)]:border [&_:is(th,td)]:border-line [&_:is(th,td)]:px-2.5 [&_:is(th,td)]:py-2 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top',
-    '[&_th]:bg-tint [&_th]:text-[0.8em] [&_th]:uppercase [&_th]:tracking-[0.04em]',
+    '[&_th]:bg-tint [&_th]:text-[0.8em]',
 ].join(' ');
 
 /** A titled block inside a printed document. */

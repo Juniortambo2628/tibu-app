@@ -31,7 +31,7 @@ export default function Edit({ template }) {
             <div className="mt-6 px-0">
                 <div className="tibu-row gap-x-6">
                     <div className="col-span-12 lg:col-span-8">
-                        <div className="tibu-card border-0 shadow-sm rounded-2xl">
+                        <div className="tibu-card">
                             <div className="p-6">
                                 <form onSubmit={submit} className="grid gap-6">
                                     <FormField
@@ -110,7 +110,7 @@ export default function Edit({ template }) {
                     </div>
 
                     <div className="col-span-12 lg:col-span-4">
-                        <div className="tibu-card border-0 shadow-sm rounded-2xl bg-tint">
+                        <div className="tibu-card bg-tint">
                             <div className="p-6">
                                 <h6 className="font-semibold mb-4">
                                     <Icon name="magic" className="mr-2 text-accent" /> Template tips

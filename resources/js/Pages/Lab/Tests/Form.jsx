@@ -43,7 +43,7 @@ export default function Form({ test = null }) {
             <Head title={isEditing ? 'Edit Lab Test' : 'New Lab Test'} />
 
             <div className="py-0">
-                <div className="tibu-card shadow-sm border-0 rounded-2xl overflow-hidden p-12 bg-surface">
+                <div className="tibu-card overflow-hidden p-12">
                     <form onSubmit={handleSubmit} className="tibu-row gap-6">
                         <div className="col-span-12 md:col-span-8">
                             <InputLabel htmlFor="test_name" value="Test Name" />

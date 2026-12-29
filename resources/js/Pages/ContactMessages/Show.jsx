@@ -38,7 +38,7 @@ export default function Show({ message, auth }) {
         >
             <Head title="Message" />
 
-            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-surface shadow-sm">
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-surface border border-tone-100">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-tone-100 p-6">
                     <div className="flex items-center gap-3">
                         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-50 text-sky-700">

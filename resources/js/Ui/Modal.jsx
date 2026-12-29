@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { DIALOG } from '@okjt/ui';
 import { cx } from '@/Ui/tones';
 import Icon from '@/Ui/Icon';
 
@@ -15,15 +16,16 @@ const WIDTHS = {
 };
 
 /**
- * The app's one dialog shell, drawn as the kit's Modal (@okjt/ui): a rounded
- * card over a dimmed, blurred backdrop. Escape and a click outside close it
- * (unless `closeable` is false), and focus stays inside while it is open:
- * the kit's own Modal doesn't trap focus yet, so this is headlessui's Dialog.
- * Build its inside from ModalHeader, ModalBody and ModalFooter (below), so
- * every dialog looks the same.
+ * The app's one dialog shell, with the look every OKJT dialog shares (DIALOG,
+ * @okjt/ui). Escape and a click outside close it (unless `closeable` is
+ * false), and focus stays inside while it is open. It is headlessui's Dialog
+ * and not the kit's Modal because most of Tibu's dialogs are a form around
+ * both the fields and the buttons, which the kit's Modal draws apart.
+ * Build its inside from ModalHeader, ModalBody and ModalFooter (below): the
+ * body scrolls, the title and the buttons stay.
  *
  *   <Modal show={open} onClose={close} maxWidth="lg">
- *       <ModalHeader title="Add medicine" subtitle="…" icon="pills" onClose={close} />
+ *       <ModalHeader title="Add medicine" subtitle="…" onClose={close} />
  *       <form onSubmit={save}>
  *           <ModalBody>…fields…</ModalBody>
  *           <ModalFooter><FormActions submitLabel="Save" onCancel={close} /></ModalFooter>
@@ -49,7 +51,7 @@ export default function Modal({ children, show = false, maxWidth = '2xl', closea
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                 >
-                    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true" />
+                    <div className={cx('fixed inset-0', DIALOG.backdrop)} aria-hidden="true" />
                 </TransitionChild>
 
                 <div className="fixed inset-0 flex items-start justify-center overflow-y-auto p-4 sm:items-center">
@@ -64,7 +66,10 @@ export default function Modal({ children, show = false, maxWidth = '2xl', closea
                     >
                         <DialogPanel
                             className={cx(
-                                'relative my-auto max-h-[88vh] w-full overflow-y-auto rounded-2xl bg-surface shadow-xl outline-none',
+                                'relative my-auto max-h-[88vh] w-full outline-none',
+                                DIALOG.card,
+                                DIALOG.corners,
+                                '[&>form]:flex [&>form]:min-h-0 [&>form]:flex-1 [&>form]:flex-col',
                                 width,
                             )}
                         >
@@ -77,62 +82,31 @@ export default function Modal({ children, show = false, maxWidth = '2xl', closea
     );
 }
 
-/** The close button in a dialog's corner (the kit Modal's). */
-export function ModalClose({ onClose, className = '' }) {
+/** Title, optional subtitle, and the close button. */
+export function ModalHeader({ title, subtitle, onClose }) {
     return (
-        <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className={cx(
-                'grid h-8 w-8 shrink-0 place-items-center rounded-lg text-tone-400 transition-colors hover:bg-tone-100 hover:text-tone-700',
-                className,
-            )}
-        >
-            <Icon name="xmark" />
-        </button>
-    );
-}
-
-/** Title, optional subtitle and icon, and the close button. */
-export function ModalHeader({ title, subtitle, icon, onClose, children }) {
-    return (
-        <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-6">
-            {icon && (
-                <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent"
-                    aria-hidden="true"
-                >
-                    <Icon name={icon} />
-                </span>
-            )}
+        <div className={DIALOG.header}>
             <div className="min-w-0 flex-1">
-                <DialogTitle as="h2" className="text-xl font-medium text-body">
+                <DialogTitle as="h2" className={DIALOG.title}>
                     {title}
                 </DialogTitle>
-                {subtitle && <p className="mt-1 text-sm text-soft">{subtitle}</p>}
-                {children && <div>{children}</div>}
+                {subtitle && <p className={DIALOG.description}>{subtitle}</p>}
             </div>
-            {onClose && <ModalClose onClose={onClose} className="-mr-2 -mt-1" />}
+            {onClose && (
+                <button type="button" onClick={onClose} aria-label="Close" className={DIALOG.round}>
+                    <Icon name="xmark" />
+                </button>
+            )}
         </div>
     );
 }
 
-/** The dialog's content (fields, details). */
+/** The dialog's content (fields, details); it scrolls when it is long. */
 export function ModalBody({ children, className = '' }) {
-    return <div className={cx('px-6 pb-6', className)}>{children}</div>;
+    return <div className={cx(DIALOG.body, className)}>{children}</div>;
 }
 
 /** The buttons, on a hairline: usually <FormActions />. */
-export function ModalFooter({ children, className = '' }) {
-    return (
-        <div
-            className={cx(
-                'flex flex-wrap items-center justify-end gap-3 border-t border-tone-100 px-6 py-4',
-                className,
-            )}
-        >
-            <div className="contents">{children}</div>
-        </div>
-    );
+export function ModalFooter({ children }) {
+    return <div className={DIALOG.footer}>{children}</div>;
 }

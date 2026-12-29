@@ -724,10 +724,9 @@ export default function Create({
                 <ModalHeader
                     title="Send these to the lab?"
                     subtitle={`${data.requested_service_items.length} item(s) are selected under Services, procedures and diagnostics. Register them as lab requests so they appear on the laboratory dashboard?`}
-                    icon="microscope"
                     onClose={() => setShowLabConfirmModal(false)}
                 />
-                <ModalFooter className="mt-4">
+                <ModalFooter>
                     <FormActions
                         submitLabel="Send to lab and save"
                         cancelLabel="Keep as services only"

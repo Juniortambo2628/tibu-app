@@ -110,7 +110,7 @@ export default function Settings({ settings, serviceTabs }) {
                             <section
                                 key={`group-${group}`}
                                 aria-labelledby={`cms-group-${group}`}
-                                className="mb-8 rounded-2xl bg-surface p-6 shadow-sm sm:p-8"
+                                className="mb-8 rounded-2xl bg-surface p-6 sm:p-8 border border-tone-100"
                             >
                                 <div className="mb-6 flex items-center gap-4 border-b border-tone-100 pb-4">
                                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-accent">
@@ -120,7 +120,7 @@ export default function Settings({ settings, serviceTabs }) {
                                         {groupTitle(group)}
                                     </h2>
                                 </div>
-                                <div className="grid gap-6 lg:grid-cols-2">
+                                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                                     {items.map((item, itemIdx) => {
                                         // landing_page_order has its own tool above.
                                         if (item.key === 'landing_page_order') return null;
@@ -151,7 +151,12 @@ export default function Settings({ settings, serviceTabs }) {
                                                             allowMultiple={false}
                                                             maxFiles={1}
                                                             labelIdle='Drag and drop an image or <span class="filepond--label-action">Browse</span>'
-                                                            acceptedFileTypes={['image/png', 'image/jpeg', 'image/webp', 'image/gif']}
+                                                            acceptedFileTypes={[
+                                                                'image/png',
+                                                                'image/jpeg',
+                                                                'image/webp',
+                                                                'image/gif',
+                                                            ]}
                                                         />
                                                         {value && typeof value === 'string' && (
                                                             <div className="flex items-center gap-3 rounded-2xl border border-tone-100 bg-tint p-4">

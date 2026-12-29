@@ -138,7 +138,7 @@ export default function Medicines({ medicines, filters }) {
                                     key={med.medication_id || `med-${Math.random()}`}
                                     className="col-span-12 md:col-span-3"
                                 >
-                                    <div className="tibu-card h-full shadow-sm border-0 rounded-2xl bg-surface overflow-hidden p-6 text-center">
+                                    <div className="tibu-card h-full overflow-hidden p-6 text-center">
                                         <div
                                             className="h-12 w-12 bg-emerald-50 text-emerald-700 rounded-full inline-flex items-center justify-center mb-4 mx-auto"
                                             style={{ width: '48px', height: '48px' }}
@@ -191,10 +191,9 @@ export default function Medicines({ medicines, filters }) {
                     <ModalHeader
                         title={editingMed ? 'Edit medicine' : 'Add a medicine'}
                         subtitle="Medicines in the catalogue can be prescribed and stocked."
-                        icon="pills"
                         onClose={closeModal}
                     />
-                    <ModalBody className="grid gap-4 sm:grid-cols-2">
+                    <ModalBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <FormField
                             label="Medicine name"
                             htmlFor="med_name"

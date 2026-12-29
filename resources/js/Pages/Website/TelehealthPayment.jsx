@@ -22,7 +22,7 @@ export default function TelehealthPayment({ appointment, payment_token }) {
 
     return (
         <Container className="pb-20 pt-10 sm:pt-16">
-            <div className="mx-auto max-w-xl rounded-[2rem] border border-line bg-surface p-6 shadow-sm sm:p-10">
+            <div className="mx-auto max-w-xl rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
                 <h1 className="text-3xl font-semibold tracking-tight text-ink">Your telehealth payment</h1>
                 <p className="mt-3 text-base leading-relaxed text-body">
                     Pay <strong>{formatKes(appointment.telehealth_payment_amount || facility.telehealth_fee)}</strong>{' '}

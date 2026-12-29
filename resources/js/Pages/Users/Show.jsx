@@ -18,7 +18,7 @@ export default function Show({ user }) {
             <div className="py-6 h-auto">
                 <div className="tibu-row gap-6">
                     <div className="col-span-12 md:col-span-4">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-12 text-center">
+                        <div className="tibu-card p-12 text-center">
                             <div
                                 className="h-16 w-16 bg-accent/10 text-accent rounded-full inline-flex items-center justify-center mb-6"
                                 style={{ width: '100px', height: '100px' }}
@@ -35,7 +35,7 @@ export default function Show({ user }) {
                         </div>
                     </div>
                     <div className="col-span-12 md:col-span-8">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-12">
+                        <div className="tibu-card p-12">
                             <h5 className="font-semibold mb-6">Account information</h5>
                             <div className="tibu-row gap-6">
                                 <div className="col-span-6">

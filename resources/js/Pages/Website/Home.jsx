@@ -41,7 +41,7 @@ function Hero({ cms, name, signedIn, services }) {
             text="Exceptional, compassionate care for every stage of your life."
             tall
             after={
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {cards.map((service) => (
                         <Tile
                             key={service.title}
@@ -90,7 +90,7 @@ function Appointment() {
 
     return (
         <Section id="appointment" white>
-            <div className="grid gap-12 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <SectionHeading
                         align="left"
@@ -116,7 +116,7 @@ function Appointment() {
                 <form
                     onSubmit={submit}
                     noValidate
-                    className="okjt-card grid gap-5 rounded-[2rem] border border-line bg-paper p-6 sm:grid-cols-2 sm:p-10 lg:col-span-7"
+                    className="okjt-card grid grid-cols-1 gap-5 rounded-[2rem] border border-line bg-paper p-6 sm:grid-cols-2 sm:p-10 lg:col-span-7"
                 >
                     <Field
                         {...field('name')}
@@ -168,7 +168,7 @@ function Appointment() {
 function About({ cms, name }) {
     return (
         <Section id="about">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
                 <ImageCard
                     image={facilityPhotos(cms).about}
                     title={name}
@@ -188,7 +188,7 @@ function About({ cms, name }) {
                     <p className="mt-6 leading-relaxed text-soft">
                         We combine medical expertise with a personal touch, so every patient feels heard and cared for.
                     </p>
-                    <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                    <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <FeatureCard icon={Stethoscope} title="Expert clinicians">
                             Specialised care from a team that knows you.
                         </FeatureCard>
@@ -264,7 +264,7 @@ function Journal({ blogs }) {
                 </PillLink>
             </div>
             {blogs.length ? (
-                <div className="mt-14 grid gap-4 md:grid-cols-3">
+                <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
                     {blogs.map((blog, i) => (
                         <ImageCard
                             key={blog.id}
@@ -358,8 +358,8 @@ function Contact({ facility, cms }) {
                 title="Get in touch"
                 text="Questions about our services, appointments or your care? Our team is ready to help."
             />
-            <div className="mt-14 grid gap-8 lg:grid-cols-12">
-                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
                     {contactChannels(facility, cms).map(({ icon: Icon, label, value, href, action, external }) => (
                         <div key={label} className="okjt-card flex gap-4 rounded-3xl border border-line bg-paper p-5">
                             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-tint text-accent">
@@ -382,7 +382,7 @@ function Contact({ facility, cms }) {
                 <form
                     onSubmit={submit}
                     noValidate
-                    className="okjt-card grid content-start gap-5 rounded-[2rem] border border-line bg-paper p-6 sm:grid-cols-2 sm:p-10 lg:col-span-7"
+                    className="okjt-card grid grid-cols-1 content-start gap-5 rounded-[2rem] border border-line bg-paper p-6 sm:grid-cols-2 sm:p-10 lg:col-span-7"
                 >
                     <div className="sm:col-span-2">
                         <h3 className="!font-display text-2xl !font-normal !text-ink">Send us a message</h3>

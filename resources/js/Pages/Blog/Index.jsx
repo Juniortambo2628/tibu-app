@@ -119,12 +119,12 @@ export default function Index({ blogs }) {
                         emptyMessage="No blog posts found."
                     />
                 ) : (
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {blogs.length > 0 ? (
                             blogs.map((post) => (
                                 <article
                                     key={post.id}
-                                    className="flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm"
+                                    className="flex flex-col overflow-hidden rounded-2xl bg-surface border border-tone-100"
                                 >
                                     <div className="relative">
                                         <PostThumb

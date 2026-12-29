@@ -33,7 +33,6 @@ function PaymentDialog({ invoice, methods, today, onClose }) {
                     <ModalHeader
                         title="Record payment"
                         subtitle={`${invoice.number} · balance ${invoice.balance}`}
-                        icon="money-bill-wave"
                         onClose={onClose}
                     />
                     <ModalBody className="tibu-row gap-4 mx-0">

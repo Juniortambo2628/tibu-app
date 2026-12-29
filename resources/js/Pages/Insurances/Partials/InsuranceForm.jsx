@@ -46,7 +46,7 @@ export default function InsuranceForm({ insurance = null }) {
             <Head title={isEdit ? `Edit ${insurance.name}` : 'Add insurance provider'} />
 
             <div className="mx-auto max-w-2xl pb-12">
-                <div className="overflow-hidden rounded-2xl bg-surface shadow-sm">
+                <div className="overflow-hidden rounded-2xl bg-surface border border-tone-100">
                     <div className="flex items-center justify-between gap-4 border-b border-tone-100 p-6">
                         <div>
                             <h2 className="mb-1 text-lg font-semibold text-ink">
@@ -63,7 +63,7 @@ export default function InsuranceForm({ insurance = null }) {
                             </p>
                         </div>
                         {insurance?.logo_url && (
-                            <div className="shrink-0 rounded-xl border border-tone-100 bg-surface p-2 shadow-sm">
+                            <div className="shrink-0 rounded-xl border border-tone-100 bg-surface p-2">
                                 <img
                                     src={insurance.logo_url}
                                     alt="Current logo"
@@ -72,7 +72,7 @@ export default function InsuranceForm({ insurance = null }) {
                             </div>
                         )}
                     </div>
-                    <form onSubmit={handleSubmit} className="grid gap-6 p-6 sm:grid-cols-2">
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2">
                         <FormField
                             label="Insurance name"
                             htmlFor="name"

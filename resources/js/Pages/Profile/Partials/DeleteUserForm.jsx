@@ -66,7 +66,6 @@ export default function DeleteUserForm({ className = '' }) {
                     <ModalHeader
                         title="Delete your account?"
                         subtitle="This permanently deletes your account and everything linked to it. Enter your password to confirm."
-                        icon="triangle-exclamation"
                         onClose={closeModal}
                     />
                     <ModalBody>

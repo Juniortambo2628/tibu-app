@@ -64,11 +64,11 @@ export default function Index({ auth, insurances }) {
                         }
                     />
                 ) : (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         {insurances.map((insurance) => (
                             <article
                                 key={insurance.insurance_id}
-                                className="flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                                className="flex flex-col overflow-hidden rounded-2xl bg-surface transition hover:-translate-y-1 border border-tone-100"
                             >
                                 <div className="flex items-center justify-between border-b border-tone-100 bg-tint p-4">
                                     <button
@@ -98,7 +98,7 @@ export default function Index({ auth, insurances }) {
                                 </div>
 
                                 <div className="flex flex-1 flex-col items-center p-6 text-center">
-                                    <div className="mb-6 flex h-25 w-38 items-center justify-center rounded-xl border border-tone-100 bg-surface p-2 shadow-sm">
+                                    <div className="mb-6 flex h-25 w-38 items-center justify-center rounded-xl border border-tone-100 bg-surface p-2">
                                         <img
                                             src={insurance.logo_url}
                                             alt={insurance.name}

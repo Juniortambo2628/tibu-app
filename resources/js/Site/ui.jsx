@@ -1,4 +1,6 @@
+import { Children } from 'react';
 import { Link } from 'react-router-dom';
+import { labelCase } from '@okjt/ui';
 import { ArrowUpRight } from 'lucide-react';
 
 /**
@@ -8,7 +10,7 @@ import { ArrowUpRight } from 'lucide-react';
  */
 
 const PILL_BASE =
-    'okjt-pill inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-[0.08em] transition-colors disabled:cursor-not-allowed disabled:opacity-60';
+    'okjt-pill inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60';
 const PILL_VARIANTS = {
     dark: 'okjt-pill-dark bg-fill text-on-ink hover:bg-fill-hover',
     light: 'okjt-pill-light bg-surface text-ink hover:bg-tint',
@@ -16,7 +18,7 @@ const PILL_VARIANTS = {
 };
 const PILL_SIZES = { sm: 'px-4 py-2 text-xs', md: 'px-6 py-3 text-sm', lg: 'px-7 py-3.5 text-sm sm:text-base' };
 
-/** A button that looks like the kit's PillLink (form submits, Back). */
+/** A button that looks like the kit's PillLink (form submits, Back), its words in the kit's Title Case. */
 export function PillButton({ variant = 'dark', size = 'md', className = '', type = 'button', children, ...rest }) {
     return (
         <button
@@ -24,7 +26,7 @@ export function PillButton({ variant = 'dark', size = 'md', className = '', type
             className={`${PILL_BASE} ${PILL_VARIANTS[variant]} ${PILL_SIZES[size]} ${className}`}
             {...rest}
         >
-            {children}
+            {Children.map(children, (child) => (typeof child === 'string' ? labelCase(child) : child))}
         </button>
     );
 }
@@ -255,7 +257,7 @@ export function Choices({
             {Object.entries(sections).map(([heading, items]) => (
                 <div key={heading || 'all'} className="mt-3">
                     {heading && <div className="mb-2 text-xs font-semibold text-muted">{heading}</div>}
-                    <div className={asChips ? 'flex flex-wrap gap-2' : 'grid gap-2 sm:grid-cols-2'}>
+                    <div className={asChips ? 'flex flex-wrap gap-2' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
                         {entries(items).map(([key, text]) => {
                             const [label, sub] = Array.isArray(text) ? text : [text, null];
                             const on = selected.includes(String(key));

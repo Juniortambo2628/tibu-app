@@ -21,7 +21,7 @@ export default function VoidDialog({
 }) {
     return (
         <Modal show={show} onClose={onClose} maxWidth="lg">
-            <ModalHeader title={title} subtitle={subtitle} icon="triangle-exclamation" onClose={onClose} />
+            <ModalHeader title={title} subtitle={subtitle} onClose={onClose} />
             <ModalBody>
                 <FormField label="Reason" htmlFor="void_reason" required className="">
                     <AdminTextarea

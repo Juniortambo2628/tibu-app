@@ -21,7 +21,6 @@ export default function ConsultationDraftSwitcher({ drafts = [], isOpen: propIsO
                 <ModalHeader
                     title="Consultations in progress"
                     subtitle="Pick one up where you left it, or start a new one."
-                    icon="layer-group"
                     onClose={() => setIsOpen(false)}
                 />
                 <ModalBody>

@@ -160,7 +160,7 @@ export default function Nurse({ auth, stats }) {
 
             <StatCardGrid items={statItems} cols={2} />
 
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <DashboardPanel
                     title="Daily triage queue"
                     icon="clock"
@@ -198,7 +198,6 @@ export default function Nurse({ auth, stats }) {
                 <ModalHeader
                     title="Emergency triage"
                     subtitle="Choose a patient to start an emergency consultation straight away, ahead of the queue."
-                    icon="truck-medical"
                     onClose={() => setIsEmergencyModalOpen(false)}
                 />
                 <ModalBody>

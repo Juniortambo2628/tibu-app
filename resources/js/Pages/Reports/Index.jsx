@@ -157,7 +157,7 @@ export default function Index({
                 <div className="tibu-row gap-6 mb-6">
                     {/* Revenue Trend */}
                     <div className="col-span-12 lg:col-span-6">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6 h-full">
+                        <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Revenue Trend</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Last 6 months</div>
                             <MiniBar
@@ -180,7 +180,7 @@ export default function Index({
 
                     {/* Patient Registrations */}
                     <div className="col-span-12 lg:col-span-6">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6 h-full">
+                        <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Patient Registrations</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Last 6 months</div>
                             <MiniBar
@@ -204,7 +204,7 @@ export default function Index({
                 <div className="tibu-row gap-6 mb-6">
                     {/* Appointment Status Breakdown */}
                     <div className="col-span-12 lg:col-span-5">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6 h-full">
+                        <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Appointment Status</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Current period breakdown</div>
                             {Object.keys(appointmentsByStatus).length === 0 ? (
@@ -239,7 +239,7 @@ export default function Index({
 
                     {/* Top Diagnoses */}
                     <div className="col-span-12 lg:col-span-7">
-                        <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6 h-full">
+                        <div className="tibu-card p-6 h-full">
                             <h6 className="font-semibold text-ink mb-1">Top Diagnoses</h6>
                             <div className="text-xs text-muted font-semibold mb-4">Most common clinical findings</div>
                             {topDiagnoses.length === 0 ? (
@@ -269,7 +269,7 @@ export default function Index({
                 </div>
 
                 {/* Recent Invoices */}
-                <div className="tibu-card shadow-sm border-0 rounded-2xl bg-surface p-6 mb-6">
+                <div className="tibu-card p-6 mb-6">
                     <div className="flex justify-between items-center mb-4">
                         <div>
                             <h6 className="font-semibold text-ink mb-0">Recent Invoices</h6>

@@ -3,7 +3,8 @@ import { router, usePage } from '@inertiajs/react';
 import { AccountMenu, AuthProvider, DashboardProvider, DashboardShell } from '@okjt/dashboard';
 import { InertiaRouter } from '@okjt/inertia';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster, toast } from 'react-hot-toast';
+import { MessageHost } from '@okjt/ui';
+import { toast } from 'react-hot-toast';
 import CookieBanner from '@/Components/CookieBanner';
 import { iconComponent } from '@/Ui/Icon';
 import { inboxGet, inboxPost } from '@/Shell/inbox';
@@ -58,8 +59,7 @@ function FlashToasts() {
         if (flash?.info) toast(flash.info);
     }, [flash]);
     return (
-        <Toaster
-            position="top-right"
+        <MessageHost
             toastOptions={{
                 style: {
                     borderRadius: '1rem',

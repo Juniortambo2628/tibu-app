@@ -211,7 +211,7 @@ export default function Index({ appointments, filters, auth, stats }) {
                 icon: 'info-circle',
                 content: (
                     <div className="space-y-6">
-                        <div className="grid gap-6 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <section>
                                 <h4 className={EYEBROW}>Appointment</h4>
                                 <FactList
@@ -450,7 +450,7 @@ export default function Index({ appointments, filters, auth, stats }) {
                 />
             ) : appointments.data.length > 0 ? (
                 <>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {appointments.data.map((apt) => {
                             const age = calculateAge(apt.patient?.date_of_birth || apt.patient?.user?.date_of_birth);
                             return (
@@ -458,7 +458,7 @@ export default function Index({ appointments, filters, auth, stats }) {
                                     key={apt.appointment_id}
                                     className={cx(
                                         CARD,
-                                        'relative flex flex-col p-4 transition-shadow hover:shadow-md',
+                                        'relative flex flex-col p-4 transition-colors hover:border-tone-300',
                                         isSelected(apt.appointment_id) && 'ring-2 ring-accent/40',
                                     )}
                                 >

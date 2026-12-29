@@ -75,7 +75,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                             <FormSection title="Invoice Items" icon="file-invoice-dollar">
                                 <div className="overflow-x-auto mb-6">
                                     <table className="w-full text-sm">
-                                        <thead className="text-muted text-sm uppercase">
+                                        <thead className="text-muted text-sm">
                                             <tr>
                                                 <th style={{ width: '40%' }}>Description</th>
                                                 <th style={{ width: '15%' }}>Qty</th>
@@ -178,7 +178,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
 
                         {/* 2. Sidebar: Patient & Summary */}
                         <div className="col-span-12 lg:col-span-4">
-                            <div className="tibu-card border-0 shadow-sm rounded-2xl mb-6">
+                            <div className="tibu-card mb-6">
                                 <div className="bg-surface px-6 pt-6">
                                     <h6 className="mb-0 font-semibold text-accent text-xs">
                                         <Icon name="user-circle" className="mr-2" />
@@ -229,7 +229,7 @@ export default function Create({ patient_id, consultation_id, consultation, cons
                                 </div>
                             </div>
 
-                            <div className="tibu-card rounded-2xl border-0 bg-accent text-white shadow-lg">
+                            <div className="tibu-card border-0 bg-accent text-white">
                                 <div className="p-6">
                                     <h6 className="text-white/70 text-xs font-semibold mb-1">Total Payable</h6>
                                     <div className="text-5xl font-semibold mb-0">

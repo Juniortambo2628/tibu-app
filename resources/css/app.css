@@ -34,7 +34,7 @@
 @layer components {
     /* The kit's card (AdminCard's look) as a class, for Tibu's panels and tables. */
     .tibu-card {
-        @apply rounded-2xl border border-tone-100 bg-surface shadow-sm;
+        @apply rounded-2xl border border-tone-100 bg-surface;
     }
 
     /* A twelve-column row: a child spans the row unless its col-span-* says otherwise. */
@@ -92,8 +92,6 @@
     & .fc .fc-col-header-cell-cushion {
         font-size: var(--text-xs);
         font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: var(--color-muted);
     }
 }

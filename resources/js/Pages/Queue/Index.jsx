@@ -53,7 +53,7 @@ export default function QueueIndex({ queue }) {
     return (
         <AuthenticatedLayout headerTitle="Patient Queue" breadcrumbs={[{ label: 'Patient Queue', active: true }]}>
             <Head title="Patient Queue" />
-            <div className="tibu-card border-0 shadow-sm rounded-2xl">
+            <div className="tibu-card">
                 <div className="p-6">
                     <p className="mb-4 text-muted">
                         Today's queue resets at 8:00 AM. New and revisit patients are numbered in arrival order.

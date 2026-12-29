@@ -51,7 +51,7 @@ export default function FormSectionNav({ deps = [], className = '' }) {
         <div className={cx('sticky z-20', className)} style={{ top }}>
             <nav
                 aria-label="Form sections"
-                className="mb-4 flex gap-1.5 overflow-x-auto rounded-full border border-tone-100 bg-surface/95 p-1.5 shadow-sm backdrop-blur [scrollbar-width:none]"
+                className="mb-4 flex gap-1.5 overflow-x-auto rounded-full border border-tone-100 bg-surface/95 p-1.5 backdrop-blur [scrollbar-width:none]"
             >
                 {sections.map((section, i) => {
                     const current = active === section.id;

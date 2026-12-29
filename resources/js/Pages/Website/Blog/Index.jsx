@@ -52,7 +52,7 @@ export default function Index({ blogs = { data: [] }, filters = {}, allTags = []
                 text="Health tips, insights and updates from our team."
             />
 
-            <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:items-end">
+            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
                 <form
                     role="search"
                     onSubmit={(e) => {
@@ -119,7 +119,7 @@ export default function Index({ blogs = { data: [] }, filters = {}, allTags = []
             )}
 
             {articles.length ? (
-                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {articles.map((blog, i) => (
                         <ImageCard
                             key={blog.id}

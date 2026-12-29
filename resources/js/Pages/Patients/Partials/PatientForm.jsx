@@ -36,9 +36,9 @@ export function patientFormData(patient = null) {
 }
 
 /** A section's fields: one column, two from md. */
-const GRID = 'grid gap-4 md:grid-cols-2';
-const GRID_3 = 'grid gap-4 md:grid-cols-3';
-const GRID_4 = 'grid gap-4 md:grid-cols-2 xl:grid-cols-4';
+const GRID = 'grid grid-cols-1 gap-4 md:grid-cols-2';
+const GRID_3 = 'grid grid-cols-1 gap-4 md:grid-cols-3';
+const GRID_4 = 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4';
 
 const GENDERS = [
     { value: 'male', label: 'Male' },
