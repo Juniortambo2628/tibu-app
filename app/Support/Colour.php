@@ -48,6 +48,25 @@ final class Colour
         return self::hex(array_map(fn ($c) => $c + ($target - $c) * $t, self::rgb($hex)));
     }
 
+    /** Contrast ratio between two colours (1–21). */
+    public static function contrast(string $a, string $b): float
+    {
+        $light = [self::luminance($a), self::luminance($b)];
+
+        return round((max($light) + 0.05) / (min($light) + 0.05), 2);
+    }
+
+    /** The colour, lightened just enough to read as text on a dark ground. */
+    public static function lightenFor(string $hex, string $ground, float $min = self::GOOD_CONTRAST): string
+    {
+        $colour = strtolower($hex);
+        for ($step = 1; $step <= 20 && self::contrast($colour, $ground) < $min; $step++) {
+            $colour = self::mix($hex, $step * 0.05);
+        }
+
+        return $colour;
+    }
+
     private static function luminance(string $hex): float
     {
         [$r, $g, $b] = array_map(function ($c) {
