@@ -96,6 +96,16 @@ class BrandingTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('facility.brand_color', '#1f4fa8'));
     }
 
+    public function test_the_dark_side_panel_takes_the_facility_colour_light_enough_to_read(): void
+    {
+        foreach (['#1f4fa8', '#0b3d1e', '#7a1fa2'] as $colour) {
+            preg_match('/\.okjt-contrast\{--color-accent:(#[0-9a-f]{6});/', (string) FacilityBranding::brandCss(['brand_color' => $colour]), $found);
+
+            $this->assertNotEmpty($found, $colour);
+            $this->assertGreaterThanOrEqual(4.5, Colour::contrast($found[1], '#1c1b1b'), $colour);
+        }
+    }
+
     public function test_the_logo_is_public_so_public_pages_and_emails_can_show_it(): void
     {
         Storage::fake('public');

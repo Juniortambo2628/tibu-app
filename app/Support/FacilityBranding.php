@@ -28,6 +28,9 @@ final class FacilityBranding
         'brand_color', 'clinic_favicon', 'contact_hours',
     ];
 
+    /** The kit's dark side panel (`.okjt-contrast` in resources/css/okjt-theme.css). */
+    private const DARK_PANEL = '#1c1b1b';
+
     /** @return array<string, string|null> */
     public static function settings(): array
     {
@@ -104,14 +107,22 @@ final class FacilityBranding
 
         // The OKJT kit's theme (okjt.config.js): the kit sets links and small
         // labels in accent, so that is the deeper shade, and the brand colour
-        // itself is accentSoft.
+        // itself is accentSoft. The dark side panel has its own accent, a light
+        // one; 5.5 leaves room for the tint behind the chosen row.
+        $onDark = Colour::lightenFor($colour, self::DARK_PANEL, 5.5);
+
         return sprintf(
             ':root{--color-accent:%2$s;--color-accent-strong:%3$s;--color-accent-dark:%4$s;--color-accent-soft:%1$s;'
-            .'--color-action:%2$s;}',
+            .'--color-action:%2$s;}'
+            .':root .okjt-contrast{--color-accent:%5$s;--color-accent-strong:%6$s;--color-accent-dark:%7$s;'
+            .'--color-accent-soft:%1$s;}',
             $colour,
             $strong,
             Colour::mix($colour, -0.28),
             Colour::mix($colour, -0.4),
+            $onDark,
+            Colour::mix($onDark, 0.2),
+            Colour::mix($onDark, 0.35),
         );
     }
 
